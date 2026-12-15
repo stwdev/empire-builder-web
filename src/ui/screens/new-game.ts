@@ -10,6 +10,7 @@ export const DEFAULT_SETUP: SeatSetup[] = [
   { name: 'You', color: PALETTE[0].color, kind: 'human' },
   { name: 'Ada', color: PALETTE[1].color, kind: 'ai' },
   { name: 'Bram', color: PALETTE[2].color, kind: 'ai' },
+  { name: 'Cleo', color: PALETTE[3].color, kind: 'ai' },
 ];
 
 

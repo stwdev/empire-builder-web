@@ -16,7 +16,7 @@ export interface LearnSettings {
   quizBonus: QuizBonus;
 }
 
-export const DEFAULT_LEARN: LearnSettings = { learningToasts: true, quizFrequency: 'every3', quizBonus: 'off' };
+export const DEFAULT_LEARN: LearnSettings = { learningToasts: true, quizFrequency: 'off', quizBonus: 'off' };
 
 /** Set to true once the engine supports a quiz bonus action (see quiz.ts). */
 export const QUIZ_BONUS_AVAILABLE = true;
