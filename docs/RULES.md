@@ -111,3 +111,18 @@ At the very start of your turn (before any other action) you may answer one geog
 question; a correct answer earns a small bonus (`rules.quizBonusOptions`, default ƒ1M or ƒ2M),
 at most once per turn. It does not count as your turn's action, so you may still discard your
 hand afterwards. The AI never uses it.
+
+## 13. Playing with friends by link
+Play one game with friends on their own phones, taking turns whenever you like, with no accounts
+and no server:
+- In **New game**, set a seat to **Friend** (another phone), **Human** (this phone) or **AI**.
+- When it is a friend's turn, tap **Send turn** and pick Signal, SMS or any chat (or **Copy link**).
+  The link carries the whole game.
+- Your friend taps the link, chooses **who they are** the first time, plays their turn and sends a
+  link back. AI turns are played by whichever phone is in play when they come up.
+- If tapping a link opens the wrong browser (or, on iPhone, Safari instead of the installed app),
+  copy it and use **Paste game link** on the home screen.
+- A link from earlier in the game never overwrites a newer game on your phone.
+- It is meant for friends: the link contains the whole game, including the shuffled deck, so a
+  modified app could peek. Both phones need the same version of the app: if a link is refused,
+  open the app once while online to update it.

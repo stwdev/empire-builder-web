@@ -100,13 +100,26 @@ export function newGameScreen(root: HTMLElement, nav: Nav): () => void {
     if (names.some((n) => !n)) out.push('Every player needs a name.');
     if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) out.push('Names must be different.');
     if (new Set(seats.map((s) => s.color)).size !== seats.length) out.push('Pick a different colour for each player.');
+    if (seats.some((s) => s.remote) && !seats.some((s) => s.kind === 'human' && !s.remote)) {
+      out.push('At least one human player must play on this phone.');
+    }
     return out;
   };
 
+  const friendHint = h('div');
   const renderProblems = () => {
     const p = problems();
     mount(problemsEl, p.map((t) => h('p', { class: 'warn' }, t)));
     startBtn.disabled = p.length > 0;
+    mount(
+      friendHint,
+      seats.some((s) => s.remote) &&
+        h(
+          'p',
+          { class: 'hint' },
+          'Friend: plays on their own phone. When it is their turn you send them a link (Signal, SMS, any chat); they play and send one back. AI turns are played by whichever phone is in play.',
+        ),
+    );
   };
 
   const render = () => {
@@ -161,19 +174,24 @@ export function newGameScreen(root: HTMLElement, nav: Nav): () => void {
             h(
               'div',
               { class: 'seg', role: 'group', 'aria-label': 'Player type' },
-              (['human', 'ai'] as const).map((k) =>
-                h(
+              (['human', 'ai', 'remote'] as const).map((k) => {
+                const on = (s.remote ? 'remote' : s.kind) === k;
+                return h(
                   'button',
                   {
-                    class: s.kind === k ? 'on' : '',
+                    class: on ? 'on' : '',
+                    'aria-pressed': String(on),
+                    'aria-label': k === 'human' ? 'Human on this phone' : k === 'ai' ? 'AI' : 'Friend on another phone (play by link)',
                     onclick: () => {
-                      s.kind = k;
+                      s.kind = k === 'ai' ? 'ai' : 'human';
+                      if (k === 'remote') s.remote = true;
+                      else delete s.remote;
                       render();
                     },
                   },
-                  k === 'human' ? 'Human' : 'AI',
-                ),
-              ),
+                  k === 'human' ? 'Human' : k === 'ai' ? 'AI' : 'Friend',
+                );
+              }),
             ),
           ),
           picker === i &&
@@ -243,6 +261,7 @@ export function newGameScreen(root: HTMLElement, nav: Nav): () => void {
         h('h2', { class: 'section-label' }, 'Players'),
         countSeg,
         list,
+        friendHint,
         h(
           'details',
           { class: 'advanced' },

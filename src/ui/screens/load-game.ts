@@ -5,6 +5,7 @@ import { confirmButton, pageHead, playerChip } from '../components/common.ts';
 import { toast } from '../components/toasts.ts';
 import { h, mount } from '../dom.ts';
 import type { Nav } from '../nav.ts';
+import { linkStatus } from './home.ts';
 
 export function loadGameScreen(root: HTMLElement, nav: Nav): () => void {
   let alive = true;
@@ -29,6 +30,7 @@ export function loadGameScreen(root: HTMLElement, nav: Nav): () => void {
                 { class: 'save-meta' },
                 `${getContent(s.contentId ?? 'meridia')?.map.name ?? 'Unknown map'} · ${s.phase === 'gameOver' ? 'Finished' : s.phase === 'initialBuild' ? 'Opening build' : `Turn ${s.turn}`} · ${new Date(s.updatedAt).toLocaleString()}`,
               ),
+              linkStatus(s) && h('span', { class: 'save-meta friend-status' }, `Played by link · ${linkStatus(s)!.text}`),
               h('span', { class: 'save-players' }, s.players.map((p, i) => playerChip(p, i, true))),
             ),
             h(

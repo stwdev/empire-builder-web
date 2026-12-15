@@ -4,6 +4,7 @@
  *   store "settings": key = "settings", value = Settings
  */
 import type { GameState, Phase, PlayerKind } from '../engine/types.ts';
+import type { LinkInfo } from '../link/session.ts';
 import { GAMES, idbDelete, idbGet, idbGetAll, idbPut, SETTINGS } from './db.ts';
 
 export interface SaveMeta {
@@ -16,11 +17,19 @@ export interface SaveMeta {
   phase: Phase;
   /** Content pack id (state.contentId); absent on saves made before map choice existed. */
   contentId?: string;
+  /** Seat whose turn it is (absent on older saves). */
+  turnPlayer?: number;
+  /** Play-by-link games only: seats this device controls. */
+  mySeats?: number[];
+  /** Play-by-link games only: this device has sent the current position. */
+  sent?: boolean;
 }
 
 export interface SaveRecord {
   meta: SaveMeta;
   state: GameState;
+  /** Play-by-link games only: setup, full action log and local seats. */
+  link?: LinkInfo;
 }
 
 export type AnimationSpeed = 'off' | 'fast' | 'normal' | 'slow';
@@ -30,6 +39,8 @@ export interface SeatSetup {
   name: string;
   color: string;
   kind: PlayerKind;
+  /** A friend playing on another phone (play by link); `kind` is then 'human'. */
+  remote?: boolean;
 }
 
 export interface Settings {
@@ -83,8 +94,9 @@ export function newSaveId(): string {
   return `g${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function metaFor(id: string, state: GameState, name?: string, prev?: SaveMeta): SaveMeta {
+function metaFor(id: string, state: GameState, name?: string, prev?: SaveMeta, link?: LinkInfo): SaveMeta {
   const players = state.players.map((p) => ({ name: p.name, color: p.color, kind: p.kind }));
+  const linkMeta = link ? { mySeats: link.mySeats.slice(), sent: link.sentAt != null && link.sentAt >= link.actions.length } : {};
   return {
     id,
     name: name ?? prev?.name ?? players.map((p) => p.name).join(' · '),
@@ -94,6 +106,8 @@ function metaFor(id: string, state: GameState, name?: string, prev?: SaveMeta): 
     turn: state.turn.number,
     phase: state.phase,
     contentId: state.contentId,
+    turnPlayer: state.turn.player,
+    ...linkMeta,
   };
 }
 
@@ -111,14 +125,28 @@ function serial<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 const metaCache = new Map<string, SaveMeta>();
+/** Last link info written per save (null = not a link game), so plain saves keep it. */
+const linkCache = new Map<string, LinkInfo | null>();
 
-export function saveGame(id: string, state: GameState, name?: string): Promise<SaveMeta> {
+/**
+ * Saves a game. `link` replaces the record's play-by-link info; when omitted the
+ * previous link info (if any) is kept, so callers that only know the state never drop it.
+ */
+export function saveGame(id: string, state: GameState, name?: string, link?: LinkInfo): Promise<SaveMeta> {
   return serial(async () => {
     let prev = metaCache.get(id);
-    if (!prev) prev = (await idbGet<SaveRecord>(GAMES, id))?.meta;
-    const meta = metaFor(id, state, name, prev);
-    await idbPut(GAMES, id, { meta, state } satisfies SaveRecord);
+    let prevLink = linkCache.get(id);
+    if (!prev || (link === undefined && prevLink === undefined)) {
+      const rec = await idbGet<SaveRecord>(GAMES, id);
+      prev = prev ?? rec?.meta;
+      prevLink = rec?.link ?? null;
+    }
+    const keep = link ?? prevLink ?? undefined;
+    const meta = metaFor(id, state, name, prev, keep);
+    const rec: SaveRecord = keep ? { meta, state, link: keep } : { meta, state };
+    await idbPut(GAMES, id, rec);
     metaCache.set(id, meta);
+    linkCache.set(id, keep ?? null);
     return meta;
   });
 }
@@ -129,6 +157,7 @@ export function loadGame(id: string): Promise<SaveRecord | undefined> {
 
 export function deleteGame(id: string): Promise<void> {
   metaCache.delete(id);
+  linkCache.delete(id);
   return serial(() => idbDelete(GAMES, id));
 }
 

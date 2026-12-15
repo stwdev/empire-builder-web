@@ -23,7 +23,7 @@ export function handOffCover(player: PlayerState, onReveal: () => void): HTMLEle
 export function gameOverCard(
   content: GameContent,
   state: GameState,
-  on: { onHome: () => void; onNew: () => void; onViewMap: () => void },
+  on: { onHome: () => void; onNew: () => void; onViewMap: () => void; onSend?: () => void },
 ): HTMLElement {
   const winner = state.winner != null ? state.players[state.winner] : null;
   const total = content.map.cities.filter((c) => c.kind === 'capital').length;
@@ -53,8 +53,40 @@ export function gameOverCard(
       h(
         'div',
         { class: 'stack' },
-        h('button', { class: 'btn btn-primary btn-big', onclick: on.onNew }, 'New game'),
+        on.onSend && h('button', { class: 'btn btn-primary btn-big', onclick: on.onSend }, 'Send the result to friends'),
+        h('button', { class: `btn${on.onSend ? '' : ' btn-primary'} btn-big`, onclick: on.onNew }, 'New game'),
         h('div', { class: 'row-2' }, h('button', { class: 'btn', onclick: on.onViewMap }, 'View map'), h('button', { class: 'btn', onclick: on.onHome }, 'Home')),
+      ),
+    ),
+  );
+}
+
+/** Play by link: a friend is to play. Send them the game link. */
+export function waitingCard(
+  player: PlayerState,
+  on: { ready: boolean; sent: boolean; onSend: () => void; onCopy: () => void; onViewMap: () => void; onHome: () => void },
+): HTMLElement {
+  return h(
+    'div',
+    { class: 'overlay waiting', role: 'dialog', 'aria-modal': 'true', 'aria-label': `${player.name}'s turn` },
+    h(
+      'div',
+      { class: 'sheet-card' },
+      h('p', { class: 'handoff-kicker' }, on.sent ? 'Link sent' : 'Your part is done'),
+      h('h1', { class: 'title-sm' }, playerChip(player, player.id), 'plays next'),
+      h(
+        'p',
+        { class: 'hint' },
+        on.sent
+          ? `Waiting for ${player.name}. When they have played, they send you a link: open it to continue here.`
+          : `Send ${player.name} the link so they can play their turn on their phone (Signal, SMS or any chat).`,
+      ),
+      h(
+        'div',
+        { class: 'stack' },
+        h('button', { class: `btn btn-big${on.sent ? '' : ' btn-primary'}`, disabled: !on.ready, onclick: on.onSend }, on.ready ? (on.sent ? 'Send again' : `Send turn to ${player.name}`) : 'Preparing link…'),
+        h('div', { class: 'row-2' }, h('button', { class: 'btn', disabled: !on.ready, onclick: on.onCopy }, 'Copy link'), h('button', { class: 'btn', onclick: on.onViewMap }, 'View map')),
+        h('button', { class: 'btn btn-ghost', onclick: on.onHome }, 'Home'),
       ),
     ),
   );

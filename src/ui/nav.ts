@@ -12,6 +12,10 @@ export interface Nav {
   openGame(id: string): void;
   /** Start a new game; `contentId` picks the map (default: last used, else the default map). */
   startGame(players: SeatSetup[], seed?: number, contentId?: string, opts?: { winCash?: number }): void;
+  /** Play by link: open a game payload (the text after `#play=`). */
+  openLink(payload: string): void;
+  /** Play by link: paste a link by hand. */
+  pasteLink(): void;
 }
 
 /** A screen renders into `root` and returns a cleanup function. */

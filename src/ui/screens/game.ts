@@ -34,7 +34,10 @@ import type { DemandRef, Mode } from '../panels/panels.ts';
 import { getSettings, onSettings, updateSettings } from '../settings.ts';
 import type { BuildRoute } from '../../storage/index.ts';
 import { GameStore } from '../store.ts';
-import { gameOverCard, handOffCover } from './overlays.ts';
+import { localHumans, turnOwner } from '../../link/session.ts';
+import type { LinkInfo } from '../../link/session.ts';
+import { buildGameLink, copyLink, shareLink } from '../link.ts';
+import { gameOverCard, handOffCover, waitingCard } from './overlays.ts';
 import { rulesBody } from './rules.ts';
 
 type Tab = 'contracts' | 'train' | 'actions' | 'log';
@@ -66,13 +69,21 @@ const TABS: [Tab, string][] = [
   ['log', 'Log'],
 ];
 
-export function gameScreen(root: HTMLElement, nav: Nav, content: GameContent, saveId: string, initial: GameState): () => void {
-  const store = new GameStore(content, saveId, initial);
+export function gameScreen(
+  root: HTMLElement,
+  nav: Nav,
+  content: GameContent,
+  saveId: string,
+  initial: GameState,
+  link: LinkInfo | null = null,
+): () => void {
+  const store = new GameStore(content, saveId, initial, link);
   const model = mapModel(content);
   const rules = content.rules;
   const map = new MapCanvas(content);
 
-  const humansOf = (s: GameState) => s.players.filter((p) => p.kind === 'human');
+  // Human seats played on this phone (play by link: friends' seats are played elsewhere).
+  const humansOf = (s: GameState) => localHumans(s, store.link).map((id) => s.players[id]);
   const firstHumans = humansOf(initial);
   const ui = {
     tab: 'contracts' as Tab,
@@ -89,6 +100,8 @@ export function gameScreen(root: HTMLElement, nav: Nav, content: GameContent, sa
     quizKey: '',
     overDismissed: false,
     turnKey: '',
+    /** Turn key for which the "send the link" card was put away. */
+    waitDismissed: '',
     // Hot-seat privacy: the cover shows only when control passes between two *different* humans.
     lastHuman: (firstHumans.length === 1 ? firstHumans[0].id : null) as number | null,
   };
@@ -100,7 +113,10 @@ export function gameScreen(root: HTMLElement, nav: Nav, content: GameContent, sa
     const me = state.players[cur];
     const humans = humansOf(state);
     const over = state.phase === 'gameOver';
-    const isHumanTurn = me.kind === 'human' && !over;
+    const owner = turnOwner(state, store.link);
+    const isHumanTurn = me.kind === 'human' && owner.kind === 'local' && !over;
+    /** Play by link: a friend's seat is to play (send them the link). */
+    const remote = owner.kind === 'remote' ? owner.seat : null;
     const needHandOff = getSettings().handOffScreen && humans.length > 1 && isHumanTurn && ui.lastHuman !== cur;
     if (isHumanTurn && !needHandOff) ui.lastHuman = cur;
     const viewer: number | null = isHumanTurn ? (needHandOff ? null : cur) : ui.lastHuman;
@@ -126,7 +142,7 @@ export function gameScreen(root: HTMLElement, nav: Nav, content: GameContent, sa
       if (port !== a && port !== b) return false;
       return checkMove(content, state, cur, [port, port === a ? b : a]).ok;
     });
-    return { canBoard, state, cur, me, over, needHandOff, viewer, canAct, lock, effMode, reach, cityHere, deliverable, pickupable, movesLeft, budgetLeft };
+    return { canBoard, state, cur, me, over, owner, remote, needHandOff, viewer, canAct, lock, effMode, reach, cityHere, deliverable, pickupable, movesLeft, budgetLeft };
   };
   let d = derive();
 
@@ -502,6 +518,51 @@ export function gameScreen(root: HTMLElement, nav: Nav, content: GameContent, sa
     store.dispatch({ type: 'endTurn', player: store.state.turn.player });
   };
 
+  // ------------------------------------------------------------ play by link
+  /** The link for the current position, built ahead of the tap (share sheets need a direct tap). */
+  let prepared: { at: number; url: string } | null = null;
+  let preparing = -1;
+  const readyLink = (): string | null => {
+    const l = store.link;
+    if (!l) return null;
+    const at = l.actions.length;
+    if (prepared?.at === at) return prepared.url;
+    if (preparing !== at) {
+      preparing = at;
+      buildGameLink(l, store.state).then(
+        (url) => {
+          if (!alive || store.link?.actions.length !== at) return;
+          prepared = { at, url };
+          schedule();
+        },
+        (err: unknown) => {
+          console.error('[link] could not build the link', err);
+          toast('Could not build the game link', 'error');
+        },
+      );
+    }
+    return null;
+  };
+  const hasFriends = () => !!store.link && store.state.players.some((p) => p.kind === 'human' && !store.link!.mySeats.includes(p.id));
+  const sendTurn = () => {
+    const url = readyLink();
+    if (!url) return toast('Preparing the link…');
+    const s = store.state;
+    const seat = d.remote;
+    const text =
+      s.phase === 'gameOver'
+        ? `Chalkline Rails: the game is over. Open the link to see the final map.`
+        : seat != null
+          ? `Your turn in Chalkline Rails, ${s.players[seat].name}! (turn ${s.turn.number})`
+          : 'Chalkline Rails game link';
+    void shareLink(url, 'Chalkline Rails', text).then((ok) => ok && store.markSent());
+  };
+  const copyGameLink = () => {
+    const url = readyLink();
+    if (!url) return toast('Preparing the link…');
+    void copyLink(url).then((ok) => ok && store.markSent());
+  };
+
   // ------------------------------------------------------------------- layout
   const topbar = h('header', { class: 'topbar' });
   const fab = h('button', { class: 'fab', 'aria-label': 'Centre on train, tap again for the whole map', onclick: locate }, '⌖');
@@ -565,6 +626,33 @@ export function gameScreen(root: HTMLElement, nav: Nav, content: GameContent, sa
   const renderBar = (): Child => {
     const { me, cur, canAct, cityHere, effMode, lock, budgetLeft, movesLeft, state } = d;
     const p = ui.pending;
+    if (!store.aiBusy && store.link && (d.remote != null || d.owner.kind === 'remoteAi' || (d.over && hasFriends()))) {
+      const ready = readyLink() != null;
+      const sent = store.sent;
+      const text =
+        d.remote != null
+          ? sent
+            ? `Waiting for ${me.name} · link sent`
+            : `${me.name}’s turn — send them the link`
+          : d.over
+            ? sent
+              ? 'Game over · result sent'
+              : 'Game over — send your friends the final map'
+            : `${me.name} (AI) is played on your friend’s phone. Wait for their link.`;
+      return h(
+        'div',
+        { class: 'ctx-bar ctx-link' },
+        h('span', { class: 'ctx-text' }, text),
+        d.owner.kind !== 'remoteAi' && [
+          h('button', { class: 'btn btn-small', disabled: !ready, onclick: copyGameLink }, 'Copy link'),
+          h(
+            'button',
+            { class: `btn btn-small${sent ? '' : ' btn-primary'}`, disabled: !ready, onclick: sendTurn },
+            !ready ? 'Preparing…' : sent ? 'Send again' : d.over ? 'Send result' : 'Send turn',
+          ),
+        ],
+      );
+    }
     if (store.aiBusy) {
       return h(
         'div',
@@ -696,7 +784,9 @@ export function gameScreen(root: HTMLElement, nav: Nav, content: GameContent, sa
   };
 
   const renderOverlays = () => {
-    const key = `${ui.menu}|${ui.rules}|${ui.atlas}|${d.over && !ui.overDismissed}|${d.needHandOff ? d.cur : -1}`;
+    const showWait = d.remote != null && !store.aiBusy && ui.waitDismissed !== ui.turnKey;
+    const ready = showWait && readyLink() != null;
+    const key = `${ui.menu}|${ui.rules}|${ui.atlas}|${d.over && !ui.overDismissed}|${d.needHandOff ? d.cur : -1}|${showWait}|${ready}|${store.sent}`;
     if (key === lastOverlayKey) return;
     lastOverlayKey = key;
     const parts: Child[] = [];
@@ -708,6 +798,7 @@ export function gameScreen(root: HTMLElement, nav: Nav, content: GameContent, sa
         h('button', { class: 'btn btn-big', onclick: close }, 'Resume'),
         h('button', { class: 'btn btn-big', onclick: () => ((ui.menu = false), (ui.rules = true), schedule()) }, 'Rules'),
         learn.enabled && h('button', { class: 'btn btn-big', onclick: () => ((ui.menu = false), (ui.atlas = true), schedule()) }, 'Atlas & quiz'),
+        hasFriends() && h('button', { class: 'btn btn-big', onclick: () => ((ui.menu = false), copyGameLink(), schedule()) }, 'Copy game link'),
         h('button', { class: 'btn btn-big', onclick: () => exportGame(saveId).catch((e: Error) => toast(e.message, 'error')) }, 'Export save file'),
         h('button', { class: 'btn btn-big', onclick: nav.home }, 'Save & exit'),
         h('p', { class: 'hint' }, 'Your game saves automatically after every action.'),
@@ -745,7 +836,32 @@ export function gameScreen(root: HTMLElement, nav: Nav, content: GameContent, sa
       );
     }
     if (d.over && !ui.overDismissed) {
-      parts.push(gameOverCard(content, d.state, { onHome: nav.home, onNew: nav.newGame, onViewMap: () => ((ui.overDismissed = true), schedule()) }));
+      parts.push(
+        gameOverCard(content, d.state, {
+          onHome: nav.home,
+          onNew: nav.newGame,
+          onViewMap: () => ((ui.overDismissed = true), schedule()),
+          onSend: hasFriends()
+            ? () => {
+                ui.overDismissed = true;
+                sendTurn();
+                schedule();
+              }
+            : undefined,
+        }),
+      );
+    }
+    if (showWait && d.remote != null) {
+      parts.push(
+        waitingCard(d.state.players[d.remote], {
+          ready,
+          sent: store.sent,
+          onSend: sendTurn,
+          onCopy: copyGameLink,
+          onViewMap: () => ((ui.waitDismissed = ui.turnKey), schedule()),
+          onHome: nav.home,
+        }),
+      );
     }
     if (d.needHandOff) {
       parts.push(

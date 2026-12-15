@@ -5,6 +5,8 @@
  */
 import { applyAction } from '../engine/index.ts';
 import type { Action, ActionResult, GameContent, GameState } from '../engine/types.ts';
+import type { LinkInfo } from '../link/session.ts';
+import { holdsBaton } from '../link/session.ts';
 import { aiTiming, saveGame, stepMsFor } from '../storage/index.ts';
 import { runAiTurn } from './ai-bridge.ts';
 import { toast } from './components/toasts.ts';
@@ -75,6 +77,8 @@ export class GameStore {
   readonly content: GameContent;
   readonly saveId: string;
   state: GameState;
+  /** Play-by-link games: setup + full action log + local seats (null for ordinary games). */
+  readonly link: LinkInfo | null;
   anim: TrainAnim | null = null;
   aiBusy = false;
   aiLog: string[] = [];
@@ -85,10 +89,31 @@ export class GameStore {
   private skip = false;
   private disposed = false;
 
-  constructor(content: GameContent, saveId: string, state: GameState) {
+  constructor(content: GameContent, saveId: string, state: GameState, link: LinkInfo | null = null) {
     this.content = content;
     this.saveId = saveId;
     this.state = state;
+    this.link = link ? { ...link, actions: link.actions.slice(), mySeats: link.mySeats.slice() } : null;
+  }
+
+  /** Snapshot of the link info for saving (copies the log so later pushes do not race the write). */
+  private linkSnapshot(): LinkInfo | undefined {
+    const l = this.link;
+    return l ? { ...l, actions: l.actions.slice(), mySeats: l.mySeats.slice() } : undefined;
+  }
+
+  /** Record that the current position was sent to a friend. */
+  markSent(): void {
+    if (!this.link) return;
+    this.link.sentAt = this.link.actions.length;
+    saveGame(this.saveId, this.state, undefined, this.linkSnapshot()).catch(() => undefined);
+    this.emit();
+  }
+
+  /** Has this device sent the current position? */
+  get sent(): boolean {
+    const l = this.link;
+    return !!l && l.sentAt != null && l.sentAt >= l.actions.length;
   }
 
   getState(): GameState {
@@ -134,6 +159,7 @@ export class GameStore {
     }
     const prev = this.state;
     this.state = res.state;
+    this.link?.actions.push(action);
     for (const l of this.actionListeners) {
       try {
         l(action, prev, res.state);
@@ -148,7 +174,7 @@ export class GameStore {
           ? { player: action.player, path: action.path, start: performance.now(), msPerStep: stepMs }
           : null;
     }
-    saveGame(this.saveId, res.state).catch(() => toast('Autosave failed — storage may be full', 'error'));
+    saveGame(this.saveId, res.state, undefined, this.linkSnapshot()).catch(() => toast('Autosave failed — storage may be full', 'error'));
     this.emit();
     this.maybeRunAi();
     return res;
@@ -168,6 +194,8 @@ export class GameStore {
     const s = this.state;
     const p = s.players[s.turn.player];
     if (this.aiBusy || !p || p.kind !== 'ai' || s.phase === 'gameOver') return;
+    // Play by link: only the phone that made the last human move plays the AI seats.
+    if (!holdsBaton(s, this.link)) return;
     const key = `${s.turn.number}:${s.turn.player}`;
     if (this.aiKey === key) return;
     this.aiKey = key;
