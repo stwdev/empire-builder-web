@@ -39,7 +39,7 @@ export function mapVersionOf(content: GameContent): number {
  * True when a game recorded on board version `saved` (absent = 1: saves and
  * links from before board versions existed) cannot be continued on the
  * installed board: its mileposts have moved since. Only maps whose `version`
- * was bumped (so far only North America, version 2) ever report true; an
+ * was bumped (North America, South America and Europe are at version 2) ever report true; an
  * unknown map id is not "outdated" (callers report that separately).
  */
 export function isOutdatedMap(contentId: string, saved: number | undefined): boolean {
@@ -58,7 +58,7 @@ export const contentPackList: ContentPackInfo[] = [
   {
     id: southAmerica.map.id,
     name: southAmerica.map.name,
-    description: 'The real continent: Andes, Amazon and Pampas, 13 countries, 8 major cities, 26 real regional goods.',
+    description: 'The Caribbean to Chiloé and northern Patagonia: Andes, Amazon and Pampas, 13 countries, 8 major cities, 26 real regional goods.',
   },
   {
     id: northAmerica.map.id,
@@ -68,7 +68,7 @@ export const contentPackList: ContentPackInfo[] = [
   {
     id: europe.map.id,
     name: europe.map.name,
-    description: 'The real continent from Lisbon to Moscow and the North Cape to Istanbul: Alps, Rhine and Danube, 39 countries, 8 major cities, 28 real regional goods.',
+    description: 'Lisbon to Moscow and Trondheim to Istanbul: Alps, Rhine and Danube, 39 countries, 8 major cities, 28 real regional goods.',
   },
   {
     id: meridia.map.id,

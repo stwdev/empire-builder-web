@@ -202,11 +202,30 @@ describe('play by link: codec', () => {
     await rejectCode(openPayload(await tamper(text, (w) => { w.mv = 'x'; })), 'damaged');
   });
 
+  for (const [id, name] of [['south-america', 'South America'], ['europe', 'Europe']] as const) {
+    it(`refuses ${name} links from before the board was cropped (version 2)`, async () => {
+      const c = getContent(id)!;
+      assert.equal(c.map.version, 2);
+      const setup = setupFor(c, ['human', 'ai'], 7);
+      const g = botGame(c, setup, 6);
+      const text = await encodePayload(await makePayload(setup, g.actions, g.state, [0]));
+      const wire = JSON.parse(await inflateText(text)) as Record<string, unknown>;
+      assert.equal(wire.mv, 2);
+      const opened = await openPayload(text);
+      assert.equal(await stateHash(opened.state), await stateHash(g.state));
+      const e = await rejectCode(openPayload(await tamper(text, (w) => { delete w.mv; })), 'oldmap');
+      assert.match(e.message, new RegExp(`older version of the ${name} map and can’t be continued`));
+      assert.equal(e.gameId, setup.gameId);
+      await rejectCode(openPayload(await tamper(text, (w) => { w.mv = 1; })), 'oldmap');
+      await rejectCode(openPayload(await tamper(text, (w) => { w.mv = 3; })), 'newer');
+    });
+  }
+
   it('boards still at version 1 send no board version and old links keep working', async () => {
-    const sa = getContent('south-america')!;
-    assert.equal(sa.map.version, undefined);
-    const setup = setupFor(sa, ['human', 'human'], 4);
-    const text = await encodePayload(await makePayload(setup, [], start(sa, setup), [0]));
+    const mer = getContent('meridia')!;
+    assert.equal(mer.map.version, undefined);
+    const setup = setupFor(mer, ['human', 'human'], 4);
+    const text = await encodePayload(await makePayload(setup, [], start(mer, setup), [0]));
     const wire = JSON.parse(await inflateText(text)) as Record<string, unknown>;
     assert.ok(!('mv' in wire));
     await openPayload(text);

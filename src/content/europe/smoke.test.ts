@@ -55,13 +55,14 @@ function candidates(s: GameState, rng: { rng: number }): Action[] {
 
 describe('Europe smoke test', () => {
   for (const seed of [1, 2, 3]) {
-    it(`seed ${seed}: 80 random actions keep the game consistent`, () => {
+    // 100 tries: on this coast-heavy board a third or more of the random candidates are illegal
+    it(`seed ${seed}: 100 random actions keep the game consistent`, () => {
       const rng = { rng: seed * 104729 + 7 };
       let s = createGame(C, { seed, players });
       assert.equal(s.contentId, 'europe');
       let applied = 0;
       const kinds = new Set<string>();
-      for (let i = 0; i < 80 && s.phase !== 'gameOver'; i++) {
+      for (let i = 0; i < 100 && s.phase !== 'gameOver'; i++) {
         const action = pick(rng, candidates(s, rng));
         const res = applyAction(C, s, action);
         if (!res.ok) {

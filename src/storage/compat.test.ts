@@ -4,33 +4,37 @@ import { getContent, isOutdatedMap, mapVersionOf, outdatedMapMessage } from '../
 import { isOutdatedSave, mapVersionForSave } from './compat.ts';
 
 describe('board versions of saved games', () => {
-  it('North America is at board version 2; the other maps are unversioned (1)', () => {
-    assert.equal(mapVersionOf(getContent('north-america')!), 2);
-    for (const id of ['south-america', 'europe', 'meridia']) assert.equal(mapVersionOf(getContent(id)!), 1, id);
+  it('the cropped maps are at board version 2; Meridia is unversioned (1)', () => {
+    for (const id of ['north-america', 'south-america', 'europe']) assert.equal(mapVersionOf(getContent(id)!), 2, id);
+    assert.equal(mapVersionOf(getContent('meridia')!), 1);
   });
 
   it('treats a missing version as old only where the board was redesigned', () => {
-    assert.equal(isOutdatedMap('north-america', undefined), true);
-    assert.equal(isOutdatedMap('north-america', 1), true);
-    assert.equal(isOutdatedMap('north-america', 2), false);
-    for (const id of ['south-america', 'europe', 'meridia']) {
-      assert.equal(isOutdatedMap(id, undefined), false, id);
-      assert.equal(isOutdatedMap(id, 1), false, id);
+    for (const id of ['north-america', 'south-america', 'europe']) {
+      assert.equal(isOutdatedMap(id, undefined), true, id);
+      assert.equal(isOutdatedMap(id, 1), true, id);
+      assert.equal(isOutdatedMap(id, 2), false, id);
     }
+    assert.equal(isOutdatedMap('meridia', undefined), false);
+    assert.equal(isOutdatedMap('meridia', 1), false);
     assert.equal(isOutdatedMap('no-such-map', undefined), false);
   });
 
-  it('flags old North America saves (no mapVersion) and keeps everything else playable', () => {
-    assert.equal(isOutdatedSave({ contentId: 'north-america' }), true);
-    assert.equal(isOutdatedSave({ contentId: 'north-america', mapVersion: 2 }), false);
-    assert.equal(isOutdatedSave({ contentId: 'south-america' }), false);
-    assert.equal(isOutdatedSave({ contentId: 'europe' }), false);
+  it('flags old saves of cropped maps (no mapVersion) and keeps everything else playable', () => {
+    for (const id of ['north-america', 'south-america', 'europe']) {
+      assert.equal(isOutdatedSave({ contentId: id }), true, id);
+      assert.equal(isOutdatedSave({ contentId: id, mapVersion: 1 }), true, id);
+      assert.equal(isOutdatedSave({ contentId: id, mapVersion: 2 }), false, id);
+    }
+    assert.equal(isOutdatedSave({ contentId: 'meridia' }), false);
     assert.equal(isOutdatedSave({}), false); // saves from before the map picker are Meridia
   });
 
   it('stamps new saves with the installed board and never re-stamps an old save', () => {
     assert.equal(mapVersionForSave('north-america', undefined), 2);
-    assert.equal(mapVersionForSave('south-america', undefined), 1);
+    assert.equal(mapVersionForSave('south-america', undefined), 2);
+    assert.equal(mapVersionForSave('europe', undefined), 2);
+    assert.equal(mapVersionForSave('meridia', undefined), 1);
     // an existing save keeps whatever it was made with (absent stays absent, so it stays "old")
     assert.equal(mapVersionForSave('north-america', { contentId: 'north-america' }), undefined);
     assert.equal(mapVersionForSave('north-america', { contentId: 'north-america', mapVersion: 2 }), 2);
@@ -39,5 +43,7 @@ describe('board versions of saved games', () => {
 
   it('explains the problem in plain words', () => {
     assert.match(outdatedMapMessage('north-america'), /older version of the North America map and can’t be continued/);
+    assert.match(outdatedMapMessage('south-america'), /older version of the South America map and can’t be continued/);
+    assert.match(outdatedMapMessage('europe'), /older version of the Europe map and can’t be continued/);
   });
 });

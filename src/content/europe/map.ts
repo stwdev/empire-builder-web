@@ -4,136 +4,114 @@
 
 import type { MapDef, MilepostId } from '../../engine/types.ts';
 
-const COLS = 50;
+const COLS = 47;
 /** Milepost id from lattice column/row (odd rows are offset half a step right). */
 const mp = (col: number, row: number): MilepostId => row * COLS + col;
 
 export const europeMap: MapDef = {
   id: 'europe',
   name: 'Europe',
-  cols: 50,
-  rows: 58,
+  // Board version: bump MAP_VERSION in gen/design.ts when mileposts move (old saves and links are then refused).
+  version: 2,
+  cols: 47,
+  rows: 46,
   // ' ' sea, '.' plain, 'h' hills, 'P' peaks, 'j' jungle (city mileposts are overridden by `cities`)
   terrainGrid: [
-    '                                                  ', // 0
-    '                                ...               ', // 1
-    '                               h....              ', // 2
-    '                             hPh.........         ', // 3
-    '                            hPPh...........      .', // 4
-    '                           hhPh............   ....', // 5
-    '                           hhhh...................', // 6
-    '                          hPhh............ .......', // 7
-    '                          hhh..........    .......', // 8
-    '                         hhh...........    .......', // 9
-    '                         hPh.... ........ ........', // 10
-    '                        hPhh...  .................', // 11
-    '                       .hPhhh.. ..................', // 12
-    '                      hhhhhh.. ...................', // 13
-    '                     hhhhh...  ...................', // 14
-    '                   .hhhhh...   ...................', // 15
-    '                   .hPhh.....  ...................', // 16
-    '                   hhPh.....   ...................', // 17
-    '                   .hhh......   ...  .............', // 18
-    '                   hPh.......      ...............', // 19
-    '           ..      hPh........   .................', // 20
-    '          hh.      hh. .....     .................', // 21
-    '          hhh.          ....      ................', // 22
-    '          hh.           ....   .. ................', // 23
-    '        . ...        ..  ...    ..................', // 24
-    '       .. .h.        .. ...    ...................', // 25
-    '      .... .h.       .....      ..................', // 26
-    '      ...  .h.       ..       ....................', // 27
-    '     .... ..h.        . .. .......................', // 28
-    '    ....  h...     ...............................', // 29
-    '         .......  ................................', // 30
-    '          .....  .................................', // 31
-    '         ......  .................................', // 32
-    '              .......hh...........................', // 33
-    '              ....h..hh.hhhh......................', // 34
-    '        .. ...................hh..................', // 35
-    '         ...............hh...hhPhhh...............', // 36
-    '         ...............hh...hhhhhh............ ..', // 37
-    '           ........hh..hhhh.......hhh.......... ..', // 38
-    '           .......hhhhhhhPP........hh........   ..', // 39
-    '           .......hhhPhhPhhh......h.hh...   ... hh', // 40
-    '           ...hh.hPh..hhhh........hPhh...   .h    ', // 41
-    '    .      ...hhhhhP.....hh......hhPhh...         ', // 42
-    '  ..hhh   ....h..hhh.... hhh.....hhh....          ', // 43
-    '   .hPPPPhhhh.....hPhhhh   hh...........          ', // 44
-    '  ...hhhhhhPPhh ..h   hh.  hhh...hh...h           ', // 45
-    '  ......hhhhPhP       .hhh   hhhh.hhhhh.     ..hh ', // 46
-    '  ......hh..hhh     h ..PP   hPP..PP...... hhhhhhh', // 47
-    '  .hhh...h...           hhh.   hh.hhhh.....hh.....', // 48
-    ' ........h..       ..   .hh.   hh...... ..hhh.....', // 49
-    ' ..........         ..    hh.. .hhPh  ..hhhhhhh...', // 50
-    ' .hhhhh....        .h     hh   .hP    .hhhhhhhh...', // 51
-    ' ...hhhh.hh         .       h   .hh.   .hhhhhhh.hh', // 52
-    '   .hhPhhh                 h    .hh.  .....hhhhhh.', // 53
-    '    hhhPh               ..P      .h     ..hhhhhh  ', // 54
-    '                       .hhP      ..    ..hh  .    ', // 55
-    '                          h                       ', // 56
-    '                                                  ', // 57
+    '                       .hPhhh.. ...............', // 0
+    '                      hhhhhh.. ................', // 1
+    '                     hhhhh...  ................', // 2
+    '                   .hhhhh...   ................', // 3
+    '                   .hPhh.....  ................', // 4
+    '                   hhPh.....   ................', // 5
+    '                   .hhh......   ...  ..........', // 6
+    '                   hPh.......      ............', // 7
+    '           ..      hPh........   ..............', // 8
+    '          hh.      hh. .....     ..............', // 9
+    '          hhh.          ....      .............', // 10
+    '          hh.           ....   .. .............', // 11
+    '        . ...        ..  ...    ...............', // 12
+    '       .. .h.        .. ...    ................', // 13
+    '      .... .h.       .....      ...............', // 14
+    '      ...  .h.       ..       .................', // 15
+    '     .... ..h.        . .. ....................', // 16
+    '    ....  h...     ............................', // 17
+    '         .......  .............................', // 18
+    '          .....  ..............................', // 19
+    '         ......  ..............................', // 20
+    '              .......hh........................', // 21
+    '              ....h..hh.hhhh...................', // 22
+    '        .. ...................hh...............', // 23
+    '         ...............hh...hhPhhh............', // 24
+    '         ...............hh...hhhhhh............', // 25
+    '           ........hh..hhhh.......hhh..........', // 26
+    '           .......hhhhhhhPP........hh........  ', // 27
+    '           .......hhhPhhPhhh......h.hh...   ...', // 28
+    '           ...hh.hPh..hhhh........hPhh...   .h ', // 29
+    '    .      ...hhhhhP.....hh......hhPhh...      ', // 30
+    '  ..hhh   ....h..hhh.... hhh.....hhh....       ', // 31
+    '   .hPPPPhhhh.....hPhhhh   hh...........       ', // 32
+    '  ...hhhhhhPPhh ..h   hh.  hhh...hh...h        ', // 33
+    '  ......hhhhPhP       .hhh   hhhh.hhhhh.       ', // 34
+    '  ......hh..hhh     h ..PP   hPP..PP.....      ', // 35
+    '  .hhh...h...           hhh.   hh.hhhh....     ', // 36
+    ' ........h..       ..   .hh.   hh........      ', // 37
+    ' ..........         ..    hh.. .hhPh  .        ', // 38
+    ' .hhhhh....        .h     hh   .hP             ', // 39
+    ' ...hhhh.hh         .       h   .hh.           ', // 40
+    '   .hhPhhh                 h    .hh.           ', // 41
+    '    hhhPh               ..P      .h            ', // 42
+    '                       .hhP      ..            ', // 43
+    '                          h                    ', // 44
+    '                                               ', // 45
   ],
   // B = British Isles, W = Western Europe, I = Iberia, A = Alps & Italy, C = Central Europe, N = Nordic & Baltic, E = Eastern Europe, K = Balkans & Black Sea
   regionGrid: [
-    '                                                  ', // 0
-    '                                NNN               ', // 1
-    '                               NNNNN              ', // 2
-    '                             NNNNNNEEEEEE         ', // 3
-    '                            NNNNNNNEEEEEEEE      E', // 4
-    '                           NNNNNNNNEEEEEEEE   EEEE', // 5
-    '                           NNNNNNNNNEEEEEEEEEEEEEE', // 6
-    '                          NNNNNNNNNEEEEEEE EEEEEEE', // 7
-    '                          NNNNNNNNNNEEE    EEEEEEE', // 8
-    '                         NNNNNNNNNNNEEE    EEEEEEE', // 9
-    '                         NNNNNNN NNNNEEEE EEEEEEEE', // 10
-    '                        NNNNNNN  NNNNEEEEEEEEEEEEE', // 11
-    '                       NNNNNNNN NNNNNEEEEEEEEEEEEE', // 12
-    '                      NNNNNNNN NNNNNNNEEEEEEEEEEEE', // 13
-    '                     NNNNNNNN  NNNNNNNEEEEEEEEEEEE', // 14
-    '                   NNNNNNNNN   NNNNNNEEEEEEEEEEEEE', // 15
-    '                   NNNNNNNNNN  NNNNNNEEEEEEEEEEEEE', // 16
-    '                   NNNNNNNNN   NNNNNEEEEEEEEEEEEEE', // 17
-    '                   NNNNNNNNNN   NNN  EEEEEEEEEEEEE', // 18
-    '                   NNNNNNNNNN      NEEEEEEEEEEEEEE', // 19
-    '           BB      NNNNNNNNNNN   NNNEEEEEEEEEEEEEE', // 20
-    '          BBB      NNN NNNNN     NNNEEEEEEEEEEEEEE', // 21
-    '          BBBB          NNNN      NNEEEEEEEEEEEEEE', // 22
-    '          BBB           NNNN   NN NNNEEEEEEEEEEEEE', // 23
-    '        B BBB        NN  NNN    NNNNNEEEEEEEEEEEEE', // 24
-    '       BB BBB        NN NNN    NNNNNEEEEEEEEEEEEEE', // 25
-    '      BBBB BBB       NNNNN      NNNNEEEEEEEEEEEEEE', // 26
-    '      BBB  BBB       CN       NNNNNEEEEEEEEEEEEEEE', // 27
-    '     BBBB BBBB        C CC CCCCCCCNEEEEEEEEEEEEEEE', // 28
-    '    BBBB  BBBB     WCCCCCCCCCCCCCCEEEEEEEEEEEEEEEE', // 29
-    '         BBBBBBB  WWCCCCCCCCCCCCCCEEEEEEEEEEEEEEEE', // 30
-    '          BBBBB  WWCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEE', // 31
-    '         BBBBBB  WWCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEE', // 32
-    '              WWWWCCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEE', // 33
-    '              WWWWWCCCCCCCCCCCCCCCEEEEEEEEEEEEEEEE', // 34
-    '        WW WWWWWWWWCCCCCCCCCCCCCCEEEEEEEEEEEEEEEEE', // 35
-    '         WWWWWWWWWWWCCCCCCCCCCCCCCEEEEEEEEEEEEEEEE', // 36
-    '         WWWWWWWWWWWCCCCCCAACCCCCEEEEEEEEEEEEEE EE', // 37
-    '           WWWWWWWWWCCCCCAAAACCCCCKEKKEEEEEEEEE EE', // 38
-    '           WWWWWWWWAAACAAAAACCCCCKKKKKEEEEEEE   EE', // 39
-    '           WWWWWWWWAAAAAAAAACCCCCKKKKKKEE   EEE EE', // 40
-    '           WWWWWWWAAAAAAAAAKCCCKKKKKKKKEE   EE    ', // 41
-    '    I      WWWWWWWWAAAAAAAAKKKKKKKKKKKKKK         ', // 42
-    '  IIIII   WWWWWWWWAAAAAA KKKKKKKKKKKKKKK          ', // 43
-    '   IIIIIIIWWWWWWWWWAAAAA   KKKKKKKKKKKKK          ', // 44
-    '  IIIIIIIIIIWWW WWW   AAA  KKKKKKKKKKKK           ', // 45
-    '  IIIIIIIIIIIIW       AAAA   KKKKKKKKKKK     KKKK ', // 46
-    '  IIIIIIIIIIIII     W AAAA   KKKKKKKKKKKKK KKKKKKK', // 47
-    '  IIIIIIIIIII           AAAA   KKKKKKKKKKKKKKKKKKK', // 48
-    ' IIIIIIIIIII       AA   AAAA   KKKKKKKK KKKKKKKKKK', // 49
-    ' IIIIIIIIII         AA    AAAA KKKKK  KKKKKKKKKKKK', // 50
-    ' IIIIIIIIII        AA     AA   KKK    KKKKKKKKKKKK', // 51
-    ' IIIIIIIIII         A       A   KKKK   KKKKKKKKKKK', // 52
-    '   IIIIIII                 A    KKKK  KKKKKKKKKKKK', // 53
-    '    IIIII               AAA      KK     KKKKKKKK  ', // 54
-    '                       AAAA      KK    KKKK  K    ', // 55
-    '                          A                       ', // 56
-    '                                                  ', // 57
+    '                       NNNNNNNN NNNNNEEEEEEEEEE', // 0
+    '                      NNNNNNNN NNNNNNNEEEEEEEEE', // 1
+    '                     NNNNNNNN  NNNNNNNEEEEEEEEE', // 2
+    '                   NNNNNNNNN   NNNNNNEEEEEEEEEE', // 3
+    '                   NNNNNNNNNN  NNNNNNEEEEEEEEEE', // 4
+    '                   NNNNNNNNN   NNNNNEEEEEEEEEEE', // 5
+    '                   NNNNNNNNNN   NNN  EEEEEEEEEE', // 6
+    '                   NNNNNNNNNN      NEEEEEEEEEEE', // 7
+    '           BB      NNNNNNNNNNN   NNNEEEEEEEEEEE', // 8
+    '          BBB      NNN NNNNN     NNNEEEEEEEEEEE', // 9
+    '          BBBB          NNNN      NNEEEEEEEEEEE', // 10
+    '          BBB           NNNN   NN NNNEEEEEEEEEE', // 11
+    '        B BBB        NN  NNN    NNNNNEEEEEEEEEE', // 12
+    '       BB BBB        NN NNN    NNNNNEEEEEEEEEEE', // 13
+    '      BBBB BBB       NNNNN      NNNNEEEEEEEEEEE', // 14
+    '      BBB  BBB       CN       NNNNNEEEEEEEEEEEE', // 15
+    '     BBBB BBBB        C CC CCCCCCCNEEEEEEEEEEEE', // 16
+    '    BBBB  BBBB     WCCCCCCCCCCCCCCEEEEEEEEEEEEE', // 17
+    '         BBBBBBB  WWCCCCCCCCCCCCCCEEEEEEEEEEEEE', // 18
+    '          BBBBB  WWCCCCCCCCCCCCCCCEEEEEEEEEEEEE', // 19
+    '         BBBBBB  WWCCCCCCCCCCCCCCCEEEEEEEEEEEEE', // 20
+    '              WWWWCCCCCCCCCCCCCCCCEEEEEEEEEEEEE', // 21
+    '              WWWWWCCCCCCCCCCCCCCCEEEEEEEEEEEEE', // 22
+    '        WW WWWWWWWWCCCCCCCCCCCCCCEEEEEEEEEEEEEE', // 23
+    '         WWWWWWWWWWWCCCCCCCCCCCCCCEEEEEEEEEEEEE', // 24
+    '         WWWWWWWWWWWCCCCCCAACCCCCEEEEEEEEEEEEEE', // 25
+    '           WWWWWWWWWCCCCCAAAACCCCCKEKKEEEEEEEEE', // 26
+    '           WWWWWWWWAAACAAAAACCCCCKKKKKEEEEEEE  ', // 27
+    '           WWWWWWWWAAAAAAAAACCCCCKKKKKKEE   EEE', // 28
+    '           WWWWWWWAAAAAAAAAKCCCKKKKKKKKEE   EE ', // 29
+    '    I      WWWWWWWWAAAAAAAAKKKKKKKKKKKKKK      ', // 30
+    '  IIIII   WWWWWWWWAAAAAA KKKKKKKKKKKKKKK       ', // 31
+    '   IIIIIIIWWWWWWWWWAAAAA   KKKKKKKKKKKKK       ', // 32
+    '  IIIIIIIIIIWWW WWW   AAA  KKKKKKKKKKKK        ', // 33
+    '  IIIIIIIIIIIIW       AAAA   KKKKKKKKKKK       ', // 34
+    '  IIIIIIIIIIIII     W AAAA   KKKKKKKKKKKK      ', // 35
+    '  IIIIIIIIIII           AAAA   KKKKKKKKKKK     ', // 36
+    ' IIIIIIIIIII       AA   AAAA   KKKKKKKKKK      ', // 37
+    ' IIIIIIIIII         AA    AAAA KKKKK  K        ', // 38
+    ' IIIIIIIIII        AA     AA   KKK             ', // 39
+    ' IIIIIIIIII         A       A   KKKK           ', // 40
+    '   IIIIIII                 A    KKKK           ', // 41
+    '    IIIII               AAA      KK            ', // 42
+    '                       AAAA      KK            ', // 43
+    '                          A                    ', // 44
+    '                                               ', // 45
   ],
   regions: [
     { id: 'B', name: 'British Isles' },
@@ -188,166 +166,148 @@ export const europeMap: MapDef = {
   ],
   // A = Albania, a = Austria, W = Belarus, b = Belgium, B = Bosnia and Herzegovina, Y = Bulgaria, g = Croatia, z = Czechia, k = Denmark, t = Estonia, q = Finland, f = France, d = Germany, G = Greece, h = Hungary, r = Ireland, i = Italy, K = Kosovo, v = Latvia, w = Lithuania, l = Luxembourg, D = Moldova, M = Montenegro, n = Netherlands, N = North Macedonia, o = Norway, y = Poland, p = Portugal, R = Romania, X = Russia, S = Serbia, x = Slovakia, j = Slovenia, e = Spain, s = Sweden, c = Switzerland, T = Türkiye, U = Ukraine, u = United Kingdom
   countryGrid: [
-    '                                                  ', // 0
-    '                                ooo               ', // 1
-    '                               ooooo              ', // 2
-    '                             ooooqoXXXXXX         ', // 3
-    '                            oooooqqXXXXXXXX      X', // 4
-    '                           oossqqqqXXXXXXXX   XXXX', // 5
-    '                           ossssqqqqXXXXXXXXXXXXXX', // 6
-    '                          osssssqqqXXXXXXX XXXXXXX', // 7
-    '                          ossssssqqqXXX    XXXXXXX', // 8
-    '                         oosssssqqqqXXX    XXXXXXX', // 9
-    '                         ossssss qqqqXXXX XXXXXXXX', // 10
-    '                        oosssss  qqqqXXXXXXXXXXXXX', // 11
-    '                       ooosssss qqqqqXXXXXXXXXXXXX', // 12
-    '                      ooosssss qqqqqqqXXXXXXXXXXXX', // 13
-    '                     oooossss  qqqqqqqXXXXXXXXXXXX', // 14
-    '                   ooooossss   qqqqqqXXXXXXXXXXXXX', // 15
-    '                   oooooossss  qqqqqqXXXXXXXXXXXXX', // 16
-    '                   ooooossss   qqqqqXXXXXXXXXXXXXX', // 17
-    '                   oooooossss   qqq  XXXXXXXXXXXXX', // 18
-    '                   ooooosssss      tXXXXXXXXXXXXXX', // 19
-    '           uu      ooooossssss   tttXXXXXXXXXXXXXX', // 20
-    '          uuu      ooo sssss     tttXXXXXXXXXXXXXX', // 21
-    '          uuuu          ssss      vvXXXXXXXXXXXXXX', // 22
-    '          uuu           ssss   vv vvvXXXXXXXXXXXXX', // 23
-    '        u uuu        kk  sss    vvvvvXXXXXXXXXXXXX', // 24
-    '       ru uuu        kk sss    wwwwvWWWXXXXXXXXXXX', // 25
-    '      rrru uuu       kkkks      wwwwWWWWXXXXXXXXXX', // 26
-    '      rrr  uuu       dk       XXXwwWWWWWXXXXXXXXXX', // 27
-    '     rrrr uuuu        d dd yyyyyyywWWWWWWWXXXXXXXX', // 28
-    '    rrrr  uuuu     nddddddyyyyyyyyWWWWWWWXXXXXXXXX', // 29
-    '         uuuuuuu  nnddddddyyyyyyyyWWWWWWWXUXXXXXXX', // 30
-    '          uuuuu  nndddddddyyyyyyyyWWWWWWUUUUXXXXXX', // 31
-    '         uuuuuu  nnddddddddyyyyyyyWUUUUUUUUUUUUXXX', // 32
-    '              ffbbddddddddyyyyyyyyUUUUUUUUUUUUUUUX', // 33
-    '              fffbbddddddzzzyyyyyyUUUUUUUUUUUUUUUX', // 34
-    '        ff ffffffbldddddzzzzzyyyyUUUUUUUUUUUUUUUUX', // 35
-    '         fffffffffffdddddzzzzzxxxyUUUUUUUUUUUUUUUX', // 36
-    '         fffffffffffdddddzaaxxxxxUUUUDDUUUUUUUU XX', // 37
-    '           fffffffffdddddaaaaxxhhhRURRDDUUUUUUU XX', // 38
-    '           ffffffffccadaaaaahhhhhRRRRRDDUUUUU   XX', // 39
-    '           ffffffffcccciaaaahhhhhRRRRRRDD   UUU XX', // 40
-    '           fffffffccciiiijjghhhRRRRRRRRUU   UU    ', // 41
-    '    e      ffffffffiiiiiijjggggSSRRRRRRRR         ', // 42
-    '  eeeee   ffffffffiiiiii ggBBBSSSRRRRRRR          ', // 43
-    '   eeeeeeefffffffffiiiii   gBBBSSSRRRRYY          ', // 44
-    '  pppeeeeeeefff fff   iii  gBBBSSSYYYYY           ', // 45
-    '  pppeeeeeeeeef       iiii   BBMKSSYYYYY     TTTT ', // 46
-    '  ppeeeeeeeeeee     f iiii   gMKKSYYYYTTTT TTTTTTT', // 47
-    '  ppeeeeeeeee           iiii   ANNNYYYTTTTTTTTTTTT', // 48
-    ' ppeeeeeeeee       ii   iiii   ANNGGGGT TTTTTTTTTT', // 49
-    ' pppeeeeeee         ii    iiii AAGGG  TTTTTTTTTTTT', // 50
-    ' ppeeeeeeee        ii     ii   AGG    TTTTTTTTTTTT', // 51
-    ' ppeeeeeeee         i       i   GGGG   TTTTTTTTTTT', // 52
-    '   eeeeeee                 i    GGGG  TTTTTTTTTTTT', // 53
-    '    eeeee               iii      GG     TTTTTTTT  ', // 54
-    '                       iiii      GG    TTTT  T    ', // 55
-    '                          i                       ', // 56
-    '                                                  ', // 57
+    '                       ooosssss qqqqqXXXXXXXXXX', // 0
+    '                      ooosssss qqqqqqqXXXXXXXXX', // 1
+    '                     oooossss  qqqqqqqXXXXXXXXX', // 2
+    '                   ooooossss   qqqqqqXXXXXXXXXX', // 3
+    '                   oooooossss  qqqqqqXXXXXXXXXX', // 4
+    '                   ooooossss   qqqqqXXXXXXXXXXX', // 5
+    '                   oooooossss   qqq  XXXXXXXXXX', // 6
+    '                   ooooosssss      tXXXXXXXXXXX', // 7
+    '           uu      ooooossssss   tttXXXXXXXXXXX', // 8
+    '          uuu      ooo sssss     tttXXXXXXXXXXX', // 9
+    '          uuuu          ssss      vvXXXXXXXXXXX', // 10
+    '          uuu           ssss   vv vvvXXXXXXXXXX', // 11
+    '        u uuu        kk  sss    vvvvvXXXXXXXXXX', // 12
+    '       ru uuu        kk sss    wwwwvWWWXXXXXXXX', // 13
+    '      rrru uuu       kkkks      wwwwWWWWXXXXXXX', // 14
+    '      rrr  uuu       dk       XXXwwWWWWWXXXXXXX', // 15
+    '     rrrr uuuu        d dd yyyyyyywWWWWWWWXXXXX', // 16
+    '    rrrr  uuuu     nddddddyyyyyyyyWWWWWWWXXXXXX', // 17
+    '         uuuuuuu  nnddddddyyyyyyyyWWWWWWWXUXXXX', // 18
+    '          uuuuu  nndddddddyyyyyyyyWWWWWWUUUUXXX', // 19
+    '         uuuuuu  nnddddddddyyyyyyyWUUUUUUUUUUUU', // 20
+    '              ffbbddddddddyyyyyyyyUUUUUUUUUUUUU', // 21
+    '              fffbbddddddzzzyyyyyyUUUUUUUUUUUUU', // 22
+    '        ff ffffffbldddddzzzzzyyyyUUUUUUUUUUUUUU', // 23
+    '         fffffffffffdddddzzzzzxxxyUUUUUUUUUUUUU', // 24
+    '         fffffffffffdddddzaaxxxxxUUUUDDUUUUUUUU', // 25
+    '           fffffffffdddddaaaaxxhhhRURRDDUUUUUUU', // 26
+    '           ffffffffccadaaaaahhhhhRRRRRDDUUUUU  ', // 27
+    '           ffffffffcccciaaaahhhhhRRRRRRDD   UUU', // 28
+    '           fffffffccciiiijjghhhRRRRRRRRUU   UU ', // 29
+    '    e      ffffffffiiiiiijjggggSSRRRRRRRR      ', // 30
+    '  eeeee   ffffffffiiiiii ggBBBSSSRRRRRRR       ', // 31
+    '   eeeeeeefffffffffiiiii   gBBBSSSRRRRYY       ', // 32
+    '  pppeeeeeeefff fff   iii  gBBBSSSYYYYY        ', // 33
+    '  pppeeeeeeeeef       iiii   BBMKSSYYYYY       ', // 34
+    '  ppeeeeeeeeeee     f iiii   gMKKSYYYYTTT      ', // 35
+    '  ppeeeeeeeee           iiii   ANNNYYYTTTT     ', // 36
+    ' ppeeeeeeeee       ii   iiii   ANNGGGGTTT      ', // 37
+    ' pppeeeeeee         ii    iiii AAGGG  T        ', // 38
+    ' ppeeeeeeee        ii     ii   AGG             ', // 39
+    ' ppeeeeeeee         i       i   GGGG           ', // 40
+    '   eeeeeee                 i    GGGG           ', // 41
+    '    eeeee               iii      GG            ', // 42
+    '                       iiii      GG            ', // 43
+    '                          i                    ', // 44
+    '                                               ', // 45
   ],
   features: [
-    { id: 'alps', name: 'Alps', kind: 'range', labelAt: mp(22, 40) },
-    { id: 'pyrenees', name: 'Pyrenees', kind: 'range', labelAt: mp(12, 46) },
-    { id: 'cantabrian', name: 'Cantabrian Mountains', kind: 'range', labelAt: mp(6, 44) },
-    { id: 'meseta', name: 'Meseta Central', kind: 'plateau', labelAt: mp(7, 50) },
-    { id: 'massifcentral', name: 'Massif Central', kind: 'plateau', labelAt: mp(15, 42) },
-    { id: 'blackforest', name: 'Black Forest', kind: 'range', labelAt: mp(20, 38) },
-    { id: 'apennines', name: 'Apennines', kind: 'range', labelAt: mp(24, 47) },
-    { id: 'povalley', name: 'Po Valley', kind: 'plain', labelAt: mp(21, 43) },
-    { id: 'carpathians', name: 'Carpathians', kind: 'range', labelAt: mp(35, 39) },
-    { id: 'dinaricalps', name: 'Dinaric Alps', kind: 'range', labelAt: mp(28, 45) },
-    { id: 'balkanmts', name: 'Balkan Mountains', kind: 'range', labelAt: mp(36, 46) },
-    { id: 'balkanpeninsula', name: 'Balkan Peninsula', kind: 'other', labelAt: mp(33, 46) },
-    { id: 'pannonian', name: 'Pannonian Basin', kind: 'basin', labelAt: mp(31, 40) },
-    { id: 'wallachia', name: 'Wallachian Plain', kind: 'plain', labelAt: mp(36, 44) },
-    { id: 'northeuropeanplain', name: 'North European Plain', kind: 'plain', labelAt: mp(29, 30) },
-    { id: 'scandinavianmts', name: 'Scandinavian Mountains', kind: 'range', labelAt: mp(25, 11) },
-    { id: 'finnishlakeland', name: 'Finnish Lakeland', kind: 'other', labelAt: mp(35, 15) },
-    { id: 'jutland', name: 'Jutland', kind: 'other', labelAt: mp(21, 25) },
-    { id: 'kola', name: 'Kola Peninsula', kind: 'other', labelAt: mp(39, 5) },
-    { id: 'highlands', name: 'Scottish Highlands', kind: 'range', labelAt: mp(11, 22) },
-    { id: 'peloponnese', name: 'Peloponnese', kind: 'other', labelAt: mp(34, 55) },
-    { id: 'bosporus', name: 'Bosporus', kind: 'other', labelAt: mp(41, 48) },
-    { id: 'anatolia', name: 'Anatolia', kind: 'plateau', labelAt: mp(44, 50) },
+    { id: 'alps', name: 'Alps', kind: 'range', labelAt: mp(22, 28) },
+    { id: 'pyrenees', name: 'Pyrenees', kind: 'range', labelAt: mp(12, 34) },
+    { id: 'cantabrian', name: 'Cantabrian Mountains', kind: 'range', labelAt: mp(6, 32) },
+    { id: 'meseta', name: 'Meseta Central', kind: 'plateau', labelAt: mp(7, 38) },
+    { id: 'massifcentral', name: 'Massif Central', kind: 'plateau', labelAt: mp(15, 30) },
+    { id: 'blackforest', name: 'Black Forest', kind: 'range', labelAt: mp(20, 26) },
+    { id: 'apennines', name: 'Apennines', kind: 'range', labelAt: mp(24, 35) },
+    { id: 'povalley', name: 'Po Valley', kind: 'plain', labelAt: mp(21, 31) },
+    { id: 'carpathians', name: 'Carpathians', kind: 'range', labelAt: mp(35, 27) },
+    { id: 'dinaricalps', name: 'Dinaric Alps', kind: 'range', labelAt: mp(28, 33) },
+    { id: 'balkanmts', name: 'Balkan Mountains', kind: 'range', labelAt: mp(36, 34) },
+    { id: 'balkanpeninsula', name: 'Balkan Peninsula', kind: 'other', labelAt: mp(33, 34) },
+    { id: 'pannonian', name: 'Pannonian Basin', kind: 'basin', labelAt: mp(31, 28) },
+    { id: 'wallachia', name: 'Wallachian Plain', kind: 'plain', labelAt: mp(36, 32) },
+    { id: 'northeuropeanplain', name: 'North European Plain', kind: 'plain', labelAt: mp(29, 18) },
+    { id: 'scandinavianmts', name: 'Scandinavian Mountains', kind: 'range', labelAt: mp(25, 2) },
+    { id: 'finnishlakeland', name: 'Finnish Lakeland', kind: 'other', labelAt: mp(35, 3) },
+    { id: 'jutland', name: 'Jutland', kind: 'other', labelAt: mp(21, 13) },
+    { id: 'highlands', name: 'Scottish Highlands', kind: 'range', labelAt: mp(11, 10) },
+    { id: 'peloponnese', name: 'Peloponnese', kind: 'other', labelAt: mp(34, 43) },
+    { id: 'bosporus', name: 'Bosporus', kind: 'other', labelAt: mp(41, 36) },
   ],
   cities: [
     // capitals
-    { id: 'london', name: 'London', kind: 'capital', milepost: mp(13, 31), supplies: [], country: 'uk' },
-    { id: 'paris', name: 'Paris', kind: 'capital', milepost: mp(15, 36), supplies: ['wheat'], country: 'fr' },
-    { id: 'madrid', name: 'Madrid', kind: 'capital', milepost: mp(7, 48), supplies: ['wine'], country: 'es' },
-    { id: 'berlin', name: 'Berlin', kind: 'capital', milepost: mp(24, 31), supplies: [], country: 'de' },
-    { id: 'milan', name: 'Milan', kind: 'capital', milepost: mp(21, 42), supplies: ['textiles'], country: 'it' },
-    { id: 'vienna', name: 'Vienna', kind: 'capital', milepost: mp(28, 38), supplies: [], country: 'at' },
-    { id: 'moscow', name: 'Moscow', kind: 'capital', milepost: mp(44, 23), supplies: [], country: 'ru' },
-    { id: 'istanbul', name: 'Istanbul', kind: 'capital', milepost: mp(41, 48), supplies: ['textiles'], country: 'tr' },
+    { id: 'london', name: 'London', kind: 'capital', milepost: mp(13, 19), supplies: [], country: 'uk' },
+    { id: 'paris', name: 'Paris', kind: 'capital', milepost: mp(15, 24), supplies: ['wheat'], country: 'fr' },
+    { id: 'madrid', name: 'Madrid', kind: 'capital', milepost: mp(7, 36), supplies: ['wine'], country: 'es' },
+    { id: 'berlin', name: 'Berlin', kind: 'capital', milepost: mp(24, 19), supplies: [], country: 'de' },
+    { id: 'milan', name: 'Milan', kind: 'capital', milepost: mp(21, 30), supplies: ['textiles'], country: 'it' },
+    { id: 'vienna', name: 'Vienna', kind: 'capital', milepost: mp(28, 26), supplies: [], country: 'at' },
+    { id: 'moscow', name: 'Moscow', kind: 'capital', milepost: mp(44, 11), supplies: [], country: 'ru' },
+    { id: 'istanbul', name: 'Istanbul', kind: 'capital', milepost: mp(40, 36), supplies: ['textiles'], country: 'tr' },
     // towns
-    { id: 'lisbon', name: 'Lisbon', kind: 'town', milepost: mp(1, 50), supplies: ['cork'], country: 'pt' },
-    { id: 'barcelona', name: 'Barcelona', kind: 'town', milepost: mp(13, 47), supplies: ['cars'], country: 'es' },
-    { id: 'lyon', name: 'Lyon', kind: 'town', milepost: mp(16, 41), supplies: ['chemicals'], country: 'fr' },
-    { id: 'amsterdam', name: 'Amsterdam', kind: 'town', milepost: mp(17, 31), supplies: ['flowers', 'cheese'], country: 'nl' },
-    { id: 'hamburg', name: 'Hamburg', kind: 'town', milepost: mp(22, 29), supplies: ['potatoes'], country: 'de' },
-    { id: 'munich', name: 'Munich', kind: 'town', milepost: mp(23, 38), supplies: ['beer'], country: 'de' },
-    { id: 'rome', name: 'Rome', kind: 'town', milepost: mp(24, 48), supplies: [], country: 'it' },
-    { id: 'prague', name: 'Prague', kind: 'town', milepost: mp(25, 35), supplies: ['beer', 'glass'], country: 'cz' },
-    { id: 'warsaw', name: 'Warsaw', kind: 'town', milepost: mp(31, 31), supplies: ['apples'], country: 'pl' },
-    { id: 'budapest', name: 'Budapest', kind: 'town', milepost: mp(30, 39), supplies: ['paprika'], country: 'hu' },
-    { id: 'stockholm', name: 'Stockholm', kind: 'town', milepost: mp(29, 20), supplies: [], country: 'se' },
-    { id: 'stpetersburg', name: 'St Petersburg', kind: 'town', milepost: mp(38, 18), supplies: [], country: 'ru' },
-    { id: 'kyiv', name: 'Kyiv', kind: 'town', milepost: mp(40, 33), supplies: ['wheat'], country: 'ua' },
-    { id: 'bucharest', name: 'Bucharest', kind: 'town', milepost: mp(37, 43), supplies: ['oil', 'sunflower'], country: 'ro' },
-    { id: 'athens', name: 'Athens', kind: 'town', milepost: mp(35, 53), supplies: ['oliveoil', 'marble'], country: 'gr' },
+    { id: 'lisbon', name: 'Lisbon', kind: 'town', milepost: mp(1, 38), supplies: ['cork'], country: 'pt' },
+    { id: 'barcelona', name: 'Barcelona', kind: 'town', milepost: mp(13, 35), supplies: ['cars'], country: 'es' },
+    { id: 'lyon', name: 'Lyon', kind: 'town', milepost: mp(16, 29), supplies: ['chemicals'], country: 'fr' },
+    { id: 'amsterdam', name: 'Amsterdam', kind: 'town', milepost: mp(17, 19), supplies: ['flowers', 'cheese'], country: 'nl' },
+    { id: 'hamburg', name: 'Hamburg', kind: 'town', milepost: mp(22, 17), supplies: ['potatoes'], country: 'de' },
+    { id: 'munich', name: 'Munich', kind: 'town', milepost: mp(23, 26), supplies: ['beer'], country: 'de' },
+    { id: 'rome', name: 'Rome', kind: 'town', milepost: mp(24, 36), supplies: [], country: 'it' },
+    { id: 'prague', name: 'Prague', kind: 'town', milepost: mp(25, 23), supplies: ['beer', 'glass'], country: 'cz' },
+    { id: 'warsaw', name: 'Warsaw', kind: 'town', milepost: mp(31, 19), supplies: ['apples'], country: 'pl' },
+    { id: 'budapest', name: 'Budapest', kind: 'town', milepost: mp(30, 27), supplies: ['paprika'], country: 'hu' },
+    { id: 'stockholm', name: 'Stockholm', kind: 'town', milepost: mp(29, 8), supplies: [], country: 'se' },
+    { id: 'stpetersburg', name: 'St Petersburg', kind: 'town', milepost: mp(38, 6), supplies: [], country: 'ru' },
+    { id: 'kyiv', name: 'Kyiv', kind: 'town', milepost: mp(40, 21), supplies: ['wheat'], country: 'ua' },
+    { id: 'bucharest', name: 'Bucharest', kind: 'town', milepost: mp(37, 31), supplies: ['oil', 'sunflower'], country: 'ro' },
+    { id: 'athens', name: 'Athens', kind: 'town', milepost: mp(35, 41), supplies: ['oliveoil', 'marble'], country: 'gr' },
     // villages
-    { id: 'glasgow', name: 'Glasgow', kind: 'village', milepost: mp(11, 24), supplies: ['whisky'], country: 'uk' },
-    { id: 'aberdeen', name: 'Aberdeen', kind: 'village', milepost: mp(13, 22), supplies: ['oil'], country: 'uk' },
-    { id: 'dublin', name: 'Dublin', kind: 'village', milepost: mp(8, 27), supplies: ['beer', 'whisky'], country: 'ie' },
-    { id: 'bordeaux', name: 'Bordeaux', kind: 'village', milepost: mp(11, 42), supplies: ['wine'], country: 'fr' },
-    { id: 'marseille', name: 'Marseille', kind: 'village', milepost: mp(16, 45), supplies: ['chemicals'], country: 'fr' },
-    { id: 'antwerp', name: 'Antwerp', kind: 'village', milepost: mp(17, 33), supplies: ['chemicals'], country: 'be' },
-    { id: 'luxembourg', name: 'Luxembourg', kind: 'village', milepost: mp(18, 35), supplies: ['steel'], country: 'lu' },
-    { id: 'bastia', name: 'Bastia', kind: 'village', milepost: mp(20, 47), supplies: ['citrus'], country: 'fr' },
-    { id: 'porto', name: 'Porto', kind: 'village', milepost: mp(2, 46), supplies: ['wine', 'textiles'], country: 'pt' },
-    { id: 'seville', name: 'Seville', kind: 'village', milepost: mp(4, 52), supplies: ['oliveoil', 'citrus'], country: 'es' },
-    { id: 'valencia', name: 'Valencia', kind: 'village', milepost: mp(10, 50), supplies: ['citrus'], country: 'es' },
-    { id: 'bilbao', name: 'Bilbao', kind: 'village', milepost: mp(9, 44), supplies: ['steel'], country: 'es' },
-    { id: 'essen', name: 'Essen', kind: 'village', milepost: mp(19, 32), supplies: ['steel'], country: 'de' },
-    { id: 'stuttgart', name: 'Stuttgart', kind: 'village', milepost: mp(21, 37), supplies: ['cars'], country: 'de' },
-    { id: 'gdansk', name: 'Gdańsk', kind: 'village', milepost: mp(29, 28), supplies: ['amber'], country: 'pl' },
-    { id: 'katowice', name: 'Katowice', kind: 'village', milepost: mp(30, 34), supplies: ['coal'], country: 'pl' },
-    { id: 'zurich', name: 'Zürich', kind: 'village', milepost: mp(20, 39), supplies: ['cheese'], country: 'ch' },
-    { id: 'turin', name: 'Turin', kind: 'village', milepost: mp(18, 43), supplies: ['cars'], country: 'it' },
-    { id: 'venice', name: 'Venice', kind: 'village', milepost: mp(24, 42), supplies: ['glass'], country: 'it' },
-    { id: 'carrara', name: 'Carrara', kind: 'village', milepost: mp(22, 45), supplies: ['marble'], country: 'it' },
-    { id: 'bari', name: 'Bari', kind: 'village', milepost: mp(28, 50), supplies: ['oliveoil'], country: 'it' },
-    { id: 'catania', name: 'Catania', kind: 'village', milepost: mp(25, 55), supplies: ['citrus'], country: 'it' },
-    { id: 'cagliari', name: 'Cagliari', kind: 'village', milepost: mp(20, 52), supplies: ['cork'], country: 'it' },
-    { id: 'copenhagen', name: 'Copenhagen', kind: 'village', milepost: mp(24, 26), supplies: ['beer'], country: 'dk' },
-    { id: 'oslo', name: 'Oslo', kind: 'village', milepost: mp(23, 19), supplies: [], country: 'no' },
-    { id: 'stavanger', name: 'Stavanger', kind: 'village', milepost: mp(19, 20), supplies: ['oil'], country: 'no' },
-    { id: 'bergen', name: 'Bergen', kind: 'village', milepost: mp(19, 18), supplies: ['salmon'], country: 'no' },
-    { id: 'trondheim', name: 'Trondheim', kind: 'village', milepost: mp(23, 13), supplies: ['salmon'], country: 'no' },
-    { id: 'tromso', name: 'Tromsø', kind: 'village', milepost: mp(29, 3), supplies: ['cod'], country: 'no' },
-    { id: 'gothenburg', name: 'Gothenburg', kind: 'village', milepost: mp(24, 22), supplies: ['cars'], country: 'se' },
-    { id: 'sundsvall', name: 'Sundsvall', kind: 'village', milepost: mp(27, 15), supplies: ['timber', 'pulp'], country: 'se' },
-    { id: 'kiruna', name: 'Kiruna', kind: 'village', milepost: mp(30, 6), supplies: ['ironore'], country: 'se' },
-    { id: 'helsinki', name: 'Helsinki', kind: 'village', milepost: mp(34, 18), supplies: [], country: 'fi' },
-    { id: 'oulu', name: 'Oulu', kind: 'village', milepost: mp(33, 11), supplies: ['pulp'], country: 'fi' },
-    { id: 'tallinn', name: 'Tallinn', kind: 'village', milepost: mp(34, 20), supplies: [], country: 'ee' },
-    { id: 'riga', name: 'Riga', kind: 'village', milepost: mp(34, 24), supplies: ['timber'], country: 'lv' },
-    { id: 'kaliningrad', name: 'Kaliningrad', kind: 'village', milepost: mp(30, 27), supplies: ['amber'], country: 'ru' },
-    { id: 'minsk', name: 'Minsk', kind: 'village', milepost: mp(37, 28), supplies: ['potatoes'], country: 'by' },
-    { id: 'odesa', name: 'Odesa', kind: 'village', milepost: mp(41, 39), supplies: ['sunflower', 'wheat'], country: 'ua' },
-    { id: 'kryvyirih', name: 'Kryvyi Rih', kind: 'village', milepost: mp(43, 36), supplies: ['ironore'], country: 'ua' },
-    { id: 'chisinau', name: 'Chișinău', kind: 'village', milepost: mp(39, 39), supplies: ['wine', 'apples'], country: 'md' },
-    { id: 'murmansk', name: 'Murmansk', kind: 'village', milepost: mp(37, 3), supplies: ['cod'], country: 'ru' },
-    { id: 'arkhangelsk', name: 'Arkhangelsk', kind: 'village', milepost: mp(43, 9), supplies: ['timber'], country: 'ru' },
-    { id: 'belgrade', name: 'Belgrade', kind: 'village', milepost: mp(31, 43), supplies: ['coal'], country: 'rs' },
-    { id: 'sarajevo', name: 'Sarajevo', kind: 'village', milepost: mp(29, 45), supplies: ['timber'], country: 'ba' },
-    { id: 'skopje', name: 'Skopje', kind: 'village', milepost: mp(33, 48), supplies: ['tobacco'], country: 'mk' },
-    { id: 'thessaloniki', name: 'Thessaloniki', kind: 'village', milepost: mp(34, 49), supplies: ['tobacco'], country: 'gr' },
-    { id: 'sofia', name: 'Sofia', kind: 'village', milepost: mp(35, 46), supplies: [], country: 'bg' },
-    { id: 'constanta', name: 'Constanța', kind: 'village', milepost: mp(39, 43), supplies: ['wheat'], country: 'ro' },
+    { id: 'glasgow', name: 'Glasgow', kind: 'village', milepost: mp(11, 12), supplies: ['whisky'], country: 'uk' },
+    { id: 'aberdeen', name: 'Aberdeen', kind: 'village', milepost: mp(13, 10), supplies: ['oil'], country: 'uk' },
+    { id: 'dublin', name: 'Dublin', kind: 'village', milepost: mp(8, 15), supplies: ['beer', 'whisky'], country: 'ie' },
+    { id: 'bordeaux', name: 'Bordeaux', kind: 'village', milepost: mp(11, 30), supplies: ['wine'], country: 'fr' },
+    { id: 'marseille', name: 'Marseille', kind: 'village', milepost: mp(16, 33), supplies: ['chemicals'], country: 'fr' },
+    { id: 'antwerp', name: 'Antwerp', kind: 'village', milepost: mp(17, 21), supplies: ['chemicals'], country: 'be' },
+    { id: 'luxembourg', name: 'Luxembourg', kind: 'village', milepost: mp(18, 23), supplies: ['steel'], country: 'lu' },
+    { id: 'bastia', name: 'Bastia', kind: 'village', milepost: mp(20, 35), supplies: ['citrus'], country: 'fr' },
+    { id: 'porto', name: 'Porto', kind: 'village', milepost: mp(2, 34), supplies: ['wine', 'textiles'], country: 'pt' },
+    { id: 'seville', name: 'Seville', kind: 'village', milepost: mp(4, 40), supplies: ['oliveoil', 'citrus'], country: 'es' },
+    { id: 'valencia', name: 'Valencia', kind: 'village', milepost: mp(10, 38), supplies: ['citrus'], country: 'es' },
+    { id: 'bilbao', name: 'Bilbao', kind: 'village', milepost: mp(9, 32), supplies: ['steel'], country: 'es' },
+    { id: 'essen', name: 'Essen', kind: 'village', milepost: mp(19, 20), supplies: ['steel'], country: 'de' },
+    { id: 'stuttgart', name: 'Stuttgart', kind: 'village', milepost: mp(21, 25), supplies: ['cars'], country: 'de' },
+    { id: 'gdansk', name: 'Gdańsk', kind: 'village', milepost: mp(29, 16), supplies: ['amber'], country: 'pl' },
+    { id: 'katowice', name: 'Katowice', kind: 'village', milepost: mp(30, 22), supplies: ['coal'], country: 'pl' },
+    { id: 'zurich', name: 'Zürich', kind: 'village', milepost: mp(20, 27), supplies: ['cheese'], country: 'ch' },
+    { id: 'turin', name: 'Turin', kind: 'village', milepost: mp(18, 31), supplies: ['cars'], country: 'it' },
+    { id: 'venice', name: 'Venice', kind: 'village', milepost: mp(24, 30), supplies: ['glass'], country: 'it' },
+    { id: 'carrara', name: 'Carrara', kind: 'village', milepost: mp(22, 33), supplies: ['marble'], country: 'it' },
+    { id: 'bari', name: 'Bari', kind: 'village', milepost: mp(28, 38), supplies: ['oliveoil'], country: 'it' },
+    { id: 'catania', name: 'Catania', kind: 'village', milepost: mp(25, 43), supplies: ['citrus'], country: 'it' },
+    { id: 'cagliari', name: 'Cagliari', kind: 'village', milepost: mp(20, 40), supplies: ['cork'], country: 'it' },
+    { id: 'copenhagen', name: 'Copenhagen', kind: 'village', milepost: mp(24, 14), supplies: ['beer'], country: 'dk' },
+    { id: 'oslo', name: 'Oslo', kind: 'village', milepost: mp(23, 7), supplies: [], country: 'no' },
+    { id: 'stavanger', name: 'Stavanger', kind: 'village', milepost: mp(19, 8), supplies: ['oil'], country: 'no' },
+    { id: 'bergen', name: 'Bergen', kind: 'village', milepost: mp(19, 6), supplies: ['salmon'], country: 'no' },
+    { id: 'trondheim', name: 'Trondheim', kind: 'village', milepost: mp(23, 1), supplies: ['salmon'], country: 'no' },
+    { id: 'alesund', name: 'Ålesund', kind: 'village', milepost: mp(20, 3), supplies: ['cod'], country: 'no' },
+    { id: 'gothenburg', name: 'Gothenburg', kind: 'village', milepost: mp(24, 10), supplies: ['cars'], country: 'se' },
+    { id: 'sundsvall', name: 'Sundsvall', kind: 'village', milepost: mp(27, 3), supplies: ['timber', 'pulp'], country: 'se' },
+    { id: 'helsinki', name: 'Helsinki', kind: 'village', milepost: mp(34, 6), supplies: [], country: 'fi' },
+    { id: 'tallinn', name: 'Tallinn', kind: 'village', milepost: mp(34, 8), supplies: [], country: 'ee' },
+    { id: 'riga', name: 'Riga', kind: 'village', milepost: mp(34, 12), supplies: ['timber'], country: 'lv' },
+    { id: 'kaliningrad', name: 'Kaliningrad', kind: 'village', milepost: mp(30, 15), supplies: ['amber'], country: 'ru' },
+    { id: 'minsk', name: 'Minsk', kind: 'village', milepost: mp(37, 16), supplies: ['potatoes'], country: 'by' },
+    { id: 'odesa', name: 'Odesa', kind: 'village', milepost: mp(41, 27), supplies: ['sunflower', 'wheat'], country: 'ua' },
+    { id: 'kryvyirih', name: 'Kryvyi Rih', kind: 'village', milepost: mp(43, 24), supplies: ['ironore'], country: 'ua' },
+    { id: 'chisinau', name: 'Chișinău', kind: 'village', milepost: mp(39, 27), supplies: ['wine', 'apples'], country: 'md' },
+    { id: 'belgrade', name: 'Belgrade', kind: 'village', milepost: mp(31, 31), supplies: ['coal'], country: 'rs' },
+    { id: 'sarajevo', name: 'Sarajevo', kind: 'village', milepost: mp(29, 33), supplies: ['timber'], country: 'ba' },
+    { id: 'skopje', name: 'Skopje', kind: 'village', milepost: mp(33, 36), supplies: ['tobacco'], country: 'mk' },
+    { id: 'thessaloniki', name: 'Thessaloniki', kind: 'village', milepost: mp(34, 37), supplies: ['tobacco'], country: 'gr' },
+    { id: 'sofia', name: 'Sofia', kind: 'village', milepost: mp(35, 34), supplies: [], country: 'bg' },
+    { id: 'constanta', name: 'Constanța', kind: 'village', milepost: mp(39, 31), supplies: ['wheat'], country: 'ro' },
   ],
   water: [
     {
@@ -355,12 +315,12 @@ export const europeMap: MapDef = {
       name: 'Rhine',
       kind: 'river',
       edges: [
-        [mp(17, 31), mp(17, 32)], [mp(17, 31), mp(18, 32)], [mp(18, 31), mp(18, 32)], [mp(18, 31), mp(19, 32)],
-        [mp(19, 31), mp(19, 32)], [mp(19, 32), mp(20, 32)], [mp(19, 32), mp(19, 33)], [mp(18, 33), mp(19, 33)],
-        [mp(19, 33), mp(19, 34)], [mp(19, 34), mp(20, 34)], [mp(20, 34), mp(19, 35)], [mp(19, 35), mp(20, 35)],
-        [mp(20, 35), mp(20, 36)], [mp(20, 36), mp(21, 36)], [mp(20, 36), mp(20, 37)], [mp(19, 37), mp(20, 37)],
-        [mp(19, 37), mp(20, 38)], [mp(19, 38), mp(20, 38)], [mp(20, 38), mp(19, 39)], [mp(20, 38), mp(20, 39)],
-        [mp(21, 38), mp(20, 39)], [mp(20, 39), mp(21, 39)], [mp(21, 39), mp(21, 40)],
+        [mp(17, 19), mp(17, 20)], [mp(17, 19), mp(18, 20)], [mp(18, 19), mp(18, 20)], [mp(18, 19), mp(19, 20)],
+        [mp(19, 19), mp(19, 20)], [mp(19, 20), mp(20, 20)], [mp(19, 20), mp(19, 21)], [mp(18, 21), mp(19, 21)],
+        [mp(19, 21), mp(19, 22)], [mp(19, 22), mp(20, 22)], [mp(20, 22), mp(19, 23)], [mp(19, 23), mp(20, 23)],
+        [mp(20, 23), mp(20, 24)], [mp(20, 24), mp(21, 24)], [mp(20, 24), mp(20, 25)], [mp(19, 25), mp(20, 25)],
+        [mp(19, 25), mp(20, 26)], [mp(19, 26), mp(20, 26)], [mp(20, 26), mp(19, 27)], [mp(20, 26), mp(20, 27)],
+        [mp(21, 26), mp(20, 27)], [mp(20, 27), mp(21, 27)], [mp(21, 27), mp(21, 28)],
       ],
     },
     {
@@ -368,19 +328,19 @@ export const europeMap: MapDef = {
       name: 'Danube',
       kind: 'river',
       edges: [
-        [mp(23, 36), mp(23, 37)], [mp(24, 36), mp(23, 37)], [mp(20, 37), mp(21, 38)], [mp(21, 37), mp(21, 38)],
-        [mp(21, 37), mp(22, 38)], [mp(22, 37), mp(23, 37)], [mp(22, 37), mp(22, 38)], [mp(22, 37), mp(23, 38)],
-        [mp(23, 37), mp(24, 37)], [mp(24, 37), mp(24, 38)], [mp(24, 37), mp(25, 38)], [mp(25, 37), mp(25, 38)],
-        [mp(25, 37), mp(26, 38)], [mp(26, 37), mp(26, 38)], [mp(26, 37), mp(27, 38)], [mp(20, 38), mp(21, 38)],
-        [mp(29, 38), mp(29, 39)], [mp(30, 38), mp(29, 39)], [mp(29, 39), mp(30, 39)], [mp(30, 39), mp(30, 40)],
-        [mp(30, 40), mp(31, 40)], [mp(30, 40), mp(30, 41)], [mp(29, 41), mp(30, 41)], [mp(30, 41), mp(30, 42)],
-        [mp(38, 41), mp(39, 42)], [mp(39, 41), mp(39, 42)], [mp(39, 41), mp(40, 42)], [mp(40, 41), mp(40, 42)],
-        [mp(30, 42), mp(31, 42)], [mp(31, 42), mp(30, 43)], [mp(38, 42), mp(39, 42)], [mp(39, 42), mp(38, 43)],
-        [mp(30, 43), mp(31, 43)], [mp(31, 43), mp(31, 44)], [mp(31, 43), mp(32, 44)], [mp(32, 43), mp(32, 44)],
-        [mp(32, 43), mp(33, 44)], [mp(33, 43), mp(33, 44)], [mp(37, 43), mp(38, 44)], [mp(38, 43), mp(39, 43)],
-        [mp(38, 43), mp(38, 44)], [mp(38, 43), mp(39, 44)], [mp(33, 44), mp(34, 44)], [mp(34, 44), mp(33, 45)],
-        [mp(34, 44), mp(34, 45)], [mp(35, 44), mp(34, 45)], [mp(35, 44), mp(35, 45)], [mp(36, 44), mp(35, 45)],
-        [mp(36, 44), mp(36, 45)], [mp(37, 44), mp(38, 44)], [mp(37, 44), mp(36, 45)], [mp(37, 44), mp(37, 45)],
+        [mp(23, 24), mp(23, 25)], [mp(24, 24), mp(23, 25)], [mp(20, 25), mp(21, 26)], [mp(21, 25), mp(21, 26)],
+        [mp(21, 25), mp(22, 26)], [mp(22, 25), mp(23, 25)], [mp(22, 25), mp(22, 26)], [mp(22, 25), mp(23, 26)],
+        [mp(23, 25), mp(24, 25)], [mp(24, 25), mp(24, 26)], [mp(24, 25), mp(25, 26)], [mp(25, 25), mp(25, 26)],
+        [mp(25, 25), mp(26, 26)], [mp(26, 25), mp(26, 26)], [mp(26, 25), mp(27, 26)], [mp(20, 26), mp(21, 26)],
+        [mp(29, 26), mp(29, 27)], [mp(30, 26), mp(29, 27)], [mp(29, 27), mp(30, 27)], [mp(30, 27), mp(30, 28)],
+        [mp(30, 28), mp(31, 28)], [mp(30, 28), mp(30, 29)], [mp(29, 29), mp(30, 29)], [mp(30, 29), mp(30, 30)],
+        [mp(38, 29), mp(39, 30)], [mp(39, 29), mp(39, 30)], [mp(39, 29), mp(40, 30)], [mp(40, 29), mp(40, 30)],
+        [mp(30, 30), mp(31, 30)], [mp(31, 30), mp(30, 31)], [mp(38, 30), mp(39, 30)], [mp(39, 30), mp(38, 31)],
+        [mp(30, 31), mp(31, 31)], [mp(31, 31), mp(31, 32)], [mp(31, 31), mp(32, 32)], [mp(32, 31), mp(32, 32)],
+        [mp(32, 31), mp(33, 32)], [mp(33, 31), mp(33, 32)], [mp(37, 31), mp(38, 32)], [mp(38, 31), mp(39, 31)],
+        [mp(38, 31), mp(38, 32)], [mp(38, 31), mp(39, 32)], [mp(33, 32), mp(34, 32)], [mp(34, 32), mp(33, 33)],
+        [mp(34, 32), mp(34, 33)], [mp(35, 32), mp(34, 33)], [mp(35, 32), mp(35, 33)], [mp(36, 32), mp(35, 33)],
+        [mp(36, 32), mp(36, 33)], [mp(37, 32), mp(38, 32)], [mp(37, 32), mp(36, 33)], [mp(37, 32), mp(37, 33)],
       ],
     },
     {
@@ -388,10 +348,10 @@ export const europeMap: MapDef = {
       name: 'Elbe',
       kind: 'river',
       edges: [
-        [mp(22, 28), mp(21, 29)], [mp(21, 29), mp(22, 29)], [mp(22, 29), mp(22, 30)], [mp(22, 29), mp(23, 30)],
-        [mp(22, 30), mp(23, 30)], [mp(23, 30), mp(22, 31)], [mp(22, 31), mp(23, 31)], [mp(23, 31), mp(23, 32)],
-        [mp(25, 32), mp(24, 33)], [mp(24, 33), mp(25, 33)], [mp(25, 33), mp(25, 34)], [mp(25, 34), mp(26, 34)],
-        [mp(26, 34), mp(27, 34)], [mp(26, 34), mp(25, 35)], [mp(26, 34), mp(26, 35)], [mp(27, 34), mp(26, 35)],
+        [mp(22, 16), mp(21, 17)], [mp(21, 17), mp(22, 17)], [mp(22, 17), mp(22, 18)], [mp(22, 17), mp(23, 18)],
+        [mp(22, 18), mp(23, 18)], [mp(23, 18), mp(22, 19)], [mp(22, 19), mp(23, 19)], [mp(23, 19), mp(23, 20)],
+        [mp(25, 20), mp(24, 21)], [mp(24, 21), mp(25, 21)], [mp(25, 21), mp(25, 22)], [mp(25, 22), mp(26, 22)],
+        [mp(26, 22), mp(27, 22)], [mp(26, 22), mp(25, 23)], [mp(26, 22), mp(26, 23)], [mp(27, 22), mp(26, 23)],
       ],
     },
     {
@@ -399,10 +359,10 @@ export const europeMap: MapDef = {
       name: 'Oder',
       kind: 'river',
       edges: [
-        [mp(25, 29), mp(26, 29)], [mp(25, 29), mp(26, 30)], [mp(25, 30), mp(26, 30)], [mp(26, 30), mp(25, 31)],
-        [mp(25, 31), mp(26, 31)], [mp(26, 31), mp(26, 32)], [mp(26, 32), mp(27, 32)], [mp(27, 32), mp(26, 33)],
-        [mp(27, 32), mp(27, 33)], [mp(28, 32), mp(27, 33)], [mp(27, 33), mp(28, 33)], [mp(28, 33), mp(28, 34)],
-        [mp(28, 34), mp(29, 34)], [mp(29, 34), mp(28, 35)], [mp(28, 35), mp(29, 35)], [mp(28, 35), mp(29, 36)],
+        [mp(25, 17), mp(26, 17)], [mp(25, 17), mp(26, 18)], [mp(25, 18), mp(26, 18)], [mp(26, 18), mp(25, 19)],
+        [mp(25, 19), mp(26, 19)], [mp(26, 19), mp(26, 20)], [mp(26, 20), mp(27, 20)], [mp(27, 20), mp(26, 21)],
+        [mp(27, 20), mp(27, 21)], [mp(28, 20), mp(27, 21)], [mp(27, 21), mp(28, 21)], [mp(28, 21), mp(28, 22)],
+        [mp(28, 22), mp(29, 22)], [mp(29, 22), mp(28, 23)], [mp(28, 23), mp(29, 23)], [mp(28, 23), mp(29, 24)],
       ],
     },
     {
@@ -410,12 +370,12 @@ export const europeMap: MapDef = {
       name: 'Vistula',
       kind: 'river',
       edges: [
-        [mp(29, 28), mp(30, 28)], [mp(29, 28), mp(29, 29)], [mp(28, 29), mp(29, 29)], [mp(28, 29), mp(29, 30)],
-        [mp(29, 29), mp(29, 30)], [mp(29, 30), mp(30, 30)], [mp(30, 30), mp(29, 31)], [mp(30, 30), mp(30, 31)],
-        [mp(31, 30), mp(30, 31)], [mp(30, 31), mp(31, 31)], [mp(31, 31), mp(31, 32)], [mp(31, 32), mp(32, 32)],
-        [mp(32, 32), mp(31, 33)], [mp(31, 33), mp(32, 33)], [mp(32, 33), mp(32, 34)], [mp(30, 34), mp(30, 35)],
-        [mp(31, 34), mp(30, 35)], [mp(31, 34), mp(31, 35)], [mp(32, 34), mp(33, 34)], [mp(32, 34), mp(31, 35)],
-        [mp(32, 34), mp(32, 35)], [mp(29, 35), mp(30, 35)],
+        [mp(29, 16), mp(30, 16)], [mp(29, 16), mp(29, 17)], [mp(28, 17), mp(29, 17)], [mp(28, 17), mp(29, 18)],
+        [mp(29, 17), mp(29, 18)], [mp(29, 18), mp(30, 18)], [mp(30, 18), mp(29, 19)], [mp(30, 18), mp(30, 19)],
+        [mp(31, 18), mp(30, 19)], [mp(30, 19), mp(31, 19)], [mp(31, 19), mp(31, 20)], [mp(31, 20), mp(32, 20)],
+        [mp(32, 20), mp(31, 21)], [mp(31, 21), mp(32, 21)], [mp(32, 21), mp(32, 22)], [mp(30, 22), mp(30, 23)],
+        [mp(31, 22), mp(30, 23)], [mp(31, 22), mp(31, 23)], [mp(32, 22), mp(33, 22)], [mp(32, 22), mp(31, 23)],
+        [mp(32, 22), mp(32, 23)], [mp(29, 23), mp(30, 23)],
       ],
     },
     {
@@ -423,11 +383,11 @@ export const europeMap: MapDef = {
       name: 'Loire',
       kind: 'river',
       edges: [
-        [mp(10, 37), mp(11, 38)], [mp(11, 37), mp(11, 38)], [mp(11, 37), mp(12, 38)], [mp(12, 37), mp(12, 38)],
-        [mp(13, 37), mp(14, 38)], [mp(14, 37), mp(14, 38)], [mp(12, 38), mp(13, 38)], [mp(13, 38), mp(14, 38)],
-        [mp(13, 38), mp(12, 39)], [mp(13, 38), mp(13, 39)], [mp(14, 38), mp(15, 38)], [mp(15, 38), mp(14, 39)],
-        [mp(14, 39), mp(15, 39)], [mp(15, 39), mp(15, 40)], [mp(15, 40), mp(16, 40)], [mp(16, 40), mp(15, 41)],
-        [mp(15, 41), mp(16, 41)], [mp(15, 41), mp(16, 42)], [mp(15, 42), mp(16, 42)], [mp(16, 42), mp(15, 43)],
+        [mp(10, 25), mp(11, 26)], [mp(11, 25), mp(11, 26)], [mp(11, 25), mp(12, 26)], [mp(12, 25), mp(12, 26)],
+        [mp(13, 25), mp(14, 26)], [mp(14, 25), mp(14, 26)], [mp(12, 26), mp(13, 26)], [mp(13, 26), mp(14, 26)],
+        [mp(13, 26), mp(12, 27)], [mp(13, 26), mp(13, 27)], [mp(14, 26), mp(15, 26)], [mp(15, 26), mp(14, 27)],
+        [mp(14, 27), mp(15, 27)], [mp(15, 27), mp(15, 28)], [mp(15, 28), mp(16, 28)], [mp(16, 28), mp(15, 29)],
+        [mp(15, 29), mp(16, 29)], [mp(15, 29), mp(16, 30)], [mp(15, 30), mp(16, 30)], [mp(16, 30), mp(15, 31)],
       ],
     },
     {
@@ -435,8 +395,8 @@ export const europeMap: MapDef = {
       name: 'Seine',
       kind: 'river',
       edges: [
-        [mp(14, 34), mp(13, 35)], [mp(13, 35), mp(14, 35)], [mp(15, 37), mp(16, 37)], [mp(16, 37), mp(16, 38)],
-        [mp(16, 38), mp(17, 38)],
+        [mp(14, 22), mp(13, 23)], [mp(13, 23), mp(14, 23)], [mp(15, 25), mp(16, 25)], [mp(16, 25), mp(16, 26)],
+        [mp(16, 26), mp(17, 26)],
       ],
     },
     {
@@ -444,10 +404,10 @@ export const europeMap: MapDef = {
       name: 'Rhône',
       kind: 'river',
       edges: [
-        [mp(18, 40), mp(18, 41)], [mp(19, 40), mp(18, 41)], [mp(19, 40), mp(19, 41)], [mp(20, 40), mp(19, 41)],
-        [mp(16, 41), mp(17, 42)], [mp(17, 41), mp(18, 41)], [mp(17, 41), mp(17, 42)], [mp(17, 41), mp(18, 42)],
-        [mp(16, 42), mp(17, 42)], [mp(16, 42), mp(16, 43)], [mp(15, 43), mp(16, 43)], [mp(16, 43), mp(16, 44)],
-        [mp(16, 44), mp(17, 44)], [mp(16, 44), mp(16, 45)],
+        [mp(18, 28), mp(18, 29)], [mp(19, 28), mp(18, 29)], [mp(19, 28), mp(19, 29)], [mp(20, 28), mp(19, 29)],
+        [mp(16, 29), mp(17, 30)], [mp(17, 29), mp(18, 29)], [mp(17, 29), mp(17, 30)], [mp(17, 29), mp(18, 30)],
+        [mp(16, 30), mp(17, 30)], [mp(16, 30), mp(16, 31)], [mp(15, 31), mp(16, 31)], [mp(16, 31), mp(16, 32)],
+        [mp(16, 32), mp(17, 32)], [mp(16, 32), mp(16, 33)],
       ],
     },
     {
@@ -455,8 +415,8 @@ export const europeMap: MapDef = {
       name: 'Po',
       kind: 'river',
       edges: [
-        [mp(19, 42), mp(19, 43)], [mp(20, 42), mp(19, 43)], [mp(22, 42), mp(22, 43)], [mp(23, 42), mp(22, 43)],
-        [mp(18, 43), mp(19, 43)], [mp(22, 43), mp(23, 43)], [mp(23, 43), mp(23, 44)],
+        [mp(19, 30), mp(19, 31)], [mp(20, 30), mp(19, 31)], [mp(22, 30), mp(22, 31)], [mp(23, 30), mp(22, 31)],
+        [mp(18, 31), mp(19, 31)], [mp(22, 31), mp(23, 31)], [mp(23, 31), mp(23, 32)],
       ],
     },
     {
@@ -464,16 +424,16 @@ export const europeMap: MapDef = {
       name: 'Dnieper',
       kind: 'river',
       edges: [
-        [mp(41, 24), mp(42, 24)], [mp(41, 24), mp(41, 25)], [mp(40, 25), mp(41, 25)], [mp(40, 25), mp(41, 26)],
-        [mp(40, 26), mp(41, 26)], [mp(40, 26), mp(40, 27)], [mp(39, 27), mp(40, 27)], [mp(39, 27), mp(39, 28)],
-        [mp(39, 27), mp(40, 28)], [mp(39, 28), mp(40, 28)], [mp(39, 28), mp(39, 29)], [mp(38, 29), mp(39, 29)],
-        [mp(39, 29), mp(39, 30)], [mp(39, 30), mp(40, 30)], [mp(40, 30), mp(39, 31)], [mp(39, 31), mp(40, 31)],
-        [mp(39, 31), mp(40, 32)], [mp(39, 32), mp(40, 32)], [mp(40, 32), mp(39, 33)], [mp(39, 33), mp(40, 33)],
-        [mp(40, 33), mp(40, 34)], [mp(40, 34), mp(41, 34)], [mp(41, 34), mp(40, 35)], [mp(41, 34), mp(41, 35)],
-        [mp(42, 34), mp(41, 35)], [mp(42, 34), mp(42, 35)], [mp(43, 34), mp(42, 35)], [mp(43, 34), mp(43, 35)],
-        [mp(44, 34), mp(43, 35)], [mp(43, 35), mp(44, 35)], [mp(44, 35), mp(44, 36)], [mp(44, 36), mp(45, 36)],
-        [mp(44, 36), mp(44, 37)], [mp(43, 37), mp(44, 37)], [mp(43, 37), mp(44, 38)], [mp(42, 38), mp(42, 39)],
-        [mp(43, 38), mp(44, 38)], [mp(43, 38), mp(42, 39)], [mp(43, 38), mp(43, 39)],
+        [mp(41, 12), mp(42, 12)], [mp(41, 12), mp(41, 13)], [mp(40, 13), mp(41, 13)], [mp(40, 13), mp(41, 14)],
+        [mp(40, 14), mp(41, 14)], [mp(40, 14), mp(40, 15)], [mp(39, 15), mp(40, 15)], [mp(39, 15), mp(39, 16)],
+        [mp(39, 15), mp(40, 16)], [mp(39, 16), mp(40, 16)], [mp(39, 16), mp(39, 17)], [mp(38, 17), mp(39, 17)],
+        [mp(39, 17), mp(39, 18)], [mp(39, 18), mp(40, 18)], [mp(40, 18), mp(39, 19)], [mp(39, 19), mp(40, 19)],
+        [mp(39, 19), mp(40, 20)], [mp(39, 20), mp(40, 20)], [mp(40, 20), mp(39, 21)], [mp(39, 21), mp(40, 21)],
+        [mp(40, 21), mp(40, 22)], [mp(40, 22), mp(41, 22)], [mp(41, 22), mp(40, 23)], [mp(41, 22), mp(41, 23)],
+        [mp(42, 22), mp(41, 23)], [mp(42, 22), mp(42, 23)], [mp(43, 22), mp(42, 23)], [mp(43, 22), mp(43, 23)],
+        [mp(44, 22), mp(43, 23)], [mp(43, 23), mp(44, 23)], [mp(44, 23), mp(44, 24)], [mp(44, 24), mp(45, 24)],
+        [mp(44, 24), mp(44, 25)], [mp(43, 25), mp(44, 25)], [mp(43, 25), mp(44, 26)], [mp(42, 26), mp(42, 27)],
+        [mp(43, 26), mp(44, 26)], [mp(43, 26), mp(42, 27)], [mp(43, 26), mp(43, 27)],
       ],
     },
     {
@@ -481,12 +441,10 @@ export const europeMap: MapDef = {
       name: 'Volga',
       kind: 'river',
       edges: [
-        [mp(45, 19), mp(46, 20)], [mp(46, 19), mp(46, 20)], [mp(46, 19), mp(47, 20)], [mp(47, 19), mp(47, 20)],
-        [mp(47, 19), mp(48, 20)], [mp(48, 19), mp(48, 20)], [mp(44, 20), mp(44, 21)], [mp(45, 20), mp(46, 20)],
-        [mp(45, 20), mp(44, 21)], [mp(45, 20), mp(45, 21)], [mp(48, 20), mp(49, 20)], [mp(49, 20), mp(48, 21)],
-        [mp(49, 20), mp(49, 21)], [mp(42, 21), mp(43, 22)], [mp(43, 21), mp(44, 21)], [mp(43, 21), mp(43, 22)],
-        [mp(43, 21), mp(44, 22)], [mp(40, 22), mp(41, 22)], [mp(41, 22), mp(40, 23)], [mp(41, 22), mp(41, 23)],
-        [mp(42, 22), mp(43, 22)], [mp(42, 22), mp(41, 23)], [mp(42, 22), mp(42, 23)],
+        [mp(45, 7), mp(46, 8)], [mp(46, 7), mp(46, 8)], [mp(44, 8), mp(44, 9)], [mp(45, 8), mp(46, 8)],
+        [mp(45, 8), mp(44, 9)], [mp(45, 8), mp(45, 9)], [mp(42, 9), mp(43, 10)], [mp(43, 9), mp(44, 9)],
+        [mp(43, 9), mp(43, 10)], [mp(43, 9), mp(44, 10)], [mp(40, 10), mp(41, 10)], [mp(41, 10), mp(40, 11)],
+        [mp(41, 10), mp(41, 11)], [mp(42, 10), mp(43, 10)], [mp(42, 10), mp(41, 11)], [mp(42, 10), mp(42, 11)],
       ],
     },
     {
@@ -494,10 +452,10 @@ export const europeMap: MapDef = {
       name: 'Ebro',
       kind: 'river',
       edges: [
-        [mp(8, 44), mp(7, 45)], [mp(8, 44), mp(8, 45)], [mp(9, 44), mp(8, 45)], [mp(8, 45), mp(9, 45)],
-        [mp(9, 45), mp(9, 46)], [mp(9, 46), mp(10, 46)], [mp(10, 46), mp(9, 47)], [mp(9, 47), mp(10, 47)],
-        [mp(10, 47), mp(10, 48)], [mp(10, 47), mp(11, 48)], [mp(11, 47), mp(11, 48)], [mp(11, 48), mp(12, 48)],
-        [mp(12, 48), mp(11, 49)],
+        [mp(8, 32), mp(7, 33)], [mp(8, 32), mp(8, 33)], [mp(9, 32), mp(8, 33)], [mp(8, 33), mp(9, 33)],
+        [mp(9, 33), mp(9, 34)], [mp(9, 34), mp(10, 34)], [mp(10, 34), mp(9, 35)], [mp(9, 35), mp(10, 35)],
+        [mp(10, 35), mp(10, 36)], [mp(10, 35), mp(11, 36)], [mp(11, 35), mp(11, 36)], [mp(11, 36), mp(12, 36)],
+        [mp(12, 36), mp(11, 37)],
       ],
     },
     {
@@ -505,9 +463,9 @@ export const europeMap: MapDef = {
       name: 'Tagus',
       kind: 'river',
       edges: [
-        [mp(2, 48), mp(1, 49)], [mp(2, 48), mp(2, 49)], [mp(3, 48), mp(2, 49)], [mp(3, 48), mp(3, 49)],
-        [mp(4, 48), mp(3, 49)], [mp(4, 48), mp(4, 49)], [mp(5, 48), mp(4, 49)], [mp(5, 48), mp(5, 49)],
-        [mp(6, 48), mp(5, 49)], [mp(8, 48), mp(8, 49)], [mp(9, 48), mp(8, 49)],
+        [mp(2, 36), mp(1, 37)], [mp(2, 36), mp(2, 37)], [mp(3, 36), mp(2, 37)], [mp(3, 36), mp(3, 37)],
+        [mp(4, 36), mp(3, 37)], [mp(4, 36), mp(4, 37)], [mp(5, 36), mp(4, 37)], [mp(5, 36), mp(5, 37)],
+        [mp(6, 36), mp(5, 37)], [mp(8, 36), mp(8, 37)], [mp(9, 36), mp(8, 37)],
       ],
     },
     {
@@ -515,7 +473,7 @@ export const europeMap: MapDef = {
       name: 'Lake Geneva',
       kind: 'lake',
       edges: [
-        [mp(18, 40), mp(18, 41)],
+        [mp(18, 28), mp(18, 29)],
       ],
     },
     {
@@ -523,7 +481,7 @@ export const europeMap: MapDef = {
       name: 'Lake Constance',
       kind: 'lake',
       edges: [
-        [mp(21, 38), mp(20, 39)],
+        [mp(21, 26), mp(20, 27)],
       ],
     },
     {
@@ -531,7 +489,7 @@ export const europeMap: MapDef = {
       name: 'Lake Balaton',
       kind: 'lake',
       edges: [
-        [mp(28, 39), mp(29, 40)], [mp(29, 39), mp(29, 40)], [mp(28, 40), mp(29, 40)],
+        [mp(28, 27), mp(29, 28)], [mp(29, 27), mp(29, 28)], [mp(28, 28), mp(29, 28)],
       ],
     },
     {
@@ -539,7 +497,7 @@ export const europeMap: MapDef = {
       name: 'Lake Vänern',
       kind: 'lake',
       edges: [
-        [mp(25, 20), mp(25, 21)], [mp(24, 21), mp(25, 21)], [mp(24, 21), mp(24, 22)], [mp(24, 21), mp(25, 22)],
+        [mp(25, 8), mp(25, 9)], [mp(24, 9), mp(25, 9)], [mp(24, 9), mp(24, 10)], [mp(24, 9), mp(25, 10)],
       ],
     },
     {
@@ -547,8 +505,8 @@ export const europeMap: MapDef = {
       name: 'Lake Ladoga',
       kind: 'lake',
       edges: [
-        [mp(37, 15), mp(38, 16)], [mp(37, 16), mp(38, 16)], [mp(38, 16), mp(37, 17)], [mp(37, 17), mp(38, 17)],
-        [mp(38, 17), mp(38, 18)],
+        [mp(37, 3), mp(38, 4)], [mp(37, 4), mp(38, 4)], [mp(38, 4), mp(37, 5)], [mp(37, 5), mp(38, 5)],
+        [mp(38, 5), mp(38, 6)],
       ],
     },
     {
@@ -556,8 +514,8 @@ export const europeMap: MapDef = {
       name: 'Lake Onega',
       kind: 'lake',
       edges: [
-        [mp(40, 13), mp(40, 14)], [mp(40, 14), mp(41, 14)], [mp(41, 14), mp(40, 15)], [mp(40, 15), mp(41, 15)],
-        [mp(41, 15), mp(41, 16)],
+        [mp(40, 1), mp(40, 2)], [mp(40, 2), mp(41, 2)], [mp(41, 2), mp(40, 3)], [mp(40, 3), mp(41, 3)],
+        [mp(41, 3), mp(41, 4)],
       ],
     },
     {
@@ -565,7 +523,7 @@ export const europeMap: MapDef = {
       name: 'Channel Tunnel',
       kind: 'lake',
       edges: [
-        [mp(14, 32), mp(14, 33)],
+        [mp(14, 20), mp(14, 21)],
       ],
     },
     {
@@ -573,7 +531,7 @@ export const europeMap: MapDef = {
       name: 'Great Belt Fixed Link',
       kind: 'lake',
       edges: [
-        [mp(23, 26), mp(24, 26)],
+        [mp(23, 14), mp(24, 14)],
       ],
     },
     {
@@ -581,21 +539,21 @@ export const europeMap: MapDef = {
       name: 'Øresund Bridge',
       kind: 'lake',
       edges: [
-        [mp(24, 25), mp(24, 26)], [mp(24, 26), mp(25, 26)],
+        [mp(24, 13), mp(24, 14)], [mp(24, 14), mp(25, 14)],
       ],
     },
   ],
   ferries: [
-    { id: 'holyhead', name: 'Holyhead–Dublin Ferry', ends: [mp(10, 28), mp(8, 27)], cost: 8 },
-    { id: 'northchannel', name: 'Cairnryan–Belfast Ferry', ends: [mp(10, 25), mp(9, 26)], cost: 6 },
-    { id: 'harwich', name: 'Harwich–Hook of Holland Ferry', ends: [mp(15, 30), mp(17, 32)], cost: 10 },
-    { id: 'messina', name: 'Strait of Messina Ferry', ends: [mp(27, 53), mp(25, 54)], cost: 6 },
-    { id: 'olbia', name: 'Civitavecchia–Olbia Ferry', ends: [mp(23, 47), mp(20, 49)], cost: 10 },
-    { id: 'bastia', name: 'Livorno–Bastia Ferry', ends: [mp(22, 46), mp(20, 47)], cost: 8 },
-    { id: 'igoumenitsa', name: 'Bari–Igoumenitsa Ferry', ends: [mp(28, 50), mp(32, 52)], cost: 12 },
-    { id: 'tallinn', name: 'Helsinki–Tallinn Ferry', ends: [mp(34, 18), mp(34, 20)], cost: 6 },
-    { id: 'turku', name: 'Stockholm–Turku Ferry', ends: [mp(29, 20), mp(32, 18)], cost: 10 },
-    { id: 'trelleborg', name: 'Rostock–Trelleborg Ferry', ends: [mp(24, 28), mp(25, 26)], cost: 8 },
-    { id: 'kiel', name: 'Kiel–Oslo Ferry', ends: [mp(22, 28), mp(23, 20)], cost: 14 },
+    { id: 'holyhead', name: 'Holyhead–Dublin Ferry', ends: [mp(10, 16), mp(8, 15)], cost: 8 },
+    { id: 'northchannel', name: 'Cairnryan–Belfast Ferry', ends: [mp(10, 13), mp(9, 14)], cost: 6 },
+    { id: 'harwich', name: 'Harwich–Hook of Holland Ferry', ends: [mp(15, 18), mp(17, 20)], cost: 10 },
+    { id: 'messina', name: 'Strait of Messina Ferry', ends: [mp(27, 41), mp(25, 42)], cost: 6 },
+    { id: 'olbia', name: 'Civitavecchia–Olbia Ferry', ends: [mp(23, 35), mp(20, 37)], cost: 10 },
+    { id: 'bastia', name: 'Livorno–Bastia Ferry', ends: [mp(22, 34), mp(20, 35)], cost: 8 },
+    { id: 'igoumenitsa', name: 'Bari–Igoumenitsa Ferry', ends: [mp(28, 38), mp(32, 40)], cost: 12 },
+    { id: 'tallinn', name: 'Helsinki–Tallinn Ferry', ends: [mp(34, 6), mp(34, 8)], cost: 6 },
+    { id: 'turku', name: 'Stockholm–Turku Ferry', ends: [mp(29, 8), mp(32, 6)], cost: 10 },
+    { id: 'trelleborg', name: 'Rostock–Trelleborg Ferry', ends: [mp(24, 16), mp(25, 14)], cost: 8 },
+    { id: 'kiel', name: 'Kiel–Oslo Ferry', ends: [mp(22, 16), mp(23, 8)], cost: 14 },
   ],
 };

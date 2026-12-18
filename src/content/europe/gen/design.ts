@@ -2,15 +2,41 @@
 // `build.ts` projects everything onto the milepost lattice. Geography is
 // simplified to the lattice resolution (one milepost ≈ 80 km); a few small
 // places are deliberately enlarged so they survive rasterisation (Zealand,
-// Luxembourg, Kosovo, Montenegro). City selection, goods, payouts and events
-// are original to Chalkline Rails (see docs/CONTENT-europe.md for the criteria).
+// Luxembourg, Kosovo, Montenegro). The board is cropped for play: its top edge
+// runs at about 64°N (just north of Trondheim; Lapland, the Kola Peninsula and
+// the White Sea are off the board), its east edge a little east of Moscow (about
+// 40°E there), and Anatolia (Asian Türkiye beyond the Bosporus and the Sea of
+// Marmara) is left out: south of the Black Sea the board shows open water,
+// apart from Istanbul's Asian districts. Land runs off the top and east edges.
+// City selection, goods, payouts and events are original to Chalkline Rails
+// (see docs/CONTENT-europe.md for the criteria).
 import type { CityKind } from '../../../engine/types.ts';
 
 /** [longitude, latitude] in degrees (west / south negative). */
 export type LL = [number, number];
 
-export const COLS = 50;
-export const ROWS = 58;
+export const COLS = 47;
+export const ROWS = 46;
+
+/**
+ * Board version, stored with saves and play-by-link games. Bump it whenever a
+ * change to this design moves mileposts (lattice size, coastline, cities), so
+ * games made on an older board are refused instead of desyncing.
+ *   1 (no field) — North Cape to Anatolia, 50 × 58
+ *   2 — cropped at about 64°N and a little east of Moscow; Anatolia removed
+ */
+export const MAP_VERSION = 2;
+
+/**
+ * Where this board sits on the original (version 1) 50 × 58 lattice:
+ * column/row = old position minus this offset. The 12 rows removed at the top
+ * are an even number and no columns are removed on the left, so every milepost
+ * is exactly where an old one was, and build.ts samples its noise in the old
+ * coordinates: the crop changes no coastline or terrain inside the frame
+ * (Anatolia, removed on purpose, aside). Row 0 lies at about 64.1°N at
+ * Trondheim's longitude (63.3°N at 40°E, as the conic's parallels curve).
+ */
+export const CROP = { dx: 0, dy: 12 };
 
 // ------------------------------------------------------------------ projection
 // A mild equidistant conic: cone constant n = 0.6 (a true conic for these
@@ -34,11 +60,11 @@ const [, V0] = uv([25.8, 71.17]); // North Cape
 /** Projects to design space: x = column (incl. odd-row half step), y = row. */
 export const project = (ll: LL): [number, number] => {
   const [u, v] = uv(ll);
-  return [0.6 + (u - U0) / KM_PER_UNIT, 0.6 + (v - V0) / (KM_PER_UNIT * ROW_UNITS)];
+  return [0.6 - CROP.dx + (u - U0) / KM_PER_UNIT, 0.6 - CROP.dy + (v - V0) / (KM_PER_UNIT * ROW_UNITS)];
 };
 /** Inverse of `project` (design space → [lon, lat]). */
 export const unproject = ([x, y]: [number, number]): LL => {
-  const u = (x - 0.6) * KM_PER_UNIT + U0, v = (y - 0.6) * KM_PER_UNIT * ROW_UNITS + V0;
+  const u = (x + CROP.dx - 0.6) * KM_PER_UNIT + U0, v = (y + CROP.dy - 0.6) * KM_PER_UNIT * ROW_UNITS + V0;
   const r = Math.hypot(u, v), t = Math.atan2(u, v);
   return [LAM0 + t / N_CONE / D, PHI1 + (Math.cos(PHI1 * D) / N_CONE - r / R_KM) / D];
 };
@@ -51,7 +77,12 @@ export const unproject = ([x, y]: [number, number]): LL => {
 /** `grow`: coast pushed out by this many lattice units so small peninsulas and islands survive. */
 export interface LandDesign { id: string; rank: number; poly: LL[]; warp: boolean; grow: number; country?: string }
 
-/** Continental Europe incl. Scandinavia, Funen, Anatolia and the north Caucasus coast up to the frame. */
+/**
+ * Continental Europe incl. Scandinavia, Funen and the north Caucasus coast, up
+ * to points beyond the top and east edges of the board (the land runs off the
+ * frame there). Anatolia is left out: the outline follows the European shore of
+ * the Bosporus and the Sea of Marmara.
+ */
 const CONTINENT: LL[] = [
   // Strait of Gibraltar, Atlantic Iberia
   [-5.35, 36.14], [-5.6, 36.0], [-6.3, 36.5], [-6.95, 37.15], [-7.4, 37.15], [-8.0, 37.0], [-8.95, 37.0],
@@ -92,24 +123,11 @@ const CONTINENT: LL[] = [
   [10.9, 59.2], [10.7, 59.9], [10.4, 59.5], [10.3, 59.1], [9.4, 58.7], [8.8, 58.4], [8.0, 58.1],
   [7.0, 58.0], [6.6, 58.1], [5.6, 58.7], [5.6, 59.0], [5.3, 59.4], [5.0, 60.0], [4.9, 60.5],
   [4.9, 61.0], [5.0, 61.9], [6.0, 62.5], [7.2, 62.95], [8.5, 63.5], [9.6, 63.9], [10.8, 64.5],
-  [11.9, 65.1], [12.4, 65.9], [13.0, 66.6], [14.0, 67.2], [14.6, 67.9], [15.3, 68.3], [16.3, 68.9],
-  [17.5, 69.4], [18.9, 69.75], [20.2, 70.05], [21.5, 70.25], [23.5, 70.65], [25.8, 71.17], [27.0, 71.05],
-  [28.5, 70.9], [29.8, 70.6], [31.0, 70.35], [30.0, 69.85],
-  // Kola Peninsula and the White Sea
-  [31.0, 69.8], [32.5, 69.75], [33.5, 69.35], [35.5, 69.2], [37.5, 68.8], [39.0, 68.2], [40.5, 67.7],
-  [41.3, 66.9], [40.6, 66.3], [39.0, 66.1], [36.5, 66.3], [34.8, 66.6], [33.2, 66.75], [32.5, 67.1],
-  [33.4, 66.2], [34.6, 65.4], [34.8, 64.5], [36.2, 64.1], [37.2, 63.85], [38.0, 64.3], [39.2, 64.6],
-  [40.5, 64.55], [40.0, 65.1], [41.0, 65.9], [42.5, 66.4], [44.0, 66.2],
-  // frame (east), then Anatolia's Mediterranean and Aegean coasts
-  [60.0, 66.0], [60.0, 36.0], [36.2, 36.6], [34.6, 36.8], [32.8, 36.0], [31.0, 36.8], [30.5, 36.3],
-  [29.6, 36.2], [28.2, 36.7], [27.4, 37.04], [27.25, 37.85], [26.3, 38.3], [26.9, 38.5], [26.8, 39.3],
-  [26.1, 39.5], [26.2, 39.95], [26.4, 40.15],
-  // Dardanelles (Asian side), Sea of Marmara, Bosporus (east bank)
-  [26.7, 40.4], [27.3, 40.4], [28.0, 40.35], [28.9, 40.4], [29.15, 40.42], [29.95, 40.75], [29.5, 40.8],
-  [29.03, 40.98], [29.06, 41.1], [29.12, 41.22],
-  // Black Sea: Anatolian coast east to the frame, Caucasus coast, Sea of Azov
-  [30.2, 41.15], [31.4, 41.28], [32.5, 41.75], [33.8, 42.0], [35.2, 42.05], [36.3, 41.4], [37.9, 41.0],
-  [39.7, 41.0], [41.6, 41.6], [41.6, 42.2], [40.0, 43.4], [39.7, 43.6], [39.07, 44.1], [37.8, 44.7],
+  [11.9, 65.1], [12.4, 65.9],
+  // beyond the top edge of the board (about 64°N) and the east edge (about 40°E at Moscow)
+  [12.5, 69.3], [54.5, 65.4],
+  // Caucasus coast (beyond the east edge), Sea of Azov
+  [41.6, 42.2], [40.0, 43.4], [39.7, 43.6], [39.07, 44.1], [37.8, 44.7],
   [37.3, 44.9], [37.0, 45.1], [37.4, 45.35], [38.15, 46.05], [38.3, 46.7], [39.2, 47.05], [39.7, 47.2],
   [38.9, 47.2], [37.5, 47.1], [36.8, 46.75], [35.4, 46.4], [34.8, 46.17],
   // Crimea (via the Arabat Spit side), then the Perekop isthmus
@@ -264,14 +282,11 @@ export const RANGES: RangeDesign[] = [
     name: 'Scandinavian Mountains', hillBand: 1.05, peaks: true,
     line: [
       [6.8, 58.9, 0.2], [7.4, 60.0, 0.45], [8.2, 61.3, 0.55], [9.2, 62.2, 0.45], [11.3, 63.0, 0.3],
-      [13.3, 64.5, 0.35], [15.0, 66.0, 0.4], [16.8, 67.4, 0.45], [18.6, 68.5, 0.4], [20.5, 69.3, 0.3], [22.0, 69.8, 0.05],
+      [13.3, 64.5, 0.35], [15.0, 66.0, 0.4], // continues north beyond the top edge
     ],
   },
   { name: 'Pennines', hillBand: 0.35, peaks: false, line: [[-2.3, 55.0, 0], [-2.0, 54.2, 0], [-1.9, 53.3, 0]] },
-  { name: 'Pontic Mountains', hillBand: 0.6, peaks: false, line: [[31.5, 40.9, 0], [34.0, 41.3, 0], [36.5, 40.8, 0], [40.0, 40.6, 0]] },
-  { name: 'Taurus Mountains', hillBand: 0.6, peaks: false, line: [[29.5, 36.8, 0], [31.5, 37.3, 0], [33.5, 37.1, 0], [36.0, 37.4, 0]] },
   { name: 'Crimean Mountains', hillBand: 0.25, peaks: false, line: [[33.6, 44.6, 0], [34.4, 44.8, 0], [35.2, 44.95, 0]] },
-  { name: 'Caucasus foothills', hillBand: 0.5, peaks: false, line: [[37.6, 44.8, 0], [39.0, 44.2, 0], [40.5, 43.6, 0]] },
 ];
 
 /** Hill country: ellipses (centre, radii in degrees). */
@@ -289,9 +304,7 @@ export const HILLS: { name: string; at: LL; rx: number; ry: number }[] = [
   { name: 'Corsica', at: [9.05, 42.15], rx: 0.35, ry: 0.55 },
   { name: 'Sardinian highlands', at: [9.2, 40.1], rx: 0.4, ry: 0.6 },
   { name: 'Sicilian hills', at: [14.0, 37.6], rx: 1.0, ry: 0.35 },
-  { name: 'Anatolian Plateau', at: [31.0, 39.2], rx: 4.0, ry: 1.6 },
   { name: 'Norrland uplands', at: [16.0, 64.5], rx: 2.0, ry: 1.2 },
-  { name: 'Khibiny', at: [33.8, 67.7], rx: 0.6, ry: 0.3 },
 ];
 
 /** Isolated peak massifs (radius in lattice units). */
@@ -321,8 +334,6 @@ export const PASSES: { name: string; at: LL; r: number }[] = [
   { name: 'Finse (Bergen Line)', at: [7.5, 60.6], r: 0.8 },
   { name: 'Dovrefjell (Dovre Line)', at: [9.3, 62.25], r: 0.8 },
   { name: 'Storlien (Meråker Line)', at: [12.1, 63.3], r: 0.8 },
-  { name: 'Saltfjellet (Nordland Line)', at: [15.4, 66.6], r: 0.8 },
-  { name: 'Riksgränsen (Ofoten Line)', at: [18.1, 68.45], r: 0.8 },
 ];
 
 // ------------------------------------------------------------------ water
@@ -382,7 +393,7 @@ export const WATER: WaterDesign[] = [
   },
   {
     id: 'volga', name: 'Volga', kind: 'river',
-    line: [[32.8, 57.2], [34.5, 56.85], [35.9, 56.86], [37.4, 56.75], [38.3, 57.53], [39.87, 57.63], [40.93, 57.77], [43.0, 57.3], [44.0, 56.33], [46.0, 56.1]],
+    line: [[32.8, 57.2], [34.5, 56.85], [35.9, 56.86], [37.4, 56.75], [38.3, 57.53], [39.87, 57.63], [40.93, 57.77], [43.0, 57.3]] /* runs off the east edge */,
   },
   {
     id: 'ebro', name: 'Ebro', kind: 'river',
@@ -561,12 +572,10 @@ export const CITIES: CityDesign[] = [
   { id: 'stavanger', name: 'Stavanger', kind: 'village', ll: [5.73, 58.97], country: 'no', supplies: ['oil'] },
   { id: 'bergen', name: 'Bergen', kind: 'village', ll: [5.32, 60.39], country: 'no', supplies: ['salmon'] },
   { id: 'trondheim', name: 'Trondheim', kind: 'village', ll: [10.4, 63.43], country: 'no', supplies: ['salmon'] },
-  { id: 'tromso', name: 'Tromsø', kind: 'village', ll: [18.96, 69.65], country: 'no', supplies: ['cod'] },
+  { id: 'alesund', name: 'Ålesund', kind: 'village', ll: [6.15, 62.47], country: 'no', supplies: ['cod'] },
   { id: 'gothenburg', name: 'Gothenburg', kind: 'village', ll: [11.97, 57.71], country: 'se', supplies: ['cars'] },
   { id: 'sundsvall', name: 'Sundsvall', kind: 'village', ll: [17.31, 62.39], country: 'se', supplies: ['timber', 'pulp'] },
-  { id: 'kiruna', name: 'Kiruna', kind: 'village', ll: [20.23, 67.86], country: 'se', supplies: ['ironore'] },
   { id: 'helsinki', name: 'Helsinki', kind: 'village', ll: [24.94, 60.17], country: 'fi', supplies: [] },
-  { id: 'oulu', name: 'Oulu', kind: 'village', ll: [25.47, 65.01], country: 'fi', supplies: ['pulp'] },
   { id: 'tallinn', name: 'Tallinn', kind: 'village', ll: [24.75, 59.44], country: 'ee', supplies: [] },
   { id: 'riga', name: 'Riga', kind: 'village', ll: [24.11, 56.95], country: 'lv', supplies: ['timber'] },
   { id: 'kaliningrad', name: 'Kaliningrad', kind: 'village', ll: [20.51, 54.71], country: 'ru', supplies: ['amber'] },
@@ -575,8 +584,6 @@ export const CITIES: CityDesign[] = [
   { id: 'odesa', name: 'Odesa', kind: 'village', ll: [30.73, 46.48], country: 'ua', supplies: ['sunflower', 'wheat'] },
   { id: 'kryvyirih', name: 'Kryvyi Rih', kind: 'village', ll: [33.39, 47.91], country: 'ua', supplies: ['ironore'] },
   { id: 'chisinau', name: 'Chișinău', kind: 'village', ll: [28.86, 47.01], country: 'md', supplies: ['wine', 'apples'] },
-  { id: 'murmansk', name: 'Murmansk', kind: 'village', ll: [33.08, 68.97], country: 'ru', supplies: ['cod'] },
-  { id: 'arkhangelsk', name: 'Arkhangelsk', kind: 'village', ll: [40.54, 64.54], country: 'ru', supplies: ['timber'] },
   // Balkans & Black Sea
   { id: 'belgrade', name: 'Belgrade', kind: 'village', ll: [20.46, 44.79], country: 'rs', supplies: ['coal'] },
   { id: 'sarajevo', name: 'Sarajevo', kind: 'village', ll: [18.41, 43.86], country: 'ba', supplies: ['timber'] },
@@ -650,12 +657,10 @@ export const FEATURES: { id: string; name: string; kind: 'range' | 'desert' | 'b
   { id: 'pannonian', name: 'Pannonian Basin', kind: 'basin', at: [20.0, 46.7] },
   { id: 'wallachia', name: 'Wallachian Plain', kind: 'plain', at: [25.0, 44.2] },
   { id: 'northeuropeanplain', name: 'North European Plain', kind: 'plain', at: [18.5, 52.8] },
-  { id: 'scandinavianmts', name: 'Scandinavian Mountains', kind: 'range', at: [14.0, 65.2] },
+  { id: 'scandinavianmts', name: 'Scandinavian Mountains', kind: 'range', at: [13.0, 63.4] },
   { id: 'finnishlakeland', name: 'Finnish Lakeland', kind: 'other', at: [27.5, 62.3] },
   { id: 'jutland', name: 'Jutland', kind: 'other', at: [9.2, 56.2] },
-  { id: 'kola', name: 'Kola Peninsula', kind: 'other', at: [36.0, 67.7] },
   { id: 'highlands', name: 'Scottish Highlands', kind: 'range', at: [-4.6, 57.2] },
   { id: 'peloponnese', name: 'Peloponnese', kind: 'other', at: [22.2, 37.5] },
   { id: 'bosporus', name: 'Bosporus', kind: 'other', at: [29.05, 41.15] },
-  { id: 'anatolia', name: 'Anatolia', kind: 'plateau', at: [32.0, 39.3] },
 ];

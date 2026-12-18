@@ -4,7 +4,7 @@ import type { CityKind } from '../../../engine/types.ts';
 import { neighbours, pos, hexDist, pointInPoly, physDist, crossesPolyline, distToPolyline, hash2, ROW_H } from '../../gen/lattice.ts';
 import type { Cell, Pt } from '../../gen/lattice.ts';
 import {
-  CITIES, COLS, COUNTRIES, COUNTRY_POLYS, FEATURES, FERRIES, FIXED_LINKS, HILLS, KALININGRAD_REGION, LANDS,
+  CITIES, COLS, COUNTRIES, COUNTRY_POLYS, CROP, FEATURES, FERRIES, FIXED_LINKS, HILLS, KALININGRAD_REGION, LANDS,
   MASSIFS, PASSES, RANGES, REGION_OF_COUNTRY, ROWS, STRAITS, WATER, KEEP, project,
 } from './design.ts';
 import type { LL } from './design.ts';
@@ -30,7 +30,18 @@ function valueNoise(x: number, y: number, scale: number, salt: number): number {
   const c = hash2(x0, y0 + 1, salt), d = hash2(x0 + 1, y0 + 1, salt);
   return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
 }
-const warp = ([x, y]: Pt): Pt => [x + (valueNoise(x, y, 2.6, 31) - 0.5) * 0.35, y + (valueNoise(x, y, 2.6, 47) - 0.5) * 0.35];
+// Noise is sampled in the coordinates of the original uncropped lattice (see CROP
+// in design.ts), so cropping the board did not change any coastline or terrain.
+const warp = ([x, y]: Pt): Pt => {
+  const ox = x + CROP.dx, oy = y + CROP.dy;
+  return [x + (valueNoise(ox, oy, 2.6, 31) - 0.5) * 0.35, y + (valueNoise(ox, oy, 2.6, 47) - 0.5) * 0.35];
+};
+/** Per-milepost hash keyed by the milepost's column/row on the original lattice. */
+const cellHash = (c: number, r: number, salt: number): number => {
+  const [x, y] = pos(c, r);
+  const or = y + CROP.dy;
+  return hash2(x + CROP.dx - (or % 2 ? 0.5 : 0), or, salt);
+};
 
 /** Distance (lattice units) to a range crest and the interpolated peak half-width there. */
 function rangeDist(p: Pt, line: [number, number, number][]): { d: number; w: number } {
@@ -96,11 +107,11 @@ export function buildTerrain(): TerrainOut {
         const [, ey] = P([h.at[0], h.at[1] - h.ry]);
         const rx = Math.abs(ex - cx), ry = Math.abs(ey - cy);
         const dx = (p[0] - cx) / rx, dy = (p[1] - cy) / ry;
-        if (dx * dx + dy * dy < 1 - hash2(c, r, 7) * 0.3) t = 'h';
+        if (dx * dx + dy * dy < 1 - cellHash(c, r, 7) * 0.3) t = 'h';
       }
       for (const rg of RANGES) {
         const { d, w } = rangeDist(p, rg.line);
-        const wob = hash2(c, r, 3) * 0.3;
+        const wob = cellHash(c, r, 3) * 0.3;
         if (rg.peaks && d < w + wob) t = 'P';
         else if (d < w + rg.hillBand + wob && t !== 'P') t = 'h';
       }

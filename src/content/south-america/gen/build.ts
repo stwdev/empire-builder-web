@@ -133,7 +133,10 @@ export function buildRegions(grid: Grid): Grid {
     const p = pos(c, r);
     const lat = 12.6 - (r - 0.9) / 0.792;
     const inAndes = andes.some((rg, i) => (i < 2 || lat < 7.6) && rangeDist(p, rg.line).d < ANDES_BAND + rangeDist(p, rg.line).w);
-    if (lat > -43 && inAndes) return lat > -14.5 ? 'N' : 'S';
+    // Since the board was cropped at about 43°S (map version 2), the Andes south
+    // of 38°S (the volcanic Lake District around Puerto Montt) count as Patagonia,
+    // so the Patagonian events still have mountains and a coast to act on.
+    if (inAndes) return lat > -14.5 ? 'N' : lat > -38 ? 'S' : 'G';
     let best = '', bd = Infinity;
     for (const reg of REGIONS) for (const s of reg.seeds) {
       const d = physDist(p, P(s));

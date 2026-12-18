@@ -49,14 +49,34 @@ Accuracy notes and every number used in the atlas are listed in `docs/FACTS.md`.
 
 ## Projection and lattice
 
-44 columns × 56 rows, odd rows offset half a step right. Equirectangular:
+44 columns × 46 rows (board version 2), odd rows offset half a step right. Equirectangular:
 `x = 4 + (lon + 81.4) × 0.75`, `y = 0.9 + (12.6 − lat) × 0.792` (≈ 1.33° of
 longitude per column and 1.26° of latitude per row). The coastline polygon is
 warped with low-amplitude deterministic noise so it reads as chalk. Some deliberate
 simplifications are needed for the coarse grid: the Pacific coast of Peru and northern
 Chile sits about 0.9° west of reality (keeps Lima and the coastal cities west of the
-Andes), Chiloé is enlarged and moved about 2.5° west, Tierra del Fuego is enlarged, and
-the Amazon and Plata estuaries are widened so their ferries make sense. 934 land mileposts.
+Andes), Chiloé is enlarged and moved about 2.5° west, and the Amazon and Plata estuaries
+are widened so their ferries make sense. **882 land mileposts.**
+
+**Board crop (map version 2).** The original board (version 1: 44 × 56, 934 land
+mileposts) ran to Tierra del Fuego; southern Patagonia was a long empty run ending in
+one small town. The bottom 10 rows were cut, so the bottom edge now runs at about 43°S,
+just south of Puerto Montt and Chiloé (Chiloé and the mainland run off the edge; no false
+coast). Comodoro Rivadavia, Punta Arenas and Ushuaia, Tierra del Fuego, the Strait of
+Magellan Ferry, the Fuegian Andes, Cordillera Darwin and the Southern Patagonian Ice
+Field label are gone. Only rows at the bottom were removed and the lattice origin is
+unchanged, so every kept milepost, coastline, terrain cell and city is exactly where it
+was. The Andes south of 38°S (the Lake District around Puerto Montt, with Neuquén and
+Chiloé) now count as region `G` Patagonia, so the Patagonian ash and gale events still
+have mountains and a coast to act on. `MAP_VERSION = 2` is written into `map.ts`; older
+South America saves and links are refused with the "older version of the map" message.
+No good lost all its suppliers (wool still comes from Montevideo and Cusco, oil from
+Rio, Maracaibo and Neuquén).
+
+After the crop, `node scripts/sim.ts 10 4 300 1 south-america`: 10/10 finished, 0 illegal
+actions, 0 stall turns, 35.9 rounds on average (31–42; 40.8 and 28–46 before), 11.3
+deliveries and 0.5 discards per player (12.2 and 1.9 before), no player with a 15-turn
+delivery drought (3 of 40 before), 13.1 ms/turn (14.5 before).
 
 ## Geography
 
@@ -69,12 +89,12 @@ the Amazon and Plata estuaries are widened so their ferries make sense. 934 land
   (peaks) cordilleras, with the Mérida Andes running into Venezuela.
 - **Highlands (hills)** — Guiana Highlands with the Roraima tepuis (peaks), Venezuelan
   Coastal Range, Serra do Mar, Espinhaço, Borborema, Minas and Goiás plateaux,
-  Serra Geral, Sierras de Córdoba, Patagonian meseta, Fuegian Andes.
+  Serra Geral, Sierras de Córdoba, Patagonian meseta (its northern edge).
 - **Jungle** (`j`, cost 3) — the Amazon basin and the Guianas, and the Chocó on
   Colombia's Pacific coast.
 - **Rivers** (+2 to cross) — Amazon, Madeira, Orinoco, Magdalena, Paraná,
   Paraguay, São Francisco. **Lakes** (+3) — Titicaca, Maracaibo.
-- **Islands** — Tierra del Fuego (Ushuaia) and Chiloé (Ancud), ferry only.
+- **Islands** — Chiloé (Ancud), ferry only; it runs off the bottom edge of the board.
 
 ### Ferries
 | Id | Name | Cost | Links |
@@ -82,7 +102,6 @@ the Amazon and Plata estuaries are widened so their ferries make sense. 934 land
 | `plata` | Río de la Plata Ferry | 8 | Buenos Aires cluster ↔ Montevideo |
 | `amazonas` | Amazon Mouth Ferry | 8 | Macapá ↔ Belém |
 | `chacao` | Chacao Channel Ferry | 6 | Puerto Montt ↔ Ancud (Chiloé) |
-| `magallanes` | Strait of Magellan Ferry | 6 | Punta Arenas ↔ Tierra del Fuego |
 
 ### Countries
 `countryGrid` assigns every land milepost to one of the 12 sovereign states or to
@@ -96,7 +115,7 @@ The engine ignores countries; the renderer draws dashed borders and labels.
 `C` Caribbean & Llanos · `N` Northern Andes · `S` Southern Andes & Atacama ·
 `M` Amazonia · `B` Brazilian Highlands & Coast · `P` Pampas & Río de la Plata ·
 `G` Patagonia. Built as nearest-seed regions, with an Andes corridor along the crest
-split at about 14.5°S into N and S.
+split at about 14.5°S into N and S, and at 38°S into S and G.
 
 ### Capitals (major cities)
 Caracas, Bogotá, Lima, Santiago, Buenos Aires, São Paulo, Rio de Janeiro, Recife.
@@ -107,7 +126,7 @@ player linking 7 of 8 has a real choice between skipping Recife (north-east), Li
 jungle it would be skipped by everyone, so it is a town.
 
 Towns (13): Medellín, Maracaibo, Quito, La Paz, Manaus, Belém, Salvador, Belo Horizonte,
-Porto Alegre, Montevideo, Asunción, Córdoba, Mendoza. Villages: 29.
+Porto Alegre, Montevideo, Asunción, Córdoba, Mendoza. Villages: 26.
 
 ## Goods (26)
 Supply 3: flowers, cashews, silver, lithium, nitrates, emeralds. Supply 4: coffee,
@@ -118,7 +137,7 @@ Arequipa; lithium from Antofagasta and Salta).
 
 ## Contracts
 120 cards generated by the shared formula (payout bands 8–20 / 18–35 / 30–60,
-min 8, median 24, max 60).
+min 8, median 22, max 52 since the crop).
 
 ## Events (27)
 Strikes (coastal, inland, all, Chilean mining, Paraná low water, Caribbean oil),
@@ -178,16 +197,6 @@ one (a generic derailment) carry a `realWorld` atlas id.
  ~ ~ ~ ~ ~ ~ ~ ~ ~ h v h h h . . . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 ~ ~ ~ ~ ~ ~ ~ ~ . ~ ~ h P h . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
  ~ ~ ~ ~ ~ ~ ~ . v ~ ~ P h . . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ ~ ~ ~ ~ ~ ~ . ~ h P h h . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ h P P h h v ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ ~ ~ ~ ~ ~ ~ ~ h P P h h h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ h P P h h h . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ ~ ~ ~ ~ ~ ~ ~ h P P h . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ P P h h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ ~ ~ ~ ~ ~ ~ ~ h P P v . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ F P P v . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h P h . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 ```
 
 # North America

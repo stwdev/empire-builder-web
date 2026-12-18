@@ -2,8 +2,11 @@
 // `build.ts` projects everything onto the milepost lattice. Geography is
 // simplified to the lattice resolution (one milepost ≈ 1.3–1.5° of arc); a few
 // features are deliberately exaggerated so they survive rasterisation (Chiloé,
-// Tierra del Fuego, the Río de la Plata and the Amazon mouth, the width of the
-// Chilean coastal strip). City selection, goods, payouts and events are
+// the Río de la Plata and the Amazon mouth, the width of the Chilean coastal
+// strip). The board is cropped for play: its bottom edge runs at about 43°S,
+// just south of Puerto Montt and Chiloé, so southern Patagonia, the ice fields,
+// the Strait of Magellan and Tierra del Fuego are off the board (the land simply
+// runs off the bottom edge). City selection, goods, payouts and events are
 // original to Chalkline Rails.
 import type { CityKind } from '../../../engine/types.ts';
 
@@ -11,7 +14,18 @@ import type { CityKind } from '../../../engine/types.ts';
 export type LL = [number, number];
 
 export const COLS = 44;
-export const ROWS = 56;
+export const ROWS = 46;
+
+/**
+ * Board version, stored with saves and play-by-link games. Bump it whenever a
+ * change to this design moves mileposts (lattice size, coastline, cities), so
+ * games made on an older board are refused instead of desyncing.
+ *   1 (no field) — Caribbean to Tierra del Fuego, 44 × 56
+ *   2 — cropped at about 43°S (bottom rows removed; every kept milepost is
+ *       exactly where it was, because the crop only drops rows at the bottom
+ *       and the lattice origin is unchanged)
+ */
+export const MAP_VERSION = 2;
 
 /** Equirectangular projection onto design space (x = column incl. odd-row half step, y = row). */
 export const LON0 = -81.4;
@@ -48,14 +62,11 @@ export const MAINLAND: LL[] = [
   // Argentine Atlantic coast and Patagonia
   [-57.5, -37.9], [-58.8, -38.6], [-60.5, -38.9], [-62.0, -38.9], [-62.3, -39.8], [-62.2, -40.6],
   [-63.0, -41.1], [-64.5, -40.8], [-65.1, -41.2], [-64.9, -42.2], [-63.7, -42.5], [-64.3, -42.9],
-  [-65.0, -43.4], [-65.2, -44.5], [-65.9, -45.0], [-67.4, -45.6], [-67.6, -46.3], [-66.8, -47.0],
-  [-65.9, -47.8], [-67.2, -48.8], [-67.8, -49.6], [-68.4, -50.2], [-69.0, -51.0], [-68.9, -51.6],
-  [-68.4, -52.3],
-  // Strait of Magellan (north shore) and the far south
-  [-69.6, -52.3], [-70.6, -52.4], [-71.2, -52.6], [-72.0, -52.8], [-73.5, -52.7], [-74.6, -52.4],
+  [-65.0, -43.4], [-65.2, -44.5], [-65.9, -45.0],
+  // below the bottom edge of the board (about 43°S): the land runs off the frame
+  [-66.0, -46.5], [-74.6, -46.5], [-74.6, -45.8], [-73.8, -44.8],
   // Pacific coast of Chile, south to north (shifted ~0.5° west north of Chiloé
   // so the strip between ocean and Andes is wide enough to build on)
-  [-75.3, -51.0], [-75.5, -49.0], [-75.3, -47.8], [-75.6, -46.7], [-74.6, -45.8], [-73.8, -44.8],
   [-72.5, -44.0], [-72.1, -43.0], [-72.3, -42.0], [-73.3, -41.6], [-74.60, -40.8], [-74.70, -39.6],
   [-74.40, -38.4], [-74.50, -37.2], [-74.00, -36.6], [-73.50, -35.4], [-72.90, -34.2], [-72.55, -33.0],
   [-72.40, -32.0], [-72.30, -30.5], [-72.10, -29.5], [-71.80, -28.0], [-71.60, -27.0], [-71.40, -25.5],
@@ -71,11 +82,8 @@ export const MAINLAND: LL[] = [
 
 /** Islands reached only by ferry (slightly enlarged to survive rasterisation). */
 export const ISLANDS: Record<string, LL[]> = {
+  // Chiloé runs off the bottom edge of the board
   chiloe: [[-76.9, -41.55], [-74.4, -41.6], [-74.2, -43.0], [-74.5, -44.65], [-76.6, -44.7], [-77.3, -43.0]],
-  fuego: [
-    [-68.4, -52.65], [-67.3, -53.3], [-66.2, -54.2], [-64.6, -54.8], [-65.6, -56.3], [-68.6, -56.4],
-    [-71.0, -56.3], [-72.8, -55.2], [-72.2, -54.0], [-70.7, -53.6], [-70.5, -53.0], [-69.4, -52.6],
-  ],
 };
 
 // ------------------------------------------------------------------ relief
@@ -93,8 +101,7 @@ export const RANGES: RangeDesign[] = [
       [-73.6, -14.4, 0.8], [-71.6, -15.8, 0.8], [-69.9, -17.6, 0.75], [-68.9, -19.2, 0.75],
       [-68.3, -21.0, 0.75], [-67.8, -23.0, 0.85], [-68.3, -25.0, 0.95], [-68.8, -27.5, 1.0],
       [-69.7, -30.0, 1.0], [-70.0, -32.5, 1.0], [-70.2, -34.5, 0.95], [-70.8, -37.0, 0.85],
-      [-71.3, -39.5, 0.75], [-71.8, -42.0, 0.7], [-72.2, -45.0, 0.7], [-72.9, -48.0, 0.75],
-      [-73.2, -50.5, 0.75], [-72.6, -52.0, 0.55],
+      [-71.3, -39.5, 0.75], [-71.8, -42.0, 0.7], [-72.2, -45.0, 0.7],
     ],
   },
   {
@@ -140,7 +147,6 @@ export const HILLS: { name: string; at: LL; rx: number; ry: number }[] = [
   { name: 'Serra Geral', at: [-51.4, -28.0], rx: 2.4, ry: 1.3 },
   { name: 'Sierras de Córdoba', at: [-64.7, -31.4], rx: 0.9, ry: 1.7 },
   { name: 'Patagonian meseta', at: [-69.8, -46.0], rx: 2.2, ry: 3.2 },
-  { name: 'Fuegian Andes', at: [-68.6, -54.75], rx: 2.2, ry: 0.5 },
 ];
 
 /** Altiplano: high plateau between the two Andean cordilleras (hills). */
@@ -150,7 +156,6 @@ export const ALTIPLANO: LL[] = [[-70.6, -14.9], [-68.6, -15.1], [-66.6, -18.3], 
 export const MASSIFS: { name: string; at: LL; r: number }[] = [
   { name: 'Sierra Nevada de Santa Marta', at: [-73.7, 10.8], r: 0.6 },
   { name: 'Roraima tepuis', at: [-61.0, 5.1], r: 0.7 },
-  { name: 'Cordillera Darwin', at: [-69.8, -54.6], r: 0.5 },
 ];
 
 /** Passes: peaks within r (lattice units) are lowered to hills. */
@@ -265,8 +270,7 @@ const BO_BR: LL[] = [
 ];
 const CL_AR: LL[] = [
   [-67.2, -22.8], [-67.6, -24.5], [-68.4, -26.0], [-68.9, -28.0], [-69.8, -30.0], [-70.0, -32.8], [-70.3, -35.0],
-  [-71.0, -37.5], [-71.4, -40.0], [-71.7, -42.5], [-71.7, -44.5], [-72.0, -46.5], [-72.6, -48.5], [-73.3, -50.0],
-  [-72.3, -51.3], [-70.5, -51.6], [-69.0, -51.75], [-68.3, -51.9], [-68.6, -52.65], [-68.6, -55.0], [-68.6, -57.0],
+  [-71.0, -37.5], [-71.4, -40.0], [-71.7, -42.5], [-71.7, -44.5], [-72.0, -46.5], // below the bottom edge
 ];
 const AR_PY: LL[] = [[-62.8, -22.0], [-60.0, -24.0], [-57.7, -25.3], [-58.6, -27.3], [-56.0, -27.4], [-54.6, -25.6]];
 const PY_BR: LL[] = [[-58.2, -19.8], [-57.9, -22.0], [-55.8, -22.3], [-55.4, -23.9], [-54.3, -24.0], [-54.6, -25.6]];
@@ -288,8 +292,8 @@ export const COUNTRY_POLYS: Record<string, LL[]> = {
   ec: [...CO_EC, [-82, 1.7], [-82, -3.3], ...rev(EC_PE)],
   pe: [...EC_PE, [-82, -3.3], [-82, -18.4], ...rev(PE_CL), ...rev(PE_BO), ...rev(PE_BR), ...CO_PE],
   bo: [...PE_BO, ...BO_CL, ...BO_AR, ...BO_PY, ...BO_BR],
-  cl: [...PE_CL.slice(0, 2).reverse(), [-71.0, -18.4], [-82, -18.4], [-82, -57.0], ...rev(CL_AR), ...rev(BO_CL)],
-  ar: [...BO_AR, ...AR_PY, ...AR_BR, ...AR_UY, [-55, -45], [-60, -57.0], ...rev(CL_AR)],
+  cl: [...PE_CL.slice(0, 2).reverse(), [-71.0, -18.4], [-82, -18.4], [-82, -46.5], ...rev(CL_AR), ...rev(BO_CL)],
+  ar: [...BO_AR, ...AR_PY, ...AR_BR, ...AR_UY, [-55, -45], [-60, -46.5], ...rev(CL_AR)],
   py: [...BO_PY, ...PY_BR, ...rev(AR_PY)],
   uy: [...UY_BR, [-52.5, -36.0], ...rev(AR_UY)],
   gy: [...GY_BR, ...GY_SR, [-58.0, 9.5], ...rev(VE_GY)],
@@ -344,9 +348,6 @@ export const CITIES: CityDesign[] = [
   { id: 'rosario', name: 'Rosario', kind: 'village', ll: [-60.64, -32.95], country: 'ar', supplies: ['soy', 'wheat'] },
   { id: 'bahiablanca', name: 'Bahía Blanca', kind: 'village', ll: [-62.27, -38.72], country: 'ar', supplies: ['wheat'] },
   { id: 'neuquen', name: 'Neuquén', kind: 'village', ll: [-68.06, -38.95], country: 'ar', supplies: ['oil'] },
-  { id: 'comodoro', name: 'Comodoro Rivadavia', kind: 'village', ll: [-67.48, -45.86], country: 'ar', supplies: ['oil', 'wool'] },
-  { id: 'puntaarenas', name: 'Punta Arenas', kind: 'village', ll: [-70.91, -53.16], country: 'cl', supplies: ['wool'] },
-  { id: 'ushuaia', name: 'Ushuaia', kind: 'village', ll: [-68.3, -54.8], country: 'ar', supplies: [], island: 'fuego' },
   { id: 'puertomontt', name: 'Puerto Montt', kind: 'village', ll: [-72.94, -41.47], country: 'cl', supplies: ['salmon'] },
   { id: 'ancud', name: 'Ancud', kind: 'village', ll: [-73.83, -41.87], country: 'cl', supplies: ['salmon'], island: 'chiloe' },
   { id: 'antofagasta', name: 'Antofagasta', kind: 'village', ll: [-70.4, -23.65], country: 'cl', supplies: ['copper', 'lithium'] },
@@ -369,7 +370,6 @@ export const FERRIES: FerryDesign[] = [
   { id: 'plata', name: 'Río de la Plata Ferry', ends: ['buenosaires@montevideo', 'montevideo'], cost: 8 },
   { id: 'amazonas', name: 'Amazon Mouth Ferry', ends: ['macapa', 'belem'], cost: 8 },
   { id: 'chacao', name: 'Chacao Channel Ferry', ends: ['puertomontt', 'ancud'], cost: 6 },
-  { id: 'magallanes', name: 'Strait of Magellan Ferry', ends: ['puntaarenas', { at: [-70.2, -53.4], island: 'fuego' }], cost: 6 },
 ];
 
 // ------------------------------------------------------------------ regions (event targets)
@@ -381,7 +381,7 @@ export const REGIONS: { id: string; name: string; seeds: LL[] }[] = [
   { id: 'M', name: 'Amazonia', seeds: [[-70, -5], [-63, -4], [-56, -4], [-64, -10], [-62, 1], [-51, -2], [-49, -5]] },
   { id: 'B', name: 'Brazilian Highlands & Coast', seeds: [[-38.5, -5.5], [-41, -12], [-44, -18], [-46, -22.5], [-49.5, -26], [-48, -14], [-55, -15]] },
   { id: 'P', name: 'Pampas & Río de la Plata', seeds: [[-60, -33], [-57.5, -26], [-61.5, -24], [-55, -31], [-62, -37]] },
-  { id: 'G', name: 'Patagonia', seeds: [[-68, -41], [-69, -47], [-68, -54], [-71.5, -45]] },
+  { id: 'G', name: 'Patagonia', seeds: [[-68, -41], [-69, -47], [-71.5, -45]] },
 ];
 /** Cells within this many lattice units of an Andean crest belong to an Andes region. */
 export const ANDES_BAND = 1.9;
@@ -404,7 +404,5 @@ export const FEATURES: { id: string; name: string; kind: 'range' | 'desert' | 'b
   { id: 'pantanal', name: 'Pantanal', kind: 'basin', at: [-56.8, -18.5] },
   { id: 'chaco', name: 'Gran Chaco', kind: 'plain', at: [-61.0, -23.0] },
   { id: 'pampas', name: 'Pampas', kind: 'plain', at: [-61.5, -35.5] },
-  { id: 'patagonia', name: 'Patagonia', kind: 'plateau', at: [-68.0, -45.0] },
-  { id: 'icefield', name: 'Southern Patagonian Ice Field', kind: 'glacier', at: [-73.3, -49.5] },
-  { id: 'tierradelfuego', name: 'Tierra del Fuego', kind: 'island', at: [-68.0, -54.2] },
+  { id: 'patagonia', name: 'Patagonia', kind: 'plateau', at: [-67.5, -42.0] },
 ];

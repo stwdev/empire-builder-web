@@ -7,6 +7,38 @@ on politics. Sections A and B at the end are a complete extract of the atlas, re
 after the fact-check below (walk `atlas` and print every `stats` row, then every sentence with
 a digit or a ranking word).
 
+## Board crop (map version 2, December 2026)
+
+The board was cropped for play at about 43°S, just south of Puerto Montt and Chiloé: southern
+Patagonia was a long empty stretch ending in one small town. The fact-check log below describes
+the review of the uncropped atlas; sections A and B were edited to match the current atlas
+(bullets of removed entries deleted, the one new sentence added).
+
+**Removed with their places** (entries, and every claim in them, are gone): cities Comodoro
+Rivadavia, Punta Arenas and Ushuaia; features Southern Patagonian Ice Field and Tierra del Fuego;
+the Strait of Magellan Ferry. Log rows and spot-list items below that mention them (Comodoro oil
+1907, Ushuaia prison 1947, Punta Arenas and the Panama Canal, Magellan 1520) are kept as history
+only.
+
+**Kept wording that still names the far south** (true of the country or range, not of the
+board): Argentina "from the subtropical north to Tierra del Fuego"; the Andes "about 7,000 km
+from Venezuela to Tierra del Fuego"; wool "Sheep ranching spread across Patagonia".
+
+**New or rewritten text:**
+
+| Entry | Claim | Source |
+|---|---|---|
+| `feature:patagonia` | Only its northern edge, down to about 43°S, is on this board; the ice fields, the Strait of Magellan and Tierra del Fuego lie further south. | Board geometry (`gen/design.ts`); the Southern Patagonian Ice Field lies at about 48–51°S and the Strait of Magellan at about 52–54°S (K) |
+| `feature:patagonia` related links | now Wool, Neuquén and Puerto Montt (was the ice field) | — |
+
+**Goods:** no good lost all its suppliers. Wool: Montevideo and Cusco (Comodoro Rivadavia and
+Punta Arenas removed); oil: Rio de Janeiro, Maracaibo and Neuquén (Comodoro removed).
+
+**Regions:** the Andes south of 38°S are now region G (Patagonia) instead of S, so the
+Volcanic Ash Cloud (blizzard, G) and Patagonian Gale (gale, G) cards still act on mountains and
+a coast. Real basis: the southern volcanic zone around 38–42°S holds Puyehue–Cordón Caulle,
+whose 2011 eruption spread ash over Argentine Patagonia (K).
+
 ## Fact-check review log (December 2026)
 
 Verdicts: ✅ verified · ✏️ corrected · ⚠️ softened · ❌ removed.
@@ -141,16 +173,14 @@ Caroní, Ávila, Solimões, Ilhéus, Fordlândia, Carménère, Torrontés): no e
 
 ## Deliberate map simplifications (not facts — game geometry)
 
-- Equirectangular projection onto a 44 × 56 lattice; a milepost is ~1.3° wide.
+- Equirectangular projection onto a 44 × 46 lattice (board version 2, cropped at about 43°S); a milepost is ~1.3° wide.
 - The Pacific coast of Peru and northern Chile is drawn about 0.9° west of reality so Lima,
   Trujillo, Arequipa and the Chilean ports sit west of the Andean crest.
 - Chiloé is enlarged and moved about 2.5° west; the mainland coast behind it is pushed east,
   so the Chacao ferry has an island to reach.
-- Tierra del Fuego is enlarged; the Chile/Argentina border near the Strait of Magellan is drawn
-  slightly north so Punta Arenas falls in Chile on this grid.
 - The Amazon mouth and the Río de la Plata are widened so their ferries make sense.
 - Cities snap to the nearest valid milepost (most within 1.5 units; Mendoza moved 1.8).
-- Only 4 ferries; real coastal shipping, Trinidad and the Falklands/Malvinas are not on the board.
+- Only 3 ferries; real coastal shipping, Trinidad and the Falklands/Malvinas are not on the board.
 - Andean passes are shown as hill gaps at 8 real crossing points; other roads are not.
 - Country borders follow the lines administered in practice at lattice resolution.
 - Region names (event targets) are game regions, not official ones.
@@ -349,16 +379,6 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 - **Neuquén** (`city:neuquen`)
   - Neuquén is the hub of Vaca Muerta, one of the world’s largest shale oil and gas formations.
   - Fossils of some of the largest dinosaurs, such as Argentinosaurus, were found in the province.
-- **Comodoro Rivadavia** (`city:comodoro`)
-  - Oil was found here in 1907 by a crew drilling for water.
-- **Punta Arenas** (`city:puntaarenas`)
-  - One of the southernmost cities in the world, on the Strait of Magellan.
-  - It boomed as a coaling and supply port before the Panama Canal opened in 1914.
-  - Sheep farming spread across the Magallanes grasslands from the 1870s.
-- **Ushuaia** (`city:ushuaia`)
-  - Often called the southernmost city in the world, on the Beagle Channel.
-  - It began as a mission and grew around a prison that closed in 1947.
-  - Most Antarctic cruise ships sail from here.
 - **Puerto Montt** (`city:puertomontt`)
   - Founded in 1853 with German settlers, Puerto Montt is the hub of Chile’s salmon farming.
   - Chile is the world’s second-largest producer of farmed salmon, after Norway.
@@ -524,10 +544,7 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 - **Patagonia** (`feature:patagonia`)
   - Sheep farming spread here from the 1880s.
   - Rocks in Argentine Patagonia have yielded some of the largest dinosaurs ever found.
-- **Southern Patagonian Ice Field** (`feature:icefield`)
-  - The Southern Patagonian Ice Field is the largest expanse of ice in the Southern Hemisphere outside Antarctica.
-- **Tierra del Fuego** (`feature:tierradelfuego`)
-  - Magellan’s expedition (1520) named it “Land of Fire” after the fires of its Indigenous peoples.
+  - Only its northern edge, down to about 43°S, is on this board; the ice fields, the Strait of Magellan and Tierra del Fuego lie further south.
 - **Port strikes** (`event:port-strike`)
   - A few days’ stoppage can leave ships waiting and cargo piling up.
 - **Truckers’ strikes** (`event:truckers-strike`)

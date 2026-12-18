@@ -4,8 +4,8 @@
  *
  * A save's meta records the board version it was started on (`mapVersion`).
  * Saves from before board versions existed have none, which counts as version
- * 1. When a map is redesigned so that mileposts move (North America version 2
- * cropped the board), its older games cannot be continued: their track, train
+ * 1. When a map is redesigned so that mileposts move (version 2 of North America,
+ * South America and Europe cropped the boards), its older games cannot be continued: their track, train
  * positions and action logs point at mileposts of the old lattice.
  */
 import { getContent, isOutdatedMap, mapVersionOf } from '../content/registry.ts';

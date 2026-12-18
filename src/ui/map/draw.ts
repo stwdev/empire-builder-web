@@ -656,19 +656,36 @@ export function drawMap(
   // event marks at constant screen size: strike badges, closed-ferry crosses, derailment rings
   drawEventsOver(ctx, m, events, view, sx, sy, ferryEnds(content));
 
-  // city labels: placed first (capitals, then towns, then villages) so geography
-  // labels can avoid them; a label that collides tries above its marker, then is dropped
-  // (capitals are never dropped).
+  // city labels: a small deterministic collision pass, placed in priority order
+  // (capitals, then towns, then villages) so geography labels can avoid them.
+  // Each label tries below its marker, then right, left, above and the four
+  // diagonals; a spot is clean when it overlaps neither an earlier label nor
+  // another city's marker. Towns and villages without a clean spot are dropped
+  // at this zoom; a capital settles for a spot that clears the other labels and
+  // the other capitals (it may cover a small town or village marker), and is
+  // dropped only when there is none: it reappears once the map is zoomed in.
   type Box = { x0: number; y0: number; x1: number; y1: number };
   const boxes: Box[] = [];
-  const hits = (b: Box) => boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
+  const overlap = (a: Box, b: Box) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+  const hits = (b: Box) => boxes.some((o) => overlap(b, o));
   const cityLabels: { text: string; x: number; y: number; font: string; fill: string }[] = [];
   const rank = { capital: 0, town: 1, village: 2 } as const;
   const ordered = [...content.map.cities].sort((a, b) => rank[a.kind] - rank[b.kind]);
+  // city markers (screen boxes) that labels of other cities keep clear of
+  const markers: { id: string; capital: boolean; b: Box }[] = [];
+  for (const city of ordered) {
+    if (!vis(city.milepost)) continue;
+    const r = city.kind === 'capital' ? S * 1.35 * scale : Math.max(3, cr * scale * 1.4);
+    const x = sx(city.milepost), y = sy(city.milepost);
+    markers.push({ id: city.id, capital: city.kind === 'capital', b: { x0: x - r, y0: y - r, x1: x + r, y1: y + r } });
+  }
+  const hitsMarker = (b: Box, own: string, capitalsOnly = false) =>
+    markers.some((mk) => mk.id !== own && (!capitalsOnly || mk.capital) && overlap(b, mk.b));
   for (const city of ordered) {
     const minSpacing = city.kind === 'capital' ? 3.5 : city.kind === 'town' ? 11 : 19;
     if (spacing < minSpacing || !vis(city.milepost)) continue;
-    const size = city.kind === 'capital' ? 13 : city.kind === 'town' ? 11.5 : 10.5;
+    // capitals use a slightly smaller face when the whole map is in view
+    const size = city.kind === 'capital' ? (spacing < 10 ? 11 : 13) : city.kind === 'town' ? 11.5 : 10.5;
     const font = `${city.kind === 'capital' ? 700 : 600} ${size}px system-ui, sans-serif`;
     ctx.font = font;
     const text = city.kind === 'capital' ? city.name.toUpperCase() : city.name;
@@ -677,25 +694,31 @@ export function drawMap(
     const off = city.kind === 'capital' ? S * 1.35 * scale + 2 : cr * scale + 3;
     const below = sy(city.milepost) + off;
     const above = sy(city.milepost) - off - size - 2;
-    const box = (lx: number, y: number): Box => ({ x0: lx - w / 2, y0: y, x1: lx + w / 2, y1: y + size + 2 });
-    // below, then beside (right, left), then above the marker
     const mid = sy(city.milepost) - size / 2 - 1;
-    const tries: [number, number][] = [[x, below], [x + off + w / 2, mid], [x - off - w / 2, mid], [x, above]];
-    const pick = tries.find(([lx, ly]) => !hits(box(lx, ly)));
-    if (!pick && city.kind !== 'capital') continue;
-    const [lx, ly] = pick ?? tries[0];
+    const box = (lx: number, y: number): Box => ({ x0: lx - w / 2, y0: y, x1: lx + w / 2, y1: y + size + 2 });
+    const side = off + w / 2;
+    const diag = w / 2 + off * 0.5;
+    const tries: [number, number][] = [
+      [x, below], [x + side, mid], [x - side, mid], [x, above],
+      [x + diag, below], [x - diag, below], [x + diag, above], [x - diag, above],
+    ];
+    let pick = tries.find(([lx, ly]) => !hits(box(lx, ly)) && !hitsMarker(box(lx, ly), city.id));
+    if (!pick && city.kind === 'capital') pick = tries.find(([lx, ly]) => !hits(box(lx, ly)) && !hitsMarker(box(lx, ly), city.id, true));
+    if (!pick) continue;
+    const [lx, ly] = pick;
     boxes.push(box(lx, ly));
     cityLabels.push({ text, x: lx, y: ly, font, fill: city.kind === 'capital' ? '#ffe7a8' : COLORS.label });
   }
+  const hitsAnyMarker = (b: Box) => markers.some((mk) => overlap(b, mk.b));
 
   // geography labels (drawn under city labels): countries when zoomed out, features when zoomed in
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   const onScreen = (x: number, y: number) => x > -80 && x < cssW + 80 && y > -20 && y < cssH + 20;
-  // try the anchor, then nudged below/above it; drop the label if all collide
   // try the anchor, then a small nudge, then the label's alternative anchors (inside the same area)
-  const geo = (text: string, l: MapLabel, h: number, fill: string, halo: string) => {
+  // (feature labels also keep clear of city markers; the faint country names may run over them)
+  const geo = (text: string, l: MapLabel, h: number, fill: string, halo: string, avoidMarkers: boolean) => {
     const w = ctx.measureText(text).width;
     let b: Box | null = null;
     let x = 0;
@@ -704,7 +727,7 @@ export function drawMap(
     for (const a of l.alts ?? []) tries.push([a.x * scale + tx, a.y * scale + ty]);
     for (const [cx, cy] of tries) {
       const c = { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 };
-      if (onScreen(cx, cy) && !hits(c)) { b = c; x = cx; y = cy; break; }
+      if (onScreen(cx, cy) && !hits(c) && !(avoidMarkers && hitsAnyMarker(c))) { b = c; x = cx; y = cy; break; }
     }
     if (!b) return;
     boxes.push(b);
@@ -720,14 +743,14 @@ export function drawMap(
     for (const l of m.countryLabels) {
       // small countries only once there is room for them
       if (l.size * spacing * spacing < 1400) continue;
-      geo(l.text.toUpperCase().split('').join('\u200a'), l, fs, COLORS.countryLabel, 'rgba(16,22,20,0.55)');
+      geo(l.text.toUpperCase().split('').join('\u200a'), l, fs, COLORS.countryLabel, 'rgba(16,22,20,0.55)', false);
     }
   }
   if (spacing >= 13 && spacing < 70) {
     const fs = Math.min(14, 9 + spacing * 0.12);
     ctx.font = `italic 500 ${fs}px system-ui, sans-serif`;
     for (const l of m.featureLabels) {
-      geo(l.text, l, fs, COLORS.featureLabel, 'rgba(16,22,20,0.7)');
+      geo(l.text, l, fs, COLORS.featureLabel, 'rgba(16,22,20,0.7)', true);
     }
   }
 

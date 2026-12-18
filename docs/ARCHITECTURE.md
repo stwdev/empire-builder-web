@@ -115,7 +115,8 @@ for the Home list. No DB version bump; ordinary games are unchanged (no action l
 same tick it replaces the state, so the saved log always replays to the saved state.
 
 **Board versions.** A content pack whose board is redesigned so that mileposts move bumps
-`MapDef.version` (absent = 1; North America is 2 since it was cropped). New saves store the
+`MapDef.version` (absent = 1; North America, South America and Europe are 2 since they were
+cropped; Meridia is still 1). New saves store the
 version in `SaveMeta.mapVersion` (kept, never re-stamped, on later saves) and links carry it as
 `mv` (omitted at version 1, so links of other maps are unchanged). A save or link from an older
 board (missing = 1) is refused with a friendly message instead of replaying actions on the wrong

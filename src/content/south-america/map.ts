@@ -11,8 +11,10 @@ const mp = (col: number, row: number): MilepostId => row * COLS + col;
 export const southAmericaMap: MapDef = {
   id: 'south-america',
   name: 'South America',
+  // Board version: bump MAP_VERSION in gen/design.ts when mileposts move (old saves and links are then refused).
+  version: 2,
   cols: 44,
-  rows: 56,
+  rows: 46,
   // ' ' sea, '.' plain, 'h' hills, 'P' peaks, 'j' jungle (city mileposts are overridden by `cities`)
   terrainGrid: [
     '                                            ', // 0
@@ -61,16 +63,6 @@ export const southAmericaMap: MapDef = {
     '         hhhhh.....                         ', // 43
     '        .  hPh...                           ', // 44
     '       ..  Ph....                           ', // 45
-    '        . hPhh...                           ', // 46
-    '         hPPhh.                             ', // 47
-    '         hPPhhh                             ', // 48
-    '        hPPhhh.                             ', // 49
-    '         hPPh..                             ', // 50
-    '         PPhh                               ', // 51
-    '         hPPh.                              ', // 52
-    '                                            ', // 53
-    '           hPPh.                            ', // 54
-    '           hPh..                            ', // 55
   ],
   // C = Caribbean & Llanos, N = Northern Andes, S = Southern Andes & Atacama, M = Amazonia, B = Brazilian Highlands & Coast, P = Pampas & Río de la Plata, G = Patagonia
   regionGrid: [
@@ -115,21 +107,11 @@ export const southAmericaMap: MapDef = {
     '           SSSSSPPPPPP PP                   ', // 38
     '          SSSSSPPPPPPP                      ', // 39
     '          SSSSSGPPPPPPP                     ', // 40
-    '          SSSSSGPPPPPP                      ', // 41
-    '          SSSSSGGPP                         ', // 42
-    '         SSSSSGGGPP                         ', // 43
-    '        S  SSSGGG                           ', // 44
+    '          GGGGGGPPPPPP                      ', // 41
+    '          GGGGGGGPP                         ', // 42
+    '         GGGGGGGGPP                         ', // 43
+    '        S  GGGGGG                           ', // 44
     '       GG  GGGGGG                           ', // 45
-    '        G GGGGGGG                           ', // 46
-    '         GGGGGG                             ', // 47
-    '         GGGGGG                             ', // 48
-    '        GGGGGGG                             ', // 49
-    '         GGGGGG                             ', // 50
-    '         GGGG                               ', // 51
-    '         GGGGG                              ', // 52
-    '                                            ', // 53
-    '           GGGGG                            ', // 54
-    '           GGGGG                            ', // 55
   ],
   regions: [
     { id: 'C', name: 'Caribbean & Llanos' },
@@ -203,16 +185,6 @@ export const southAmericaMap: MapDef = {
     '         CCAAAAAAAA                         ', // 43
     '        C  CAAAAA                           ', // 44
     '       CC  AAAAAA                           ', // 45
-    '        C CCAAAAA                           ', // 46
-    '         CCAAAA                             ', // 47
-    '         CCAAAA                             ', // 48
-    '        CCCAAAA                             ', // 49
-    '         CCAAAA                             ', // 50
-    '         CAAA                               ', // 51
-    '         CCCCC                              ', // 52
-    '                                            ', // 53
-    '           CCCAA                            ', // 54
-    '           CCCAA                            ', // 55
   ],
   features: [
     { id: 'andes', name: 'Andes', kind: 'range', labelAt: mp(13, 34) },
@@ -230,9 +202,7 @@ export const southAmericaMap: MapDef = {
     { id: 'pantanal', name: 'Pantanal', kind: 'basin', labelAt: mp(22, 25) },
     { id: 'chaco', name: 'Gran Chaco', kind: 'plain', labelAt: mp(19, 29) },
     { id: 'pampas', name: 'Pampas', kind: 'plain', labelAt: mp(18, 39) },
-    { id: 'patagonia', name: 'Patagonia', kind: 'plateau', labelAt: mp(14, 46) },
-    { id: 'icefield', name: 'Southern Patagonian Ice Field', kind: 'glacier', labelAt: mp(10, 50) },
-    { id: 'tierradelfuego', name: 'Tierra del Fuego', kind: 'island', labelAt: mp(14, 54) },
+    { id: 'patagonia', name: 'Patagonia', kind: 'plateau', labelAt: mp(14, 44) },
   ],
   cities: [
     // capitals
@@ -275,9 +245,6 @@ export const southAmericaMap: MapDef = {
     { id: 'rosario', name: 'Rosario', kind: 'village', milepost: mp(20, 36), supplies: ['soy', 'wheat'], country: 'ar' },
     { id: 'bahiablanca', name: 'Bahía Blanca', kind: 'village', milepost: mp(18, 41), supplies: ['wheat'], country: 'ar' },
     { id: 'neuquen', name: 'Neuquén', kind: 'village', milepost: mp(14, 42), supplies: ['oil'], country: 'ar' },
-    { id: 'comodoro', name: 'Comodoro Rivadavia', kind: 'village', milepost: mp(14, 47), supplies: ['oil', 'wool'], country: 'ar' },
-    { id: 'puntaarenas', name: 'Punta Arenas', kind: 'village', milepost: mp(12, 52), supplies: ['wool'], country: 'cl' },
-    { id: 'ushuaia', name: 'Ushuaia', kind: 'village', milepost: mp(14, 54), supplies: [], country: 'ar' },
     { id: 'puertomontt', name: 'Puerto Montt', kind: 'village', milepost: mp(10, 43), supplies: ['salmon'], country: 'cl' },
     { id: 'ancud', name: 'Ancud', kind: 'village', milepost: mp(8, 45), supplies: ['salmon'], country: 'cl' },
     { id: 'antofagasta', name: 'Antofagasta', kind: 'village', milepost: mp(12, 30), supplies: ['copper', 'lithium'], country: 'cl' },
@@ -402,6 +369,5 @@ export const southAmericaMap: MapDef = {
     { id: 'plata', name: 'Río de la Plata Ferry', ends: [mp(21, 39), mp(23, 38)], cost: 8 },
     { id: 'amazonas', name: 'Amazon Mouth Ferry', ends: [mp(27, 10), mp(29, 12)], cost: 8 },
     { id: 'chacao', name: 'Chacao Channel Ferry', ends: [mp(10, 43), mp(8, 45)], cost: 6 },
-    { id: 'magallanes', name: 'Strait of Magellan Ferry', ends: [mp(12, 52), mp(11, 54)], cost: 6 },
   ],
 };

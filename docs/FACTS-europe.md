@@ -14,6 +14,36 @@ Sections A and B at the end are a complete machine extract of the atlas: every `
 row, then every sentence containing a digit or a ranking word. The extract was produced
 by walking `atlas` after the final edit.
 
+## Board crop (map version 2, December 2026)
+
+The board was cropped for play: the top edge now runs at about 64°N (just north of Trondheim and
+Sundsvall), the east edge a little east of Moscow (about 40°E there), and Anatolia beyond the
+Bosporus and the Sea of Marmara is left out. The review sections below describe the uncropped
+atlas; sections A and B were edited to match the current atlas (bullets of removed entries
+deleted, new sentences added).
+
+**Removed with their places** (entries, and every claim in them, are gone): cities Tromsø,
+Kiruna, Oulu, Murmansk and Arkhangelsk; features Kola Peninsula and Anatolia; the Saltfjellet
+and Riksgränsen passes, the Khibiny, Pontic and Taurus Mountains, the Anatolian Plateau and the
+Caucasus foothills (terrain only). Rows below that mention them (`feature:kola` borehole,
+`city:oulu` mill, Kiruna in `country:se`) are kept as history only.
+
+**New or rewritten text** (checked by web search, December 2026, unless marked (K)):
+
+| Entry | Claim | Source |
+|---|---|---|
+| `city:alesund` (new) | one of Norway's most important fishing ports; for generations its main export was klippfisk (clipfish): cod that is split, salted and dried | Wikipedia "Ålesund" and Visit Norway / Fjord Norway pages on the Fisheries Museum (klippfisk was the town's main export; one of Norway's most important fishing harbours, known for cod) |
+| `city:alesund` | a fire in January 1904 destroyed most of the town, rebuilt in stone in the Art Nouveau style | Wikipedia "Ålesund fire" (night of 23 January 1904; rebuilt 1904–1907 in Art Nouveau); one academic paper gives 1905, so only the month and year are stated |
+| `city:alesund` | a fisheries museum in an 1861 warehouse that survived the fire shows how klippfisk was made | Fjord Norway / Visit Norway, "The Fisheries Museum" (Holmbua, 1861) |
+| `good:cod` (subtitle "The Norwegian coast") | Lofoten spawning "north of this board"; klippfisk/bacalhau shipped from Ålesund | (K) Lofoten lies at about 68°N; Ålesund as above |
+| `good:ironore` (subtitle "Ukraine and Sweden") | Sweden's mines at Kiruna and Malmberget lie in Lapland, north of this board | (K) LKAB's two iron-ore mines in Norrbotten |
+| `water:volga` | only a short stretch of its upper course appears; it runs off the east edge | board geometry |
+| `country:tr` | this board shows only its European part and Istanbul; Anatolia is left off | board geometry |
+
+**Goods:** cod is now supplied by Ålesund (new village; Tromsø and Murmansk removed); iron ore
+by Kryvyi Rih only (Kiruna removed); pulp by Sundsvall only (Oulu removed); timber by
+Sundsvall, Riga and Sarajevo (Arkhangelsk removed). Supplies are unchanged (cod 4, iron ore 4).
+
 ## Method (December 2026)
 
 All claims were written and checked by the author against standard references from
@@ -175,8 +205,11 @@ No entries were removed.
   has mileposts. Lolland is dropped from Zealand, and Funen is joined to the mainland
   group.
 - **Not drawn:** micro-states, Malta, Cyprus, Crete, the Balearics, Iceland, the Faroes
-  and North Africa. Anatolia is drawn without cities.
-- **Volga:** only the upper Volga, north of Moscow, is inside the frame.
+  and North Africa. Anatolia is not drawn (board crop, below); south of the Black Sea the
+  board shows open water apart from Istanbul's Asian districts.
+- **Volga:** only a short stretch of the upper Volga, north of Moscow, is inside the frame.
+- **Board edges (version 2):** the top edge runs at about 64°N and the east edge a little
+  east of Moscow; land runs off both edges.
 
 ## A. Every numeric stat (atlas `stats`)
 
@@ -536,17 +569,14 @@ Every subtitle, summary or detail sentence that contains a figure, a year or a r
 - **Gothenburg** (`city:gothenburg`)
   - Gothenburg, at the mouth of the Göta älv, has the largest port in the Nordic countries.
   - Volvo was founded here in 1927.
+- **Ålesund** (`city:alesund`)
+  - A fire in January 1904 destroyed most of the town, which was rebuilt in stone in the Art Nouveau style.
+  - A fisheries museum in an 1861 warehouse that survived the fire shows how klippfisk was made.
 - **Sundsvall** (`city:sundsvall`)
   - Sundsvall grew in the 19th century as one of the world’s great sawmill districts.
   - After a fire in 1888 the centre was rebuilt in stone.
-- **Kiruna** (`city:kiruna`)
-  - Kiruna is Sweden’s northernmost town, built around a huge iron-ore mine.
-  - The LKAB mine is the largest underground iron-ore mine in the world.
 - **Helsinki** (`city:helsinki`)
   - It became the capital in 1812.
-- **Oulu** (`city:oulu`)
-  - Oulu is the largest city in northern Finland, at the mouth of the Oulujoki on the Gulf of Bothnia.
-  - It grew rich exporting tar in the 19th century.
 - **Tallinn** (`city:tallinn`)
   - Estonia’s capital has one of the best-preserved medieval old towns in northern Europe.
   - Ferries link it with Helsinki, about 80 km away.
@@ -558,11 +588,6 @@ Every subtitle, summary or detail sentence that contains a figure, a year or a r
 - **Minsk** (`city:minsk`)
   - Belarus’s capital lies on the main route between Warsaw and Moscow.
   - It was largely rebuilt after the Second World War with wide avenues.
-- **Murmansk** (`city:murmansk`)
-  - Murmansk, on the Kola Peninsula, is the largest city north of the Arctic Circle.
-  - A railway from St Petersburg reached it in 1916.
-- **Arkhangelsk** (`city:arkhangelsk`)
-  - It was Russia’s main seaport before St Petersburg was founded.
 - **Odesa** (`city:odesa`)
   - Odesa, founded in 1794, is Ukraine’s largest port on the Black Sea.
   - Its historic centre was added to the UNESCO World Heritage List in 2023.
@@ -643,8 +668,8 @@ Every subtitle, summary or detail sentence that contains a figure, a year or a r
   - Germany closed its last hard-coal mine in 2018.
   - Poland’s Upper Silesia is the EU’s largest hard-coal mining area.
 - **Iron Ore** (`good:ironore`)
-  - Sweden is by far the largest iron-ore producer in the European Union.
   - The Kryvbas around Kryvyi Rih is Ukraine’s main ore field.
+  - Sweden is by far the largest iron-ore producer in the European Union; its mines at Kiruna and Malmberget lie in Lapland, north of this board.
 - **Steel** (`good:steel`)
   - Steel is iron with a little carbon, the main material of rails, bridges, ships and cars.
   - Steel making is one of the largest industrial sources of carbon dioxide.
@@ -678,7 +703,7 @@ Every subtitle, summary or detail sentence that contains a figure, a year or a r
   - It floods most often in autumn.
 - **Volga** (`water:volga`)
   - The Volga is Europe’s longest river, flowing from the Valdai Hills to the Caspian Sea.
-  - Only its upper course, north of Moscow, appears on this board.
+  - Only a short stretch of its upper course, north of Moscow, appears on this board; it runs off the east edge.
 - **Tagus** (`water:tagus`)
   - The Tagus is the longest river of the Iberian Peninsula.
 - **Lake Geneva** (`water:geneva`)
@@ -742,9 +767,6 @@ Every subtitle, summary or detail sentence that contains a figure, a year or a r
 - **Jutland** (`feature:jutland`)
   - Jutland is the peninsula that holds mainland Denmark and northern Germany.
   - The Kiel Canal (1895) cuts across its base, linking the North Sea with the Baltic.
-- **Kola Peninsula** (`feature:kola`)
-  - Murmansk is its main city.
-  - The Kola Superdeep Borehole, over 12 km deep, is the deepest hole ever drilled.
 - **Scottish Highlands** (`feature:highlands`)
   - Ben Nevis, about 1,345 m, is the highest mountain in the British Isles.
 - **Peloponnese** (`feature:peloponnese`)

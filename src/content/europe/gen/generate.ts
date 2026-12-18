@@ -1,4 +1,4 @@
-// Regenerates src/content/south-america/map.ts and contracts.ts from the design
+// Regenerates src/content/europe/map.ts and contracts.ts from the design
 // data in gen/design.ts and the goods in goods.ts. Deterministic.
 //
 //   node src/content/europe/gen/generate.ts            # write files
@@ -10,7 +10,7 @@ import type { MapDef } from '../../../engine/types.ts';
 import type { Cell } from '../../gen/lattice.ts';
 import { generateContracts } from '../../gen/contracts.ts';
 import { buildEurope, preview } from './build.ts';
-import { COLS, COUNTRIES, REGIONS, ROWS } from './design.ts';
+import { COLS, COUNTRIES, MAP_VERSION, REGIONS, ROWS } from './design.ts';
 import { goods } from '../goods.ts';
 
 interface NodeFs { writeFileSync(path: URL, data: string): void }
@@ -56,6 +56,8 @@ const mp = ([c, r]: Cell): number => r * COLS + c;
   L.push('export const europeMap: MapDef = {');
   L.push(`  id: 'europe',`);
   L.push(`  name: 'Europe',`);
+  L.push(`  // Board version: bump MAP_VERSION in gen/design.ts when mileposts move (old saves and links are then refused).`);
+  L.push(`  version: ${MAP_VERSION},`);
   L.push(`  cols: ${COLS},`);
   L.push(`  rows: ${ROWS},`);
   L.push(`  // ' ' sea, '.' plain, 'h' hills, 'P' peaks, 'j' jungle (city mileposts are overridden by \`cities\`)`);

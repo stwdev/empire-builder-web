@@ -38,13 +38,39 @@ moved more than 1.6 units only produces a note. Currently that is just Messina
 
 ## Coverage, projection and lattice
 
-The board runs from Cape St Vincent to the Urals foreland east of Moscow, and from the
-North Cape to Sicily, the Peloponnese and the Bosporus.
+The board runs from Cape St Vincent to a little east of Moscow, and from Trondheim
+(about 64°N) to Sicily, the Peloponnese and Istanbul.
 
-- **Lattice:** 50 columns × 58 rows, odd rows offset half a step right. This differs
-  from the brief's ~56×52 because Europe in this frame is taller than it is wide.
-  There are 1563 land mileposts (1193 plain, 328 hills, 42 peaks), so it stays under
-  the ~1600 target.
+- **Lattice:** 47 columns × 46 rows (board version 2), odd rows offset half a step
+  right. There are 1203 land mileposts (920 plain, 248 hills, 35 peaks).
+
+**Board crop (map version 2).** The original board (version 1: 50 × 58, 1563 land
+mileposts) ran from the North Cape to Anatolia. Its far north, the Volga east of
+Moscow and Anatolia were long empty stretches ending in one small town, so the board
+was cropped:
+- **North:** the top edge runs at about 64.1°N at Trondheim's longitude (the conic's
+  parallels curve, so it is about 63.3°N at 40°E). Land runs off the top edge (no false
+  Arctic coast). Lapland, the Lofoten coast, the northern Gulf of Bothnia, the Kola
+  Peninsula and the White Sea are off the board, with Tromsø, Kiruna, Oulu, Murmansk and
+  Arkhangelsk and the Saltfjellet and Riksgränsen passes.
+- **East:** the east edge runs about two mileposts east of Moscow's 7-milepost cluster
+  (about 40°E at Moscow's latitude; Kerch and the Sea of Azov sit on the edge). The
+  Volga is drawn only from Tver to beyond Yaroslavl, running off the edge.
+- **South-east:** Anatolia (Asian Türkiye) is left out; the outline follows the
+  European shore of the Bosporus and the Sea of Marmara, and south of the Black Sea the
+  board shows open water, as North America's does beyond Mexico. Istanbul's cluster
+  still straddles the Bosporus (its east milepost is on the Asian shore); Türkiye keeps
+  East Thrace. The Pontic and Taurus Mountains, the Anatolian Plateau, the Caucasus
+  foothills and the Khibiny are gone with them.
+- **Same lattice:** `CROP` (12 rows, an even number, and no columns on the left) keeps
+  every milepost exactly where an old one was, and `gen/build.ts` samples its noise in
+  the old coordinates, so coastline, terrain and city positions inside the frame are
+  unchanged apart from Anatolia. Istanbul's centre moved one step west onto the European
+  shore, because its old centre milepost was on the Asian bank.
+- **New supplier:** Ålesund (village, cod) replaces Tromsø and Murmansk as the cod port.
+- **Saves:** `MAP_VERSION = 2` is written into `map.ts` as `version`; older Europe saves
+  and links are refused with the "older version of the map" message (see the Board
+  versions paragraph in `docs/ARCHITECTURE.md`).
 - **Projection:** a mild equidistant conic, with cone constant n = 0.6, standard
   parallel 50°N and central meridian 15°E. One lattice unit is 80 km.
   - This keeps Scandinavia from being stretched sideways the way an equirectangular
@@ -62,7 +88,7 @@ North Cape to Sicily, the Peloponnese and the Bosporus.
   - The Calabrian toe is thin.
   - The Istanbul capital cluster reclaims three sea mileposts on the Bosporus/Marmara
     shore (`fill: true`) so its 7-milepost cluster fits.
-  - Anatolia is drawn as land at the south-east edge, without cities.
+  - Anatolia is not drawn (see the board crop above).
 - **Not drawn:** micro-states (Andorra, Monaco, Liechtenstein, San Marino, Vatican,
   Malta), Iceland, the Faroes, Cyprus, Crete, the Balearics, North Africa and the
   Caucasus beyond its northern foothills. Andorra, San Marino and Vatican City are mentioned in atlas text only.
@@ -81,22 +107,20 @@ North Cape to Sicily, the Peloponnese and the Bosporus.
   - **Balkans:** Dinaric Alps with Prokletije, Pindus with Mount Olympus, Balkan
     Mountains, and the Rhodopes with Rila.
   - **Britain:** Pennines, Scottish Highlands, Southern Uplands and Cambrian Mountains.
-  - **North:** Scandinavian Mountains, Norrland uplands and Khibiny.
-  - **Islands and the south-east edge:** the Corsican, Sardinian and Sicilian hills;
-    the Crimean, Pontic and Taurus Mountains; the Anatolian Plateau; and the
-    Caucasus foothills in the far south-east corner.
+  - **North:** Scandinavian Mountains and Norrland uplands (both run off the top edge).
+  - **Islands and the south-east:** the Corsican, Sardinian and Sicilian hills, and
+    the Crimean Mountains.
 - **Passes:** real rail/road passes are cut through the peak bands as *hills*:
   - Mont Cenis/Fréjus, Simplon, Gotthard, Arlberg, Brenner, Tauern and Semmering in
     the Alps.
   - Somport and Puymorens in the Pyrenees.
-  - Finse (Bergen Line), Dovrefjell, Storlien, Saltfjellet and Riksgränsen in
-    Scandinavia.
+  - Finse (Bergen Line), Dovrefjell and Storlien in Scandinavia.
 
 ## Water
 
 | Kind | Features (crossing edges on the lattice) |
 |---|---|
-| Rivers (+2) | Rhine 23, Danube 52, Elbe 16, Oder 16, Vistula 22, Loire 20, Seine 5, Rhône 14, Po 7, Dnieper 39, Volga 23, Ebro 13, Tagus 11 |
+| Rivers (+2) | Rhine 23, Danube 52, Elbe 16, Oder 16, Vistula 22, Loire 20, Seine 5, Rhône 14, Po 7, Dnieper 39, Volga 16, Ebro 13, Tagus 11 |
 | Lakes (+3) | Geneva 1, Constance 1, Balaton 3, Vänern 4, Ladoga 5, Onega 5 |
 | Fixed links (as lake-kind crossings, +3) | Channel Tunnel 1, Great Belt Fixed Link 1, Øresund Bridge 2 |
 
@@ -187,15 +211,15 @@ cluster at its real position on this lattice.
 The atlas entries for Milan and Istanbul say plainly that their countries' capitals are
 Rome and Ankara.
 
-### Towns (15) and villages (49)
+### Towns (15) and villages (45)
 
 - **Towns:** mostly national capitals and very large cities not used as major cities.
   - Lisbon, Barcelona, Lyon, Amsterdam, Hamburg, Munich, Rome, Prague, Warsaw,
     Budapest, Stockholm, St Petersburg, Kyiv, Bucharest and Athens.
 - **Villages:** smaller capitals, and cities chosen because they are the real-world
-  source of a good on the board or give a region coverage. Examples are Kiruna, Carrara,
+  source of a good on the board or give a region coverage. Examples are Ålesund, Carrara,
   Aberdeen and Kryvyi Rih.
-- The village count (49) is above the brief's ~28. Europe's density and the 28-good
+- The village count (45) is above the brief's ~28. Europe's density and the 28-good
   supplier spread needed them, and `content.test.ts` sets only minimums.
 
 ## Goods (28)
@@ -223,16 +247,16 @@ Rome and Ankara.
 | 🍂 Tobacco | 3 | Skopje, Thessaloniki |
 | 🌷 Cut Flowers | 3 | Amsterdam |
 | 🐟 Salmon | 4 | Bergen, Trondheim |
-| 🎣 Cod | 4 | Tromsø, Murmansk |
-| 🪵 Timber | 4 | Sundsvall, Riga, Arkhangelsk, Sarajevo |
-| 📜 Pulp & Paper | 4 | Sundsvall, Oulu |
+| 🎣 Cod | 4 | Ålesund |
+| 🪵 Timber | 4 | Sundsvall, Riga, Sarajevo |
+| 📜 Pulp & Paper | 4 | Sundsvall |
 | 🍾 Cork | 3 | Lisbon, Cagliari |
 | 🧵 Textiles | 4 | Milan, Istanbul, Porto |
 | 🔮 Glassware | 3 | Prague, Venice |
 | 🏛️ Marble | 3 | Athens, Carrara |
 | 🟡 Amber | 3 | Gdańsk, Kaliningrad |
 | ⚫ Coal | 4 | Katowice, Belgrade |
-| ⛏️ Iron Ore | 4 | Kiruna, Kryvyi Rih |
+| ⛏️ Iron Ore | 4 | Kryvyi Rih |
 | 🏗️ Steel | 4 | Luxembourg, Bilbao, Essen |
 | 🛢️ Crude Oil | 4 | Bucharest, Aberdeen, Stavanger |
 | 🧪 Chemicals | 4 | Lyon, Marseille, Antwerp |
@@ -247,8 +271,8 @@ card has three demands, and no demand asks a city for a good it supplies itself.
 |---|---|
 | Minimum | ƒ8 |
 | Median | ƒ25 |
-| Mean | ƒ26.4 |
-| Maximum | ƒ57 |
+| Mean | ƒ25.8 |
+| Maximum | ƒ55 |
 
 ## Events (29)
 
@@ -279,7 +303,12 @@ Command: `node scripts/sim.ts 10 3 300 1 europe` (10 games, 3 AI, round cap 300,
 | Average ms/turn | 21.0 (max 86) | 13.2 |
 
 Every major city was linked by most players at game end. Ferries were built 39 times,
-and players rode on others' ferries 22 times.
+and players rode on others' ferries 22 times. (Measured on board version 1.)
+
+After the crop (board version 2), `node scripts/sim.ts 10 4 300 1 europe` (4 AI):
+10/10 finished, 0 illegal actions, 0 stall turns, 39.5 rounds on average (33–43; 44.0
+and 38–58 before the crop), 13.0 deliveries and 0.4 discards per player (2.7 before),
+no player with a 15-turn delivery drought (3 of 40 before), 18.1 ms/turn (21.6 before).
 
 ## Map preview
 
@@ -288,62 +317,50 @@ is shown: `.` plain, `h` hills, `P` peaks, `@` major city, `T` town, `v` village
 to see the country and region grids as well.
 
 ```
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h . . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ v P h . . . . . v . . . ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h P P h . . . . . . . . . . . ~ ~ ~ ~ ~ ~ .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h P h . . . . . . . . . . . . ~ ~ ~ . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h h v . . . . . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h P h h . . . . . . . . . . . . ~ . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h h . . . . . . . . . . ~ ~ ~ ~ . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h h . . . . . . . . . . . ~ ~ ~ ~ v . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h P h . . . . ~ . . . . . . . . ~ . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h P h h . . . ~ ~ v . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . h P h h h . . ~ . . . . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h v h h h h . . ~ . . . . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h h h h . . . ~ ~ . . . . . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . h h h h h . . v ~ ~ ~ . . . . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . h P h h . . . . . ~ ~ . . . . . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h P h . . . . . ~ ~ ~ . . . . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ v h h h . . . . . . ~ ~ ~ F . v ~ ~ . T . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h P h . v . . . . . ~ ~ ~ ~ ~ ~ . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ ~ ~ v P h . F . . . . . T ~ ~ ~ . v . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h . ~ ~ ~ ~ ~ ~ h h . ~ . . . . . ~ ~ ~ ~ ~ . . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h h v ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ v . . . ~ ~ ~ ~ ~ ~ . . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . ~ ~ ~ . . ~ . . . . . . . . . . @ . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ . ~ . v . ~ ~ ~ ~ ~ ~ ~ ~ . . ~ ~ . . . ~ ~ ~ ~ . . v . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ . . ~ F h . ~ ~ ~ ~ ~ ~ ~ ~ . . ~ . . . ~ ~ ~ ~ . . . . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ . . . F ~ . h . ~ ~ ~ ~ ~ ~ ~ . . . v F ~ ~ ~ ~ ~ ~ . . . . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ . . v ~ ~ . h . ~ ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ ~ ~ ~ v . . . . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ . . . . ~ F . h . ~ ~ ~ ~ ~ ~ ~ ~ F ~ F . ~ . . v . . . . . . . v . . . . . . . . . . . .
- ~ ~ ~ ~ . . . . ~ ~ h . . . ~ ~ ~ ~ ~ . . . T . . . . . . . . . . . . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . F ~ ~ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . @ . ~ ~ T . . . . . . @ . . . . . . T . . . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . ~ ~ F . v . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . v . . . h h . . . . . . . . . . . . . . . . . T . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . h . . h h . h h h h . . v . . . . . . . . . . . . . . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ . . ~ . . . . . . . v . . . . . . T . . . . h h . . . . . . . . . . . . . . . . . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . @ . . . . . . . . h h . . . h h P h h h . . . . . . . . v . . . . . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . . . . . . . v . . h h . . . h h h h h h . . . . . . . . . . . . ~ . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . . . h h . . T h h h . @ . . . . . h h h . . . . . . . . . . ~ . .
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . . h h v h h h h P P . . . T . . . . h h . . v . v . . . ~ ~ ~ . .
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . . h h h P h h P h h h . . . . . . h . h h . . . ~ ~ ~ . . . ~ h h
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . h h T h P h . . h h h h . . . . . . . . h P h h . . . ~ ~ ~ . h ~ ~ ~ ~
-~ ~ ~ ~ . ~ ~ ~ ~ ~ ~ v . . h h h h h P . @ . . v h h . . . . . . h h P h h . . . ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ . . h h h ~ ~ ~ . . . . h . . h v h . . . . ~ h h h . . . v . h h h . T . v ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ ~ . h P P P P v h h h . . . . . h P h h h h ~ ~ ~ h h . . . . . . . . . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ . . . h h h h h h P P h h ~ v . h ~ ~ ~ v h . ~ ~ h h v . . . h h . . . h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ v . . . . . h h h h P h P ~ ~ ~ ~ ~ ~ ~ F h h h ~ ~ ~ h h h h . h v h h h . ~ ~ ~ ~ ~ . . h h ~
- ~ ~ . . . . . . h h . . h T h ~ ~ ~ ~ ~ v ~ . F P P ~ ~ ~ h P P . . P P . . . . . . ~ h h h h h h h
-~ ~ . h h h . @ . h . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ T h h . ~ ~ ~ h h v h h h h . . . @ . h h . . . . .
- ~ . . . . . . . . h . . ~ ~ ~ ~ ~ ~ ~ . F ~ ~ ~ . h h . ~ ~ ~ h h . v . . . . ~ . . h h h . . . . .
-~ T . . . . . . . . v ~ ~ ~ ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ h h v . ~ . h h P h ~ ~ . . h h h h h h h . . .
- ~ . h h h h h . . . . ~ ~ ~ ~ ~ ~ ~ ~ . h ~ ~ ~ ~ ~ h h ~ ~ ~ . h P ~ ~ ~ ~ . h h h h h h h h . . .
-~ . . . v h h h . h h ~ ~ ~ ~ ~ ~ ~ ~ ~ v ~ ~ ~ ~ ~ ~ ~ h ~ ~ ~ F h h . ~ ~ ~ . h h h h h h h . h h
- ~ ~ ~ . h h P h h h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ F ~ ~ ~ ~ . h h T ~ ~ . . . . . h h h h h h .
-~ ~ ~ ~ h h h P h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . F P ~ ~ ~ ~ ~ ~ . h ~ ~ ~ ~ ~ . . h h h h h h ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . h v P ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ . . h h ~ ~ . ~ ~ ~ ~
-~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . h P h h h . . ~ . . . . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h v h h h h . . ~ . . . . . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h h h h . . . ~ ~ . . . . . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . v h h h h . . v ~ ~ ~ . . . . . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . h P h h . . . . . ~ ~ . . . . . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h P h . . . . . ~ ~ ~ . . . . . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ v h h h . . . . . . ~ ~ ~ F . v ~ ~ . T . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h P h . v . . . . . ~ ~ ~ ~ ~ ~ . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ ~ ~ v P h . F . . . . . T ~ ~ ~ . v . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h . ~ ~ ~ ~ ~ ~ h h . ~ . . . . . ~ ~ ~ ~ ~ . . . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h h v ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ v . . . ~ ~ ~ ~ ~ ~ . . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h h . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . ~ ~ ~ . . ~ . . . . . . . . . . @ . .
+~ ~ ~ ~ ~ ~ ~ ~ . ~ . v . ~ ~ ~ ~ ~ ~ ~ ~ . . ~ ~ . . . ~ ~ ~ ~ . . v . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ . . ~ F h . ~ ~ ~ ~ ~ ~ ~ ~ . . ~ . . . ~ ~ ~ ~ . . . . . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ . . . F ~ . h . ~ ~ ~ ~ ~ ~ ~ . . . v F ~ ~ ~ ~ ~ ~ . . . . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ . . v ~ ~ . h . ~ ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ ~ ~ ~ v . . . . . . . . . . . . . . . .
+~ ~ ~ ~ ~ . . . . ~ F . h . ~ ~ ~ ~ ~ ~ ~ ~ F ~ F . ~ . . v . . . . . . . v . . . . . . . . .
+ ~ ~ ~ ~ . . . . ~ ~ h . . . ~ ~ ~ ~ ~ . . . T . . . . . . . . . . . . . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . F ~ ~ . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . @ . ~ ~ T . . . . . . @ . . . . . . T . . . . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . ~ ~ F . v . . . . . . . . . . . . . . . . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . v . . . h h . . . . . . . . . . . . . . . . . T . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . h . . h h . h h h h . . v . . . . . . . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ . . ~ . . . . . . . v . . . . . . T . . . . h h . . . . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . @ . . . . . . . . h h . . . h h P h h h . . . . . . . . v . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . . . . . . . v . . h h . . . h h h h h h . . . . . . . . . . . .
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . . . h h . . T h h h . @ . . . . . h h h . . . . . . . . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . . h h v h h h h P P . . . T . . . . h h . . v . v . . . ~ ~
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . . . . . h h h P h h P h h h . . . . . . h . h h . . . ~ ~ ~ . . .
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . . . h h T h P h . . h h h h . . . . . . . . h P h h . . . ~ ~ ~ . h ~
+~ ~ ~ ~ . ~ ~ ~ ~ ~ ~ v . . h h h h h P . @ . . v h h . . . . . . h h P h h . . . ~ ~ ~ ~ ~ ~
+ ~ ~ . . h h h ~ ~ ~ . . . . h . . h v h . . . . ~ h h h . . . v . h h h . T . v ~ ~ ~ ~ ~ ~ ~
+~ ~ ~ . h P P P P v h h h . . . . . h P h h h h ~ ~ ~ h h . . . . . . . . . . . ~ ~ ~ ~ ~ ~ ~
+ ~ ~ . . . h h h h h h P P h h ~ v . h ~ ~ ~ v h . ~ ~ h h v . . . h h . . . h ~ ~ ~ ~ ~ ~ ~ ~
+~ ~ v . . . . . h h h h P h P ~ ~ ~ ~ ~ ~ ~ F h h h ~ ~ ~ h h h h . h v h h h . ~ ~ ~ ~ ~ ~ ~
+ ~ ~ . . . . . . h h . . h T h ~ ~ ~ ~ ~ v ~ . F P P ~ ~ ~ h P P . . P P . . . . . ~ ~ ~ ~ ~ ~
+~ ~ . h h h . @ . h . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ T h h . ~ ~ ~ h h v h h h h . . @ . ~ ~ ~ ~ ~
+ ~ . . . . . . . . h . . ~ ~ ~ ~ ~ ~ ~ . F ~ ~ ~ . h h . ~ ~ ~ h h . v . . . . . . ~ ~ ~ ~ ~ ~
+~ T . . . . . . . . v ~ ~ ~ ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ h h v . ~ . h h P h ~ ~ . ~ ~ ~ ~ ~ ~ ~ ~
+ ~ . h h h h h . . . . ~ ~ ~ ~ ~ ~ ~ ~ . h ~ ~ ~ ~ ~ h h ~ ~ ~ . h P ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+~ . . . v h h h . h h ~ ~ ~ ~ ~ ~ ~ ~ ~ v ~ ~ ~ ~ ~ ~ ~ h ~ ~ ~ F h h . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+ ~ ~ ~ . h h P h h h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ F ~ ~ ~ ~ . h h T ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+~ ~ ~ ~ h h h P h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . F P ~ ~ ~ ~ ~ ~ . h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . h v P ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 ```
