@@ -1,5 +1,5 @@
 import { defaultContentId, getContent } from '../../content/registry.ts';
-import { listSaves } from '../../storage/index.ts';
+import { isOutdatedSave, listSaves } from '../../storage/index.ts';
 import type { SaveMeta } from '../../storage/index.ts';
 import { logo, playerChip } from '../components/common.ts';
 import { h, mount } from '../dom.ts';
@@ -77,13 +77,16 @@ export function homeScreen(root: HTMLElement, nav: Nav): () => void {
   };
   render(null);
   listSaves().then(
-    (s) =>
-      alive &&
+    (all) => {
+      if (!alive) return;
+      // Games on an older version of their board cannot be continued; they stay under Load (to delete).
+      const s = all.filter((m) => !isOutdatedSave(m));
       render(
         // Games waiting on a friend are listed under "Games with friends" instead.
         s.find((m) => m.phase !== 'gameOver' && (!m.mySeats || linkStatus(m)?.mine)) ?? null,
         s.filter((m) => m.mySeats && m.phase !== 'gameOver'),
-      ),
+      );
+    },
     () => undefined,
   );
   mount(

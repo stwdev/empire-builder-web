@@ -1,5 +1,5 @@
 import { getContent } from '../../content/registry.ts';
-import { deleteGame, exportGame, importGame, listSaves } from '../../storage/index.ts';
+import { deleteGame, exportGame, importGame, isOutdatedSave, listSaves } from '../../storage/index.ts';
 import type { SaveMeta } from '../../storage/index.ts';
 import { confirmButton, pageHead, playerChip } from '../components/common.ts';
 import { toast } from '../components/toasts.ts';
@@ -30,7 +30,9 @@ export function loadGameScreen(root: HTMLElement, nav: Nav): () => void {
                 { class: 'save-meta' },
                 `${getContent(s.contentId ?? 'meridia')?.map.name ?? 'Unknown map'} · ${s.phase === 'gameOver' ? 'Finished' : s.phase === 'initialBuild' ? 'Opening build' : `Turn ${s.turn}`} · ${new Date(s.updatedAt).toLocaleString()}`,
               ),
-              linkStatus(s) && h('span', { class: 'save-meta friend-status' }, `Played by link · ${linkStatus(s)!.text}`),
+              isOutdatedSave(s)
+                ? h('span', { class: 'save-meta friend-status' }, 'Older map version · can’t be continued')
+                : linkStatus(s) && h('span', { class: 'save-meta friend-status' }, `Played by link · ${linkStatus(s)!.text}`),
               h('span', { class: 'save-players' }, s.players.map((p, i) => playerChip(p, i, true))),
             ),
             h(

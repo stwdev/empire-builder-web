@@ -118,6 +118,12 @@ export interface FeatureDef {
 export interface MapDef {
   id: string;
   name: string;
+  /**
+   * Board version (absent = 1). Bumped when a redesign moves mileposts, so saves
+   * and play-by-link games made on an older board can be refused instead of
+   * replayed on the wrong map (see `isOutdatedMap` in content/registry.ts).
+   */
+  version?: number;
   cols: number;
   rows: number;
   /**

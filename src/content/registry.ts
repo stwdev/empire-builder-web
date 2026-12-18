@@ -30,6 +30,29 @@ export function getContent(id: string): GameContent | undefined {
   return Object.prototype.hasOwnProperty.call(contentPacks, id) ? contentPacks[id] : undefined;
 }
 
+/** Current board version of a content pack (absent on the map = 1). */
+export function mapVersionOf(content: GameContent): number {
+  return content.map.version ?? 1;
+}
+
+/**
+ * True when a game recorded on board version `saved` (absent = 1: saves and
+ * links from before board versions existed) cannot be continued on the
+ * installed board: its mileposts have moved since. Only maps whose `version`
+ * was bumped (so far only North America, version 2) ever report true; an
+ * unknown map id is not "outdated" (callers report that separately).
+ */
+export function isOutdatedMap(contentId: string, saved: number | undefined): boolean {
+  const c = getContent(contentId);
+  return !!c && (saved ?? 1) < mapVersionOf(c);
+}
+
+/** User-facing explanation for a game on an older board. */
+export function outdatedMapMessage(contentId: string): string {
+  const name = getContent(contentId)?.map.name ?? contentId;
+  return `This game was played on an older version of the ${name} map and can’t be continued. You can delete it and start a new game on the current map.`;
+}
+
 /** Packs for map pickers, default first. */
 export const contentPackList: ContentPackInfo[] = [
   {
@@ -40,7 +63,7 @@ export const contentPackList: ContentPackInfo[] = [
   {
     id: northAmerica.map.id,
     name: northAmerica.map.name,
-    description: 'The real continent from Alaska to Panama: Rockies, Great Lakes and Mississippi, 10 countries, 8 major cities, 27 real regional goods.',
+    description: 'Southern Canada to southern Mexico: Rockies, Great Lakes and Mississippi, 3 countries, 8 major cities, 27 real regional goods.',
   },
   {
     id: europe.map.id,

@@ -7,9 +7,10 @@ import type { EventCard } from '../../engine/types.ts';
  * Strike-type cards also stand for evacuations and blockades that stop goods
  * moving in a region (no pickups or deliveries).
  *
- * Regions: A Alaska & the North, W Pacific Coast, R Rockies & Desert Southwest,
- * P Great Plains & Prairies, L Great Lakes & Midwest, E Northeast & Atlantic Canada,
- * S South & Gulf Coast, M Mexico & Central America.
+ * Regions: W Pacific Coast, R Rockies & Desert Southwest, P Great Plains & Prairies,
+ * L Great Lakes & Midwest, E Northeast & Atlantic Canada, S South & Gulf Coast, M Mexico.
+ * Ids 1013 (Yukon ice jam) and 1024 (Bering Sea storm) were retired when the
+ * board was cropped (map version 2); ids are never reused.
  */
 export const events: EventCard[] = [
   // ---------------------------------------------------------------- strikes, evacuations, blockades
@@ -30,7 +31,7 @@ export const events: EventCard[] = [
   },
   {
     kind: 'event', id: 1004, name: 'Rail Blockade',
-    text: 'Protesters camp on the tracks and freight trains back up for days. No pickups or deliveries in Mexico & Central America.',
+    text: 'Protesters camp on the tracks and freight trains back up for days. No pickups or deliveries in Mexico.',
     effect: { type: 'strike', scope: { region: 'M' } }, realWorld: 'event:rail-blockades',
   },
   {
@@ -76,11 +77,6 @@ export const events: EventCard[] = [
     effect: { type: 'flood', waterId: 'ontario' }, realWorld: 'event:spring-freshet',
   },
   {
-    kind: 'event', id: 1013, name: 'Ice Jam on the Yukon',
-    text: 'At spring break-up, river ice jams and the water behind it floods the banks. All track crossing the Yukon is washed away; no building over it.',
-    effect: { type: 'flood', waterId: 'yukon' }, realWorld: 'event:ice-jams',
-  },
-  {
     kind: 'event', id: 1014, name: 'Columbia Flood',
     text: 'A late, warm spring melts the mountain snow all at once and the Columbia breaks through a dike. All track crossing it is washed away; no building over it.',
     effect: { type: 'flood', waterId: 'columbia' }, realWorld: 'event:vanport-flood',
@@ -104,12 +100,12 @@ export const events: EventCard[] = [
   },
   {
     kind: 'event', id: 1018, name: 'Northern Cold Snap',
-    text: 'Temperatures fall below −40 °C and machinery seizes in the cold. Half speed on hills and peaks in Alaska & the North; no building in its peaks.',
-    effect: { type: 'blizzard', region: 'A' }, realWorld: 'event:arctic-cold',
+    text: 'Arctic air settles over Quebec and the Maritimes; temperatures fall below −30 °C and machinery seizes in the cold. Half speed on hills and peaks in the Northeast & Atlantic Canada; no building in its peaks.',
+    effect: { type: 'blizzard', region: 'E' }, realWorld: 'event:arctic-cold',
   },
   {
     kind: 'event', id: 1019, name: 'Popocatépetl Ash',
-    text: 'The volcano near Mexico City blows ash across the highlands. Half speed on hills and peaks in Mexico & Central America; no building in its peaks.',
+    text: 'The volcano near Mexico City blows ash across the highlands. Half speed on hills and peaks in Mexico; no building in its peaks.',
     effect: { type: 'blizzard', region: 'M' }, realWorld: 'event:popocatepetl',
   },
 
@@ -126,18 +122,13 @@ export const events: EventCard[] = [
   },
   {
     kind: 'event', id: 1022, name: 'Caribbean Hurricane',
-    text: 'A hurricane stalls over Central America and torrential rain floods the valleys. Half speed within 2 of the Mexico & Central America coast; its ferries close.',
+    text: 'A Caribbean hurricane slams into the Yucatán and torrential rain floods the lowlands of southern Mexico. Half speed within 2 of the Mexico coast; its ferries close.',
     effect: { type: 'gale', region: 'M', distance: 2 }, realWorld: 'event:caribbean-hurricanes',
   },
   {
     kind: 'event', id: 1023, name: 'Atmospheric River',
     text: 'A long plume of tropical moisture brings days of rain and wind to the Pacific coast. Half speed within 2 of the Pacific Coast shore; its ferries close.',
     effect: { type: 'gale', region: 'W', distance: 2 }, realWorld: 'event:atmospheric-rivers',
-  },
-  {
-    kind: 'event', id: 1024, name: 'Bering Sea Storm',
-    text: 'A powerful autumn storm drives the sea onto Alaska’s western coast. Half speed within 2 of the Alaska & the North coast; its ferries close.',
-    effect: { type: 'gale', region: 'A', distance: 2 }, realWorld: 'event:bering-storms',
   },
 
   // ---------------------------------------------------------------- earthquakes, cold, tornadoes (derailment)

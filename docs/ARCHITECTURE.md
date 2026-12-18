@@ -84,7 +84,7 @@ to the web server (GitHub Pages sees a plain request for the app).
 
 **Payload.** Setup + the complete action log, not the state:
 ```
-{ v: 1, appVersion, gameId, contentId, seed, createdAt, winCash,
+{ v: 1, appVersion, gameId, contentId, mv?, seed, createdAt, winCash,
   seats: [[name, colour, 'human'|'ai'], …], sender: [seat ids the sending phone plays],
   actions: "<compact action string>", stateHash }
 → JSON → UTF-8 → deflate-raw (CompressionStream) → base64url
@@ -114,6 +114,14 @@ for the Home list. No DB version bump; ordinary games are unchanged (no action l
 `GameStore.dispatch` appends every applied action (human, AI, quiz bonus) to `link.actions` in the
 same tick it replaces the state, so the saved log always replays to the saved state.
 
+**Board versions.** A content pack whose board is redesigned so that mileposts move bumps
+`MapDef.version` (absent = 1; North America is 2 since it was cropped). New saves store the
+version in `SaveMeta.mapVersion` (kept, never re-stamped, on later saves) and links carry it as
+`mv` (omitted at version 1, so links of other maps are unchanged). A save or link from an older
+board (missing = 1) is refused with a friendly message instead of replaying actions on the wrong
+lattice; the save can be deleted (Load lists it as "Older map version", Home skips it).
+`storage/compat.ts` and `isOutdatedMap` in `content/registry.ts` hold the rule; it is unit-tested.
+
 **Sending.** When the seat to play is a human this phone does not control, the game screen shows
 "Bram plays next" with **Send turn** (`navigator.share({ title, text, url })`; falls back to the
 clipboard) and **Copy link**. The link is built ahead of the tap because share sheets need a direct
@@ -123,7 +131,9 @@ user gesture. Map interaction is disabled for remote turns. Home lists link game
 **Receiving** (`ui/app.ts`, on load and on `hashchange`; the fragment is stripped with
 `history.replaceState` straight away):
 1. inflate + validate → unknown map: "this app does not have that map, update it";
-   newer `v`: "update the app"; garbage/truncated: "incomplete or damaged, ask again or paste it".
+   newer `v`: "update the app"; garbage/truncated: "incomplete or damaged, ask again or paste it";
+   older board version (`mv`, see below): "played on an older version of the map and can't be
+   continued" (with *Delete this game* if the phone has a copy).
 2. `createGame(setup)` then `applyAction` for every action; an illegal action or a hash mismatch
    rejects the link ("probably edited, or the phones run different versions; update the app:
    open it once while online").

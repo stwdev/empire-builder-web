@@ -5,7 +5,10 @@
  */
 import type { GameState, Phase, PlayerKind } from '../engine/types.ts';
 import type { LinkInfo } from '../link/session.ts';
+import { isOutdatedSave, mapVersionForSave } from './compat.ts';
 import { GAMES, idbDelete, idbGet, idbGetAll, idbPut, SETTINGS } from './db.ts';
+
+export { isOutdatedSave } from './compat.ts';
 
 export interface SaveMeta {
   id: string;
@@ -17,6 +20,11 @@ export interface SaveMeta {
   phase: Phase;
   /** Content pack id (state.contentId); absent on saves made before map choice existed. */
   contentId?: string;
+  /**
+   * Board version the game was started on (MapDef.version); absent on saves made
+   * before board versions existed, which counts as 1. See storage/compat.ts.
+   */
+  mapVersion?: number;
   /** Seat whose turn it is (absent on older saves). */
   turnPlayer?: number;
   /** Play-by-link games only: seats this device controls. */
@@ -97,6 +105,7 @@ export function newSaveId(): string {
 function metaFor(id: string, state: GameState, name?: string, prev?: SaveMeta, link?: LinkInfo): SaveMeta {
   const players = state.players.map((p) => ({ name: p.name, color: p.color, kind: p.kind }));
   const linkMeta = link ? { mySeats: link.mySeats.slice(), sent: link.sentAt != null && link.sentAt >= link.actions.length } : {};
+  const mapVersion = mapVersionForSave(state.contentId, prev);
   return {
     id,
     name: name ?? prev?.name ?? players.map((p) => p.name).join(' · '),
@@ -106,6 +115,7 @@ function metaFor(id: string, state: GameState, name?: string, prev?: SaveMeta, l
     turn: state.turn.number,
     phase: state.phase,
     contentId: state.contentId,
+    ...(mapVersion != null ? { mapVersion } : {}),
     turnPlayer: state.turn.player,
     ...linkMeta,
   };
@@ -219,6 +229,9 @@ export async function importGame(file: File): Promise<SaveMeta> {
     typeof st.track !== 'object'
   ) {
     throw new Error('That file is not a Chalkline Rails save.');
+  }
+  if (isOutdatedSave({ contentId: st.contentId, mapVersion: f.meta?.mapVersion })) {
+    throw new Error('That file is a game played on an older version of its map and can’t be continued.');
   }
   return saveGame(newSaveId(), st, `${f.meta?.name ?? 'Imported game'} (imported)`);
 }

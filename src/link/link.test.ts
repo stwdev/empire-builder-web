@@ -179,6 +179,41 @@ describe('play by link: codec', () => {
     assert.match(e2.message, /9\.0\.0/);
   });
 
+  it('carries the board version and refuses games from an older (or newer) board', async () => {
+    const na = getContent('north-america')!;
+    assert.equal(na.map.version, 2);
+    const setup = setupFor(na, ['human', 'ai', 'human'], 11);
+    const g = botGame(na, setup, 12);
+    const text = await encodePayload(await makePayload(setup, g.actions, g.state, [0]));
+    const wire = JSON.parse(await inflateText(text)) as Record<string, unknown>;
+    assert.equal(wire.mv, 2);
+    const opened = await openPayload(text);
+    assert.equal(await stateHash(opened.state), await stateHash(g.state));
+
+    // a link made before board versions existed (no mv) is a game on the old Alaska-to-Panama board
+    const old = await tamper(text, (w) => {
+      delete w.mv;
+    });
+    const e = await rejectCode(openPayload(old), 'oldmap');
+    assert.match(e.message, /older version of the North America map and can’t be continued/);
+    assert.equal(e.gameId, setup.gameId);
+    await rejectCode(openPayload(await tamper(text, (w) => { w.mv = 1; })), 'oldmap');
+    await rejectCode(openPayload(await tamper(text, (w) => { w.mv = 3; })), 'newer');
+    await rejectCode(openPayload(await tamper(text, (w) => { w.mv = 'x'; })), 'damaged');
+  });
+
+  it('boards still at version 1 send no board version and old links keep working', async () => {
+    const sa = getContent('south-america')!;
+    assert.equal(sa.map.version, undefined);
+    const setup = setupFor(sa, ['human', 'human'], 4);
+    const text = await encodePayload(await makePayload(setup, [], start(sa, setup), [0]));
+    const wire = JSON.parse(await inflateText(text)) as Record<string, unknown>;
+    assert.ok(!('mv' in wire));
+    await openPayload(text);
+    // an explicit mv: 1 is the same board
+    await openPayload(await tamper(text, (w) => { w.mv = 1; }));
+  });
+
   it('builds links under a sub-path and finds payloads in pasted text', () => {
     const url = linkFor('https://example.github.io/empire-builder-web/#old', 'abc_DEF-123');
     assert.equal(url, 'https://example.github.io/empire-builder-web/#play=abc_DEF-123');

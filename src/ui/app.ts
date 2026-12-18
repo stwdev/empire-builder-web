@@ -1,11 +1,11 @@
 /** Tiny router: one screen at a time, each returning a cleanup function. */
-import { defaultContentId, getContent } from '../content/registry.ts';
+import { defaultContentId, getContent, outdatedMapMessage } from '../content/registry.ts';
 import { createGame } from '../engine/index.ts';
 import { compareLogs, LinkError, openPayload } from '../link/codec.ts';
 import type { LinkSetup } from '../link/codec.ts';
 import { turnOwner } from '../link/session.ts';
 import type { LinkInfo } from '../link/session.ts';
-import { loadGame, newSaveId, saveGame } from '../storage/index.ts';
+import { deleteGame, isOutdatedSave, loadGame, newSaveId, saveGame } from '../storage/index.ts';
 import type { SeatSetup } from '../storage/index.ts';
 import { toast } from './components/toasts.ts';
 import { takeLinkFromLocation } from './link.ts';
@@ -43,6 +43,13 @@ export function startApp(root: HTMLElement): void {
     } catch (err) {
       if (seq !== linkSeq) return;
       console.warn('[link] rejected:', err);
+      if (err instanceof LinkError && err.code === 'oldmap') {
+        // A game on an older board: offer to delete this phone's copy of it, if there is one.
+        const local = err.gameId ? await loadGame(err.gameId).catch(() => undefined) : undefined;
+        if (seq !== linkSeq) return;
+        message('Older map', err.message, local ? [deleteAction(local.meta.id, local.meta.name)] : []);
+        return;
+      }
       const text = err instanceof LinkError ? err.message : `This link could not be opened (${(err as Error).message}).`;
       message('Link not opened', text, [{ label: 'Paste game link', onClick: nav.pasteLink }]);
       return;
@@ -52,6 +59,10 @@ export function startApp(root: HTMLElement): void {
     const id = p.setup.gameId;
     const rec = await loadGame(id).catch(() => undefined);
     if (seq !== linkSeq) return;
+    if (rec && isOutdatedSave({ contentId: rec.state.contentId, mapVersion: rec.meta.mapVersion })) {
+      message('Older map', outdatedMapMessage(rec.state.contentId), [deleteAction(id, rec.meta.name)]);
+      return;
+    }
     if (rec && !rec.link) {
       message('Link not opened', 'This phone already has a game with the same id that is not played by link. Nothing was changed.');
       return;
@@ -110,6 +121,20 @@ export function startApp(root: HTMLElement): void {
     }
   };
 
+  /** "Delete this game" button for a save that can no longer be played (then back to the saved games). */
+  const deleteAction = (id: string, name: string) => ({
+    label: 'Delete this game',
+    primary: true,
+    onClick: () =>
+      void deleteGame(id).then(
+        () => {
+          toast(`Deleted “${name}”`, 'info');
+          nav.load();
+        },
+        () => toast('Could not delete the game', 'error'),
+      ),
+  });
+
   const nav: Nav = {
     home: () => show(homeScreen),
     newGame: () => show(newGameScreen),
@@ -131,6 +156,16 @@ export function startApp(root: HTMLElement): void {
           const content = getContent(rec.state.contentId);
           if (!content) {
             toast(`This save uses a map that is not installed (${rec.state.contentId})`, 'error');
+            return;
+          }
+          // Started on an older version of this board: its mileposts no longer exist as saved.
+          if (isOutdatedSave({ contentId: rec.state.contentId, mapVersion: rec.meta.mapVersion })) {
+            show(
+              linkMessageScreen('Older map', outdatedMapMessage(rec.state.contentId), [
+                deleteAction(id, rec.meta.name),
+                { label: 'Home', onClick: nav.home },
+              ]),
+            );
             return;
           }
           show((r, n) => gameScreen(r, n, content, id, rec.state, rec.link ?? null));

@@ -6,8 +6,9 @@
  * action through `applyAction` and checks the hash, so a link can only ever
  * describe a position the rules allow (or it is rejected).
  *
- *   JSON { v, appVersion, gameId, contentId, seed, createdAt, winCash, seats,
+ *   JSON { v, appVersion, gameId, contentId, mv?, seed, createdAt, winCash, seats,
  *          sender, actions: "<compact action string>", stateHash }
+ *   (mv = board version, MapDef.version; omitted for boards still at version 1)
  *   -> UTF-8 -> deflate-raw (CompressionStream) -> base64url
  *
  * Browser built-ins only (CompressionStream, crypto.subtle, TextEncoder,
@@ -56,14 +57,17 @@ export interface GamePayload {
   sender: number[];
 }
 
-export type LinkErrorCode = 'damaged' | 'newer' | 'content' | 'illegal' | 'hash';
+export type LinkErrorCode = 'damaged' | 'newer' | 'content' | 'oldmap' | 'illegal' | 'hash';
 
 export class LinkError extends Error {
   readonly code: LinkErrorCode;
-  constructor(code: LinkErrorCode, message: string) {
+  /** The link's game id, when it could be read (set for 'oldmap', so the app can offer to delete its copy). */
+  readonly gameId?: string;
+  constructor(code: LinkErrorCode, message: string, gameId?: string) {
     super(message);
     this.code = code;
     this.name = 'LinkError';
+    if (gameId != null) this.gameId = gameId;
   }
 }
 
@@ -303,6 +307,8 @@ interface WireV1 {
   appVersion: string;
   gameId: string;
   contentId: string;
+  /** Board version (MapDef.version); absent = 1, which includes every link made before versions existed. */
+  mv?: number;
   seed: number;
   createdAt: number;
   winCash?: number;
@@ -356,6 +362,7 @@ export async function encodePayload(p: GamePayload, resolve: (id: string) => Gam
     appVersion: p.appVersion,
     gameId: p.setup.gameId,
     contentId: p.setup.contentId,
+    ...(content.map.version != null && content.map.version !== 1 ? { mv: content.map.version } : {}),
     seed: p.setup.seed,
     createdAt: p.setup.createdAt,
     winCash: p.setup.winCash,
@@ -400,6 +407,7 @@ export async function openPayload(
     !isStr(w.gameId) ||
     !w.gameId ||
     !isStr(w.contentId) ||
+    (w.mv != null && !isInt(w.mv)) ||
     !isInt(w.seed) ||
     typeof w.createdAt !== 'number' ||
     (w.winCash != null && typeof w.winCash !== 'number') ||
@@ -415,6 +423,19 @@ export async function openPayload(
   const content = resolve(w.contentId);
   if (!content) {
     throw new LinkError('content', `This game is played on a map this app does not have (“${w.contentId}”).${versionNote(appVersion)} ${UPDATE}`);
+  }
+  // Board version: links from before versions existed carry none (= 1).
+  const linkMap = w.mv ?? 1;
+  const installedMap = content.map.version ?? 1;
+  if (linkMap > installedMap) {
+    throw new LinkError('newer', `This game is played on a newer version of the ${content.map.name} map than this app has.${versionNote(appVersion)} ${UPDATE}`);
+  }
+  if (linkMap < installedMap) {
+    throw new LinkError(
+      'oldmap',
+      `This game was played on an older version of the ${content.map.name} map and can’t be continued. Start a new game on the current map and send your friends a fresh link.`,
+      w.gameId,
+    );
   }
   let actions: Action[];
   try {

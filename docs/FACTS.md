@@ -596,10 +596,51 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 Same rules as South America: the atlas (`src/content/north-america/atlas.ts`) uses only
 well-established facts, rounds and dates volatile figures, invents no statistics, leaves out
 anything the author was unsure of, and keeps political wording neutral (e.g. the Belize–Guatemala
-dispute is stated as a dispute; Denali is given with its other name, Mount McKinley).
+dispute was stated as a dispute; Denali was given with its other name, Mount McKinley; both
+entries left the board with the crop described below).
 Sections NA-A and NA-B are a complete extract of the atlas (walk `atlas`, print every `stats`
 row, then every sentence with a digit or a ranking word). It had an independent fact-check
 pass in December 2026 (log below); NA-A and NA-B show the text after that pass.
+
+## NA. Board crop (map version 2, December 2026)
+
+The board was cropped for play: its top edge now runs at about 57°N (Alaska, Yukon, the
+Northwest Territories, Nunavut, northern Hudson Bay and northern Labrador are off the board) and
+land ends at Mexico's southern border (Central America is gone). The fact-check log below
+describes the review of the earlier, uncropped atlas (174 entries, 30 events); NA-A and NA-B
+further down are re-extracted from the current atlas (with the same rules, checked to reproduce
+the old extract exactly before the change).
+
+**Removed with their places** (entries, and every claim in them, are gone): countries Guatemala,
+Belize, El Salvador, Honduras, Nicaragua, Costa Rica, Panama; cities Guatemala City, Panama City,
+Anchorage, Fairbanks, Prudhoe Bay, Dawson City, Yellowknife, Churchill, Belize City, San Pedro
+Sula, Managua, San José; water Mackenzie, Yukon, Lake Nicaragua; features Alaska Range (with the
+Denali/Mount McKinley naming), Panama Canal, Isthmus of Panama, Arctic tundra; events River ice
+jams (card 1013) and Bering Sea storms (card 1024). The log rows below for those entries
+(`city:anchorage`, `city:prudhoebay`, `city:yellowknife`, `city:panamacity`, `feature:alaskarange`,
+`feature:isthmus`, the Panama Canal and Alaska/Yukon bullets) are kept as history only.
+
+**New or rewritten text** (checked by web search, December 2026, unless marked (K)):
+
+| Entry | Claim | Source |
+|---|---|---|
+| `feature:tehuantepec` (new) | narrowest part of Mexico, about 200 km Gulf to Pacific; stat "Width about 200 km" | Wikipedia "Isthmus of Tehuantepec" (200 km gulf to gulf; 192 km to Laguna Superior) |
+| `feature:tehuantepec` | railway Coatzacoalcos–Salina Cruz opened 1907, busy until the Panama Canal opened (1914) | Wikipedia "Tehuantepec Railway" (308 km; opened 1907) (K for the decline) |
+| `feature:tehuantepec` | rebuilt as the Interoceanic Corridor; passenger trains returned in 2023 | Wikipedia "Tren Interoceánico" (passenger service from Dec 2023) |
+| `feature:tehuantepec` | some of Mexico's largest wind farms (La Venta, Juchitán) | (K) |
+| `good:bananas` | Chiapas (Soconusco) is Mexico's largest banana-producing state | IFC, "Creating Markets in Chiapas" (2025): Chiapas 1st in banana (2021) |
+| `good:coffee` | coffee reached Mexico through the port of Veracruz in the 18th century | Wikipedia "Coffee production in Mexico" (introduced via Veracruz, 1740s) |
+| `city:veracruz` | coffee grows on the hills around Coatepec and Xalapa | (K); Veracruz's current national rank is deliberately not stated (sources disagree) |
+| `city:tapachula` | the Soconusco coastal plain is one of Mexico's main banana-growing areas | Wikipedia "Soconusco"; IFC (above) |
+| `city:hermosillo`, `good:gold` | Sonora is one of Mexico's leading gold-producing states; Sonora and Zacatecas lead | Mexico Business News (Sonora 1st for years); INEGI 2024 via Opportimes (Zacatecas overtook Sonora in 2024), so "one of" / "lead" rather than "the leading" |
+| `event:arctic-cold` (rewritten for Quebec/Maritimes) | Quebec's lowest recorded temperature, about −54 °C, Doucet, February 1923 | Environment Canada record table (−54.4 °C, 5 Feb 1923) |
+| `event:caribbean-hurricanes` (rewritten for the Yucatán) | Wilma stalled near Cancún for more than a day (2005); Dean made landfall on the Yucatán's Caribbean coast as Category 5 (2007) | NHC tropical cyclone reports (K) |
+| Event card 1018 | Arctic air over Quebec and the Maritimes, below −30 °C | (K) common in winter in Quebec and inland New Brunswick |
+| Subtitles | salmon "British Columbia and the Pacific Northwest"; oil "Texas, Alberta and the Gulf of Mexico"; gold "Nevada, Ontario and Sonora"; coffee "Chiapas, Veracruz and Oaxaca"; bananas "hot, wet lowlands of southern Mexico" | follow the board's suppliers |
+
+**Supply changes:** bananas now come only from Tapachula (supply 4 → 3); coffee from Tapachula
+and Veracruz; gold from Elko and Hermosillo; salmon from Vancouver and Prince Rupert; oil from
+Houston, Fort McMurray and Ciudad del Carmen; wheat from Regina, Winnipeg and Wichita.
 
 ## NA. Fact-check review log (December 2026)
 
@@ -730,17 +771,22 @@ Populations: Canada 36.99 M (2021), US 331.4 M (2020), Mexico 126.0 M (2020), Gu
 ## NA. Deliberate map simplifications (not facts — game geometry)
 
 - Albers equal-area conic projection (standard parallels 20°N and 60°N, origin 40°N 100°W) onto a
-  58 × 73 lattice; one milepost step is about 128 km. About 1,400 land mileposts.
+  43 × 46 lattice (map version 2); one milepost step is about 128 km. 999 land mileposts.
+- The board is cropped: the top edge runs at about 57.6°N on the 100th meridian and, because the
+  parallels curve, about 55°N at Prince Rupert and 53.5°N on the Labrador coast; land runs off the
+  top edge. South of Mexico's borders with Guatemala and Belize the board shows open water,
+  although Central America is land.
+- The crop keeps the old lattice exactly (every milepost is where one was on the 58 × 73 board),
+  so the coastline and terrain inside the frame did not change.
 - Vancouver Island is moved about 1° west and the British Columbia coast behind it pushed inland so
   the island survives the sea moat and the Strait of Georgia ferry has water to cross.
-- Lakes Superior, Michigan, Huron, Great Slave and Great Bear are holes in the land (no crossing);
-  Lakes Erie, Ontario, Winnipeg, Great Salt Lake and Nicaragua are drawn as lake crossings (+3).
-- James Bay, the Florida peninsula and the Central American isthmus are slightly widened so they
-  read at lattice resolution.
+- Lakes Superior, Michigan and Huron are holes in the land (no crossing); Lakes Erie, Ontario,
+  Winnipeg and the Great Salt Lake are drawn as lake crossings (+3).
+- James Bay and the Florida peninsula are slightly widened so they read at lattice resolution.
 - Chicago and Victoria snap 1.7 and 1.9 units from their projected positions.
 - Montreal, not Toronto, is the Canadian major city: Toronto's 7-milepost cluster does not fit between
   Lakes Huron, Erie and Ontario at this resolution (see docs/CONTENT.md).
-- Only 7 ferries; coastal shipping, Hawaii, the Arctic islands and the Caribbean islands are not on the board.
+- Only 6 ferries; coastal shipping, Hawaii, the Arctic islands and the Caribbean islands are not on the board.
 - Country borders follow the lines administered in practice at lattice resolution. Region names are game regions.
 
 Geometry verdict (Dec 2026 review): these are disclosed simplifications, not factual claims; no change.
@@ -755,29 +801,21 @@ Geometry verdict (Dec 2026 review): these are disclosed simplifications, not fac
 | United States (`country:us`) | Area | about 9.8 million km² |  |
 | Mexico (`country:mx`) | Population | about 126 million | 2020 census |
 | Mexico (`country:mx`) | Area | about 2 million km² |  |
-| Guatemala (`country:gt`) | Population | about 15 million | 2018 census |
-| Belize (`country:bz`) | Population | about 400,000 | 2022 census |
-| El Salvador (`country:sv`) | Population | about 6 million | 2024 census |
-| Nicaragua (`country:ni`) | Area | about 130,000 km² |  |
 | Mississippi (`water:mississippi`) | Length | about 3,700 km |  |
 | Missouri (`water:missouri`) | Length | about 3,800 km |  |
 | Ohio (`water:ohio`) | Length | about 1,600 km |  |
 | Columbia (`water:columbia`) | Length | about 2,000 km |  |
 | Colorado (`water:colorado`) | Length | about 2,300 km |  |
 | Rio Grande / Río Bravo (`water:riogrande`) | Length | about 3,000 km |  |
-| Mackenzie (`water:mackenzie`) | Length | about 1,700 km (main stem from Great Slave Lake) |  |
-| Yukon (`water:yukon`) | Length | about 3,200 km |  |
-| Lake Nicaragua (`water:nicaragua`) | Area | about 8,000 km² |  |
 | Rocky Mountains (`feature:rockies`) | Length | about 4,800 km |  |
 | Rocky Mountains (`feature:rockies`) | Highest peak | Mount Elbert, about 4,400 m |  |
-| Alaska Range (`feature:alaskarange`) | Highest peak | Denali (Mount McKinley), about 6,190 m |  |
 | Cascade Range (`feature:cascades`) | Highest peak | Mount Rainier, about 4,390 m |  |
 | Sierra Nevada (`feature:sierranevada`) | Highest peak | Mount Whitney, about 4,420 m |  |
 | Hudson Bay (`feature:hudsonbay`) | Area | about 1.2 million km² |  |
 | Appalachian Mountains (`feature:appalachians`) | Highest peak | Mount Mitchell, about 2,040 m |  |
 | Baja California (`feature:baja`) | Length | about 1,200 km |  |
 | Trans-Mexican Volcanic Belt (`feature:volcanicbelt`) | Highest peak | Pico de Orizaba, about 5,600 m |  |
-| Panama Canal (`feature:panamacanal`) | Length | about 80 km |  |
+| Isthmus of Tehuantepec (`feature:tehuantepec`) | Width | about 200 km |  |
 | Popocatépetl (`event:popocatepetl`) | Height | about 5,400 m |  |
 
 ### NA-B. Text claims with numbers, dates or superlatives
@@ -801,31 +839,6 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
   - Lost about half of its territory to the United States through the annexation of Texas and the war of 1846–1848.
   - The world’s largest silver producer, and a major exporter of cars, electronics, avocados and oil.
   - Most of its freight railways were handed to private operators under long-term concessions in the late 1990s.
-- **Guatemala** (`country:gt`)
-  - The most populous country in Central America and a heartland of ancient Maya civilisation.
-- **Belize** (`country:bz`)
-  - It was renamed Belize in 1973 and became independent in 1981.
-  - The capital moved inland from Belize City to the new town of Belmopan after Hurricane Hattie in 1961.
-- **El Salvador** (`country:sv`)
-  - The smallest country in mainland Central America and the only one without a Caribbean coastline.
-  - It is also the most densely populated country in Central America.
-  - Coffee dominated its economy from the late 19th century.
-  - It adopted the US dollar as its currency in 2001.
-- **Honduras** (`country:hn`)
-  - The writer O. Henry coined the phrase “banana republic” in 1904 in stories inspired by his time in Honduras.
-  - US fruit companies built railways and ports along the north coast in the early 20th century to ship bananas.
-  - Hurricane Mitch devastated the country in 1998.
-- **Nicaragua** (`country:ni`)
-  - The largest country in Central America by area, with a long, thinly populated Caribbean coast.
-  - Managua was largely destroyed by an earthquake in 1972.
-- **Costa Rica** (`country:cr`)
-  - It abolished its army in 1948, and the 1949 constitution kept it abolished.
-  - Coffee grown around San José was its first great export, from the 19th century.
-  - The railway from San José to the Caribbean port of Limón, finished in 1890, led to banana plantations along the line.
-- **Panama** (`country:pa`)
-  - It separated from Colombia in 1903.
-  - The Panama Railroad across the isthmus was completed in 1855, during the California gold rush.
-  - The United States built the canal, which opened in 1914, and handed it to Panama at the end of 1999.
 - **Mexico City** (`city:mexicocity`)
   - The Spanish built their colonial capital on its ruins after 1521.
   - It lies about 2,240 m above sea level, and its metropolitan area has over 20 million people.
@@ -901,34 +914,6 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 - **Guadalajara** (`city:guadalajara`)
   - Guadalajara, Mexico’s second-largest metropolitan area, is the home of mariachi music.
   - Jalisco is one of Mexico’s leading avocado-growing states, after Michoacán.
-- **Guatemala City** (`city:guatemalacity`)
-  - The largest city in Central America lies in a highland valley ringed by volcanoes.
-  - The capital moved here in 1776 after earthquakes wrecked the old capital, now called Antigua Guatemala.
-  - It lies about 1,500 m above sea level.
-- **Panama City** (`city:panamacity`)
-  - The first city, founded in 1519, was the first European settlement on the Pacific coast of the Americas.
-  - After the pirate Henry Morgan sacked it in 1671, it was rebuilt a few kilometres away.
-- **Anchorage** (`city:anchorage`)
-  - Anchorage began in 1914–1915 as a tent camp for workers building the Alaska Railroad.
-  - The 1964 Good Friday earthquake, magnitude 9.2, was the strongest ever recorded in North America.
-  - Its airport is one of the busiest air-cargo hubs in the world, on the air routes between Asia and the rest of North America.
-  - Alaska lands most of the wild salmon caught in the United States.
-- **Fairbanks** (`city:fairbanks`)
-  - Fairbanks grew after gold was found nearby in 1902.
-  - Winter temperatures can fall below −40 °C.
-- **Prudhoe Bay** (`city:prudhoebay`)
-  - Prudhoe Bay, discovered in 1968, is the largest oil field in the United States.
-  - The Trans-Alaska Pipeline, finished in 1977, carries its oil about 1,300 km south to the port of Valdez.
-  - The only road in is the gravel Dalton Highway; no railway reaches it.
-- **Dawson City** (`city:dawson`)
-  - Dawson City was the heart of the Klondike gold rush after gold was found on Bonanza Creek in 1896.
-  - Tens of thousands of people struggled north over the mountain passes in 1897–1898 to reach it.
-  - The White Pass and Yukon Route railway was built from Skagway to Whitehorse in 1898–1900 to supply the gold fields.
-  - It was the capital of Yukon until 1953.
-- **Yellowknife** (`city:yellowknife`)
-  - Yellowknife grew on the north shore of Great Slave Lake after gold was found there in the 1930s.
-  - Diamond mines opened in the barrens to the north-east from 1998.
-  - Almost all of its people were evacuated during a wildfire in 2023.
 - **Victoria** (`city:victoria`)
   - Victoria, at the southern tip of Vancouver Island, began as a Hudson’s Bay Company fort in 1843.
 - **Prince Rupert** (`city:princerupert`)
@@ -952,10 +937,6 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 - **Thompson** (`city:thompson`)
   - Thompson was built in the late 1950s after nickel was discovered in the area.
   - It is the largest city in northern Manitoba.
-- **Churchill** (`city:churchill`)
-  - Churchill is the end of the Hudson Bay Railway, completed in 1929 to ship Prairie grain by sea.
-  - It is Canada’s only deep-water Arctic port linked to the railway network.
-  - No road reaches the town; floods cut the railway in 2017, and it reopened in 2018.
 - **Sudbury** (`city:sudbury`)
   - Sudbury sits on the rim of the Sudbury Basin, formed by a huge meteorite impact about 1.8 billion years ago.
   - Nickel and copper ore were found in 1883 while the Canadian Pacific Railway was being built.
@@ -1027,6 +1008,7 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
   - Hermosillo is the capital of Sonora, Mexico’s leading copper-producing state.
   - The Cananea and La Caridad mines in the north of the state are among the largest copper mines in the world.
   - A large Ford car plant opened here in the 1980s.
+  - Sonora is also one of Mexico’s leading gold-producing states.
 - **Chihuahua** (`city:chihuahua`)
   - Chihuahua is the capital of Mexico’s largest state, a land of high plains, deserts and canyons.
   - The Chihuahua–Pacific railway, completed in 1961, crosses the Sierra Madre through the Copper Canyon to the coast.
@@ -1053,19 +1035,6 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 - **Tapachula** (`city:tapachula`)
   - Chiapas is Mexico’s largest coffee-producing state.
   - German immigrants founded many of the region’s coffee estates in the late 19th century.
-- **Belize City** (`city:belizecity`)
-  - Belize City was the capital of British Honduras until the government moved inland after Hurricane Hattie in 1961.
-  - Much of the city is only just above sea level.
-- **San Pedro Sula** (`city:sanpedrosula`)
-  - Puerto Cortés, nearby on the Caribbean, is one of the busiest ports in Central America.
-- **Managua** (`city:managua`)
-  - Earthquakes destroyed much of the city in 1931 and again in 1972.
-  - Most Nicaraguan coffee grows in the northern highlands around Matagalpa and Jinotega.
-  - It became the capital in 1852, as a compromise between the rival cities of León and Granada.
-- **San José** (`city:sanjose`)
-  - Costa Rica began exporting coffee in the first half of the 19th century.
-  - The National Theatre, opened in 1897, was paid for with a tax on coffee exports.
-  - The railway to the Caribbean port of Limón, finished in 1890, opened the lowlands to banana plantations.
 - **Wheat** (`good:wheat`)
   - Canada and the United States are both among the world’s largest wheat exporters.
 - **Corn** (`good:corn`)
@@ -1092,12 +1061,13 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 - **Avocados** (`good:avocados`)
   - The state of Michoacán grows most of Mexico’s avocados, followed by Jalisco.
 - **Coffee** (`good:coffee`)
-  - Coffee shaped the economies of Central America from the 19th century.
+  - Coffee shaped the economies of southern Mexico and Central America from the 19th century.
+  - Coffee reached Mexico through the port of Veracruz in the 18th century.
   - Chiapas is Mexico’s largest coffee-producing state.
 - **Bananas** (`good:bananas`)
-  - Banana exports from Central America to the United States grew on a huge scale from the 1870s.
-  - The United Fruit Company, formed in 1899, owned plantations, railways, ports and ships.
+  - Chiapas, above all the Soconusco coast around Tapachula, is Mexico’s largest banana-producing state.
   - A fungal disease wiped out the Gros Michel variety in the mid-20th century, and growers switched to the Cavendish.
+  - Banana exports from Central America to the United States grew on a huge scale from the 1870s, led by companies such as United Fruit (formed in 1899).
 - **Maple Syrup** (`good:maple`)
   - It takes about 40 litres of sap to make one litre of syrup.
   - Quebec’s producers keep a strategic reserve of syrup, from which thieves stole millions of dollars’ worth in 2011–2012.
@@ -1163,13 +1133,6 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 - **Colorado** (`water:colorado`)
   - Hoover Dam, finished in 1936, created Lake Mead.
   - Its water is shared under the Colorado River Compact of 1922 and a 1944 treaty with Mexico.
-- **Mackenzie** (`water:mackenzie`)
-  - The Mackenzie, Canada’s longest river, flows from Great Slave Lake to the Arctic Ocean.
-  - It is named after Alexander Mackenzie, who travelled down it in 1789.
-- **Yukon** (`water:yukon`)
-  - Klondike gold seekers built boats and floated down it to Dawson City in 1898.
-  - Sternwheel steamers carried freight on it until the 1950s.
-  - Its salmon swim one of the longest freshwater migrations in the world.
 - **Lake Erie** (`water:erie`)
   - Lake Erie is the shallowest and warmest of the Great Lakes.
   - The Erie Canal, opened in 1825, linked it to the Hudson River and New York.
@@ -1179,8 +1142,6 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 - **Lake Winnipeg** (`water:winnipeg`)
   - Lake Winnipeg is one of the largest freshwater lakes in the world, a remnant of glacial Lake Agassiz.
   - It is long and narrow, stretching over 400 km from south to north.
-- **Lake Nicaragua** (`water:nicaragua`)
-  - Lake Nicaragua, also called Cocibolca, is the largest lake in Central America.
 - **Rocky Mountains** (`feature:rockies`)
   - The Rocky Mountains run about 4,800 km from northern British Columbia to New Mexico.
   - The highest peak is Mount Elbert in Colorado, about 4,400 m.
@@ -1189,9 +1150,6 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
   - They are cut by deep fjords and carry some of the largest icefields outside the polar regions.
   - Mount Waddington, about 4,000 m, is the highest peak wholly in British Columbia.
   - Only a few railways cross them, following river valleys such as the Skeena and the Fraser.
-- **Alaska Range** (`feature:alaskarange`)
-  - The Alaska Range arcs across south-central Alaska and holds the highest mountain in North America.
-  - Denali, about 6,190 m high, has been officially named Mount McKinley by the US federal government since 2025; Alaska and the national park still use Denali.
 - **Cascade Range** (`feature:cascades`)
   - Mount Rainier, about 4,390 m, is the highest.
   - Mount St. Helens erupted on 18 May 1980.
@@ -1238,14 +1196,11 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
   - Pico de Orizaba (Citlaltépetl), about 5,600 m, is the highest mountain in Mexico.
   - Popocatépetl, south-east of Mexico City, is one of the most active volcanoes in the country.
   - The volcano Parícutin was born in a farmer’s cornfield in 1943.
-- **Panama Canal** (`feature:panamacanal`)
-  - The Panama Canal, opened in 1914, lets ships pass between the Atlantic and the Pacific.
-  - Locks lift ships about 26 m up to Gatún Lake and back down.
-  - A French attempt to dig a canal failed in the 1880s.
-  - Larger locks opened in 2016; a drought in 2023–2024 forced limits on the number of ships.
-- **Isthmus of Panama** (`feature:isthmus`)
-  - Its rise from the sea, usually dated to about 3 million years ago, let animals cross between the continents.
-  - The Panama Railroad, completed across it in 1855, carried travellers to the California gold fields.
+- **Isthmus of Tehuantepec** (`feature:tehuantepec`)
+  - The Isthmus of Tehuantepec is the narrowest part of Mexico, about 200 km from the Gulf of Mexico to the Pacific.
+  - A railway across it, from Coatzacoalcos on the Gulf to Salina Cruz on the Pacific, opened in 1907 and was busy with ocean cargo between the two coasts until the Panama Canal opened in 1914.
+  - Mexico rebuilt the line as the Interoceanic Corridor; passenger trains returned in 2023.
+  - Strong winds funnel through its mountain gap, and it has some of Mexico’s largest wind farms.
 - **Port strikes and lockouts** (`event:port-strikes`)
   - A lockout closed US West Coast ports for about ten days in 2002.
   - Workers at British Columbia’s ports struck for about two weeks in July 2023.
@@ -1281,9 +1236,6 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
 - **The spring freshet** (`event:spring-freshet`)
   - In 2017 and again in 2019 record spring floods hit the Ottawa River, Lake Ontario and the St. Lawrence.
   - In 2019 a dike broke at Sainte-Marthe-sur-le-Lac, near Montreal.
-- **River ice jams** (`event:ice-jams`)
-  - In 2013 an ice jam on the Yukon flooded the village of Galena, Alaska.
-  - In Nenana, Alaska, people have bet on the exact moment of the river’s break-up every year since 1917.
 - **The Vanport flood** (`event:vanport-flood`)
   - On 30 May 1948 a railway embankment holding back the flooded Columbia gave way and destroyed the city of Vanport, Oregon.
   - The town was destroyed within hours; 15 people died.
@@ -1297,8 +1249,8 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
   - Three days later an avalanche at Rogers Pass killed 58 men clearing the Canadian Pacific line.
   - Railways built snowsheds and tunnels, such as the Connaught Tunnel (1916), to avoid avalanche paths.
 - **Arctic cold** (`event:arctic-cold`)
-  - Winter in interior Alaska and the Yukon brings some of the coldest temperatures in the Northern Hemisphere outside Siberia.
-  - The lowest temperature recorded in mainland North America, about −63 °C, was at Snag, Yukon, in February 1947; only the Greenland ice sheet has been colder.
+  - When Arctic air settles over Quebec and the Maritimes, temperatures can stay below −30 °C for days.
+  - Quebec’s lowest recorded temperature, about −54 °C, was at Doucet in February 1923.
   - Ice fog can form over towns when the air is colder than about −35 °C.
 - **Popocatépetl** (`event:popocatepetl`)
   - Popocatépetl, “smoking mountain” in Nahuatl, rises about 70 km south-east of Mexico City.
@@ -1311,15 +1263,12 @@ Every summary or detail sentence that contains a figure, a year or a ranking wor
   - Hurricane Hazel killed 81 people in and around Toronto in 1954.
   - Superstorm Sandy flooded New York’s subway and rail tunnels in 2012.
   - Fiona in 2022 was the most intense storm on record, by air pressure, to make landfall in Canada.
-- **Central American hurricanes** (`event:caribbean-hurricanes`)
-  - Hurricane Mitch in 1998 killed over 10,000 people, mostly in Honduras and Nicaragua.
-  - In November 2020 Hurricanes Eta and Iota struck Nicaragua two weeks apart.
+- **Caribbean hurricanes** (`event:caribbean-hurricanes`)
   - Hurricane Gilbert (1988) and Wilma (2005) battered the Yucatán Peninsula.
+  - Hurricane Dean came ashore on the Yucatán’s Caribbean coast in 2007 as a Category 5 storm.
 - **Atmospheric rivers** (`event:atmospheric-rivers`)
   - In November 2021 one caused floods and landslides that cut every road and rail link between Vancouver and the rest of Canada.
   - A series of them flooded California’s Central Valley in the winter of 1861–1862.
-- **Bering Sea storms** (`event:bering-storms`)
-  - In September 2022 the remnants of Typhoon Merbok caused the worst coastal flooding in western Alaska in about 50 years.
 - **Pacific coast earthquakes** (`event:pacific-earthquakes`)
   - The 1906 San Francisco earthquake and fire destroyed much of the city.
   - The 1994 Northridge earthquake damaged freeways across Los Angeles.

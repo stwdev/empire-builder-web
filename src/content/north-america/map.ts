@@ -4,366 +4,264 @@
 
 import type { MapDef, MilepostId } from '../../engine/types.ts';
 
-const COLS = 58;
+const COLS = 43;
 /** Milepost id from lattice column/row (odd rows are offset half a step right). */
 const mp = (col: number, row: number): MilepostId => row * COLS + col;
 
 export const northAmericaMap: MapDef = {
   id: 'north-america',
   name: 'North America',
-  cols: 58,
-  rows: 73,
+  // Board version: bump MAP_VERSION in gen/design.ts when mileposts move (old saves and links are then refused).
+  version: 2,
+  cols: 43,
+  rows: 46,
   // ' ' sea, '.' plain, 'h' hills, 'P' peaks, 'j' jungle (city mileposts are overridden by `cities`)
   terrainGrid: [
-    '                                                          ', // 0
-    '                                                          ', // 1
-    '        hhh.                                              ', // 2
-    '        hPh..                                             ', // 3
-    '         hPPhh                                            ', // 4
-    '       ...hPhhh                                           ', // 5
-    '      . ...hhhPP                                          ', // 6
-    '     .......hhhhh                                         ', // 7
-    '     ....hhhh.........                                    ', // 8
-    '     ..hhPPhh..........                                   ', // 9
-    '      .hPPPhPPh.hh.......       .  ..                     ', // 10
-    '      .hhhhhPPhhPhh..  .....  ......                      ', // 11
-    '      .. ..hPhhhhPPh.   ............                      ', // 12
-    '           hPPhhhPPh. .............                       ', // 13
-    '             PPhhhPPh..............                       ', // 14
-    '             PPh.hhh..............     ....               ', // 15
-    '              Phh.hPh...  ........     .....              ', // 16
-    '              PPh.hh...  ........       .... hh           ', // 17
-    '               PP.hPh............       ........          ', // 18
-    '               Phhhhh............       .........         ', // 19
-    '                PhhPhh............       .....hhhh..      ', // 20
-    '               PPhhPh.............       ....hhhhh..      ', // 21
-    '                PhhPPh..............     .....hhhh..      ', // 22
-    '                PhhPPh.................  .....hhh.. ..    ', // 23
-    '                 PhhPhh................  .........  ....  ', // 24
-    '                Phhhhhh................  .......    .. .  ', // 25
-    '               .  hhhhhh................ ......           ', // 26
-    '               .h h.hhPh.......................hh         ', // 27
-    '                  hPhPhhh......................hhh        ', // 28
-    '                  ..hhhhh..........hhh....hhhhhhh..       ', // 29
-    '                 h...hPhh..........h   h...hh..hhh.       ', // 30
-    '                 P...hPPh..........    ........h          ', // 31
-    '                 hhh..hPhh.........       .....h          ', // 32
-    '                hPh..hhPh............     ..hhh           ', // 33
-    '                 Ph...hPPh...........     ..hhhh          ', // 34
-    '                PPh...hPhh.h.........  . .....h.          ', // 35
-    '                hPh....hPh...........  ........           ', // 36
-    '               hhhhhh.hhhh...........  ...hh..            ', // 37
-    '                hPhhhPhPhhhhh..............hhh.           ', // 38
-    '               hhhhhhhhhhhPh..............hhh.            ', // 39
-    '                hPPhhh...hhPh.............hhh..           ', // 40
-    '                hPPhh.hhhPPh.............hhh..            ', // 41
-    '                 hPh.hhhhhPhh......h.....hhh...           ', // 42
-    '                hh...hhhhhPh.....hhhh..hhhh...            ', // 43
-    '                  ....hh.hhhh..........h..h...            ', // 44
-    '                  .......hhh.....hh...h.....              ', // 45
-    '                   ...hhh.............hh....              ', // 46
-    '                   h..................hh...               ', // 47
-    '                   h ..hh...................              ', // 48
-    '                   h .hPh.............  ....              ', // 49
-    '                    . .hPh............     ..             ', // 50
-    '                   .. hPPh........         ..             ', // 51
-    '                    . .hPhh......          ...            ', // 52
-    '                    . .hPh.hh...            .             ', // 53
-    '                     . .hPh.hhh..                         ', // 54
-    '                     .  hPhhhhh.                          ', // 55
-    '                         hPh.hh.                          ', // 56
-    '                         hPh.hh.                          ', // 57
-    '                          hhhhhh                          ', // 58
-    '                          Phhhhh      ..                  ', // 59
-    '                          hhhh..h     ..j                 ', // 60
-    '                           hh...P    .jj                  ', // 61
-    '                            hh..Ph. jjjj                  ', // 62
-    '                             hhhhhhjhjjj                  ', // 63
-    '                                hhhhhhhhh.jjj             ', // 64
-    '                                    PPhhhhhjj             ', // 65
-    '                                      hhhhhhh             ', // 66
-    '                                         .hhj             ', // 67
-    '                                           hhh   ..       ', // 68
-    '                                           hhPhh.jj       ', // 69
-    '                                             hhhh         ', // 70
-    '                                                          ', // 71
-    '                                                          ', // 72
+    '  PPhhPh.............       ....hhhhh..    ', // 0
+    '  PhhPPh..............     .....hhhh..     ', // 1
+    '   PhhPPh.................  .....hhh.. ..  ', // 2
+    '   PhhPhh................  .........  .... ', // 3
+    '   Phhhhhh................  .......    .. .', // 4
+    ' .  hhhhhh................ ......          ', // 5
+    '  .h h.hhPh.......................hh       ', // 6
+    '    hPhPhhh......................hhh       ', // 7
+    '     ..hhhhh..........hhh....hhhhhhh..     ', // 8
+    '   h...hPhh..........h   h...hh..hhh.      ', // 9
+    '    P...hPPh..........    ........h        ', // 10
+    '   hhh..hPhh.........       .....h         ', // 11
+    '   hPh..hhPh............     ..hhh         ', // 12
+    '   Ph...hPPh...........     ..hhhh         ', // 13
+    '   PPh...hPhh.h.........  . .....h.        ', // 14
+    '  hPh....hPh...........  ........          ', // 15
+    '  hhhhhh.hhhh...........  ...hh..          ', // 16
+    '  hPhhhPhPhhhhh..............hhh.          ', // 17
+    '  hhhhhhhhhhhPh..............hhh.          ', // 18
+    '  hPPhhh...hhPh.............hhh..          ', // 19
+    '   hPPhh.hhhPPh.............hhh..          ', // 20
+    '   hPh.hhhhhPhh......h.....hhh...          ', // 21
+    '   hh...hhhhhPh.....hhhh..hhhh...          ', // 22
+    '    ....hh.hhhh..........h..h...           ', // 23
+    '     .......hhh.....hh...h.....            ', // 24
+    '     ...hhh.............hh....             ', // 25
+    '      h..................hh...             ', // 26
+    '     h ..hh...................             ', // 27
+    '      h .hPh.............  ....            ', // 28
+    '      . .hPh............     ..            ', // 29
+    '      .. hPPh........         ..           ', // 30
+    '      . .hPhh......          ...           ', // 31
+    '       . .hPh.hh...            .           ', // 32
+    '       . .hPh.hhh..                        ', // 33
+    '        .  hPhhhhh.                        ', // 34
+    '           hPh.hh.                         ', // 35
+    '            hPh.hh.                        ', // 36
+    '            hhhhhh                         ', // 37
+    '             Phhhhh      ..                ', // 38
+    '            hhhh..h     ..j                ', // 39
+    '              hh...P    .jj                ', // 40
+    '              hh..Ph. jjjj                 ', // 41
+    '                hhhhhhjh                   ', // 42
+    '                  hhhhhh                   ', // 43
+    '                       h                   ', // 44
+    '                                           ', // 45
   ],
-  // A = Alaska & the North, W = Pacific Coast, R = Rockies & Desert Southwest, P = Great Plains & Prairies, L = Great Lakes & Midwest, E = Northeast & Atlantic Canada, S = South & Gulf Coast, M = Mexico & Central America
+  // W = Pacific Coast, R = Rockies & Desert Southwest, P = Great Plains & Prairies, L = Great Lakes & Midwest, E = Northeast & Atlantic Canada, S = South & Gulf Coast, M = Mexico
   regionGrid: [
-    '                                                          ', // 0
-    '                                                          ', // 1
-    '        AAAA                                              ', // 2
-    '        AAAAA                                             ', // 3
-    '         AAAAA                                            ', // 4
-    '       AAAAAAAA                                           ', // 5
-    '      A AAAAAAAA                                          ', // 6
-    '     AAAAAAAAAAAA                                         ', // 7
-    '     AAAAAAAAAAAAAAAAA                                    ', // 8
-    '     AAAAAAAAAAAAAAAAAA                                   ', // 9
-    '      AAAAAAAAAAAAAAAAAAA       A  AA                     ', // 10
-    '      AAAAAAAAAAAAAAA  AAAAA  AAAAAA                      ', // 11
-    '      AA AAAAAAAAAAAA   AAAAAAAAAAAA                      ', // 12
-    '           AAAAAAAAAA AAAAAAAAAAAAA                       ', // 13
-    '             AAAAAAAAAAAAAAAAAAAAAA                       ', // 14
-    '             AAAAAAAAAAAAAAAAAAAAA     EEEE               ', // 15
-    '              WWWWAAAAAA  AAAAAAAA     EEEEE              ', // 16
-    '              WWWWWAAAA  AAAAAAAA       EEEE EE           ', // 17
-    '               WWWWWRRPPPPPPPAAAA       EEEEEEEE          ', // 18
-    '               WWWWRRRPPPPPPPPPPP       EEEEEEEEE         ', // 19
-    '                WWWRRRRPPPPPPPPPPP       EEEEEEEEEEE      ', // 20
-    '               WWWRRRRRPPPPPPPPPPP       EEEEEEEEEEE      ', // 21
-    '                WWRRRRRPPPPPPPPPPPPP     EEEEEEEEEEE      ', // 22
-    '                WWRRRRPPPPPPPPPPPPPPPEE  EEEEEEEEEE EE    ', // 23
-    '                 WWRRRRPPPPPPPPPPPPPPLE  EEEEEEEEE  EEEE  ', // 24
-    '                WWWRRRPPPPPPPPPPPPPPLLL  EEEEEEE    EE E  ', // 25
-    '               W  WWRRRPPPPPPPPPPPPLLLLL LLLEEE           ', // 26
-    '               WW WRRRRRPPPPPPPPPPLLLLLLLLLEEEEEE         ', // 27
-    '                  WWRRRRRPPPPPPPPPPLLLLLLLLLEEEEEE        ', // 28
-    '                  WWRRRRPPPPPPPPPPLLLLLLLLLEEEEEEEE       ', // 29
-    '                 WWWWRRRRPPPPPPPPPLL   LLLLEEEEEEEE       ', // 30
-    '                 WWWWRRRRRPPPPPPLLL    LLLEEEEEE          ', // 31
-    '                 WWWWRRRRRRRPPPPLLL       LLEEEE          ', // 32
-    '                WWWWRRRRRRRPPPPPLLLLL     LLEEE           ', // 33
-    '                 WWWWRRRRRRPPPPPPLLLL     LLLEEE          ', // 34
-    '                WWWWRRRRRRRPPPPPLLLLL  L LLLEEEE          ', // 35
-    '                WWWWRRRRRRRPPPPPPLLLL  LLLLLEEE           ', // 36
-    '               WWWRRRRRRRRRRPPPPPLLLL  LLLLEEE            ', // 37
-    '                WWWRRRRRRRRRRPPPPLLLLLLLLLLEEEE           ', // 38
-    '               WWWRRRRRRRRRRPPPPPLLLLLLLLLEEEE            ', // 39
-    '                WWWRRRRRRRRRRPPPPLLLLLLLLLEEEEE           ', // 40
-    '                WWWRRRRRRRRRPPPPPLLLLSSSSSSSEE            ', // 41
-    '                 WWWRRRRRRRRRPPPPLLLSSSSSSSSSSS           ', // 42
-    '                WWWWRRRRRRRRPPPPPSSSSSSSSSSSSS            ', // 43
-    '                  WWWRRRRRRRPPPPPSSSSSSSSSSSSS            ', // 44
-    '                  WWRRRRRRRRPPPPPSSSSSSSSSSS              ', // 45
-    '                   WWRRRRRRRPPPPPPSSSSSSSSSS              ', // 46
-    '                   WRRRRRRRRPPPPPPSSSSSSSSS               ', // 47
-    '                   W RRRRRRRRPPPPPSSSSSSSSSS              ', // 48
-    '                   M MMMRRRRPPPPPSSSSS  SSSS              ', // 49
-    '                    M MMMMRRMMPPPSSSSS     SS             ', // 50
-    '                   MM MMMMMMMMMPPS         SS             ', // 51
-    '                    M MMMMMMMMMMM          SSS            ', // 52
-    '                    M MMMMMMMMMM            S             ', // 53
-    '                     M MMMMMMMMMM                         ', // 54
-    '                     M  MMMMMMMM                          ', // 55
-    '                         MMMMMMM                          ', // 56
-    '                         MMMMMMM                          ', // 57
-    '                          MMMMMM                          ', // 58
-    '                          MMMMMM      MM                  ', // 59
-    '                          MMMMMMM     MMM                 ', // 60
-    '                           MMMMMM    MMM                  ', // 61
-    '                            MMMMMMM MMMM                  ', // 62
-    '                             MMMMMMMMMMM                  ', // 63
-    '                                MMMMMMMMMMMMM             ', // 64
-    '                                    MMMMMMMMM             ', // 65
-    '                                      MMMMMMM             ', // 66
-    '                                         MMMM             ', // 67
-    '                                           MMM   MM       ', // 68
-    '                                           MMMMMMMM       ', // 69
-    '                                             MMMM         ', // 70
-    '                                                          ', // 71
-    '                                                          ', // 72
+    '  WWWWRRRRPPPPPPPPPPP       EEEEEEEEEEE    ', // 0
+    '  WWWRRRRPPPPPPPPPPPPP     EEEEEEEEEEE     ', // 1
+    '   WWRRRRPPPPPPPPPPPPPPPEE  EEEEEEEEEE EE  ', // 2
+    '   WWRRRRPPPPPPPPPPPPPPLE  EEEEEEEEE  EEEE ', // 3
+    '   WWWRRRPPPPPPPPPPPPPPLLL  EEEEEEE    EE E', // 4
+    ' W  WWRRRPPPPPPPPPPPPLLLLL LEEEEE          ', // 5
+    '  WW WRRRRRPPPPPPPPPPLLLLLLLLLEEEEEE       ', // 6
+    '    WWRRRRRPPPPPPPPPPLLLLLLLLLEEEEEE       ', // 7
+    '     WWRRRRPPPPPPPPPPLLLLLLLLLEEEEEEEE     ', // 8
+    '   WWWWRRRRPPPPPPPPPLL   LLLLEEEEEEEE      ', // 9
+    '    WWWWRRRRRPPPPPPLLL    LLLEEEEEE        ', // 10
+    '   WWWWRRRRRRRPPPPLLL       LLEEEE         ', // 11
+    '   WWWWRRRRRRRPPPPPLLLLL     LLEEE         ', // 12
+    '   WWWWRRRRRRPPPPPPLLLL     LLLEEE         ', // 13
+    '   WWWWRRRRRRRPPPPPLLLLL  L LLLEEEE        ', // 14
+    '  WWWWRRRRRRRPPPPPPLLLL  LLLLLEEE          ', // 15
+    '  WWWRRRRRRRRRRPPPPPLLLL  LLLLEEE          ', // 16
+    '  WWWRRRRRRRRRRPPPPLLLLLLLLLLEEEE          ', // 17
+    '  WWWRRRRRRRRRRPPPPPLLLLLLLLLEEEE          ', // 18
+    '  WWWRRRRRRRRRRPPPPLLLLLLLLLEEEEE          ', // 19
+    '   WWWRRRRRRRRRPPPPPLLLLSSSSSSSEE          ', // 20
+    '   WWWRRRRRRRRRPPPPLLLSSSSSSSSSSS          ', // 21
+    '   WWWWRRRRRRRRPPPPPSSSSSSSSSSSSS          ', // 22
+    '    WWWRRRRRRRPPPPPSSSSSSSSSSSSS           ', // 23
+    '     WWRRRRRRRRPPPPPSSSSSSSSSSS            ', // 24
+    '     WWRRRRRRRPPPPPPSSSSSSSSSS             ', // 25
+    '      WRRRRRRRRPPPPPPSSSSSSSSS             ', // 26
+    '     W RRRRRRRRPPPPPSSSSSSSSSS             ', // 27
+    '      M MMMRRRRPPPPPSSSSS  SSSS            ', // 28
+    '      M MMMMRRMMPPPSSSSS     SS            ', // 29
+    '      MM MMMMMMMMMPPS         SS           ', // 30
+    '      M MMMMMMMMMMM          SSS           ', // 31
+    '       M MMMMMMMMMM            S           ', // 32
+    '       M MMMMMMMMMM                        ', // 33
+    '        M  MMMMMMMM                        ', // 34
+    '           MMMMMMM                         ', // 35
+    '            MMMMMMM                        ', // 36
+    '            MMMMMM                         ', // 37
+    '             MMMMMM      MM                ', // 38
+    '            MMMMMMM     MMM                ', // 39
+    '              MMMMMM    MMM                ', // 40
+    '              MMMMMMM MMMM                 ', // 41
+    '                MMMMMMMM                   ', // 42
+    '                  MMMMMM                   ', // 43
+    '                       M                   ', // 44
+    '                                           ', // 45
   ],
   regions: [
-    { id: 'A', name: 'Alaska & the North' },
     { id: 'W', name: 'Pacific Coast' },
     { id: 'R', name: 'Rockies & Desert Southwest' },
     { id: 'P', name: 'Great Plains & Prairies' },
     { id: 'L', name: 'Great Lakes & Midwest' },
     { id: 'E', name: 'Northeast & Atlantic Canada' },
     { id: 'S', name: 'South & Gulf Coast' },
-    { id: 'M', name: 'Mexico & Central America' },
+    { id: 'M', name: 'Mexico' },
   ],
   countries: [
     { id: 'ca', name: 'Canada', char: 'C' },
     { id: 'us', name: 'United States', char: 'U' },
     { id: 'mx', name: 'Mexico', char: 'M' },
-    { id: 'gt', name: 'Guatemala', char: 'G' },
-    { id: 'bz', name: 'Belize', char: 'B' },
-    { id: 'sv', name: 'El Salvador', char: 'S' },
-    { id: 'hn', name: 'Honduras', char: 'H' },
-    { id: 'ni', name: 'Nicaragua', char: 'N' },
-    { id: 'cr', name: 'Costa Rica', char: 'R' },
-    { id: 'pa', name: 'Panama', char: 'P' },
   ],
-  // C = Canada, U = United States, M = Mexico, G = Guatemala, B = Belize, S = El Salvador, H = Honduras, N = Nicaragua, R = Costa Rica, P = Panama
+  // C = Canada, U = United States, M = Mexico
   countryGrid: [
-    '                                                          ', // 0
-    '                                                          ', // 1
-    '        UUUU                                              ', // 2
-    '        UUUUU                                             ', // 3
-    '         UUUUU                                            ', // 4
-    '       UUUUUUUU                                           ', // 5
-    '      U UUUUUUUU                                          ', // 6
-    '     UUUUUUUUUUUC                                         ', // 7
-    '     UUUUUUUUUUUCCCCCC                                    ', // 8
-    '     UUUUUUUUUUCCCCCCCC                                   ', // 9
-    '      UUUUUUUUUCCCCCCCCCC       C  CC                     ', // 10
-    '      UUUUUUUUCCCCCCC  CCCCC  CCCCCC                      ', // 11
-    '      UU UUUUUCCCCCCC   CCCCCCCCCCCC                      ', // 12
-    '           UUCCCCCCCC CCCCCCCCCCCCC                       ', // 13
-    '             UCCCCCCCCCCCCCCCCCCCCC                       ', // 14
-    '             UCCCCCCCCCCCCCCCCCCCC     CCCC               ', // 15
-    '              UUCCCCCCCC  CCCCCCCC     CCCCC              ', // 16
-    '              UCCCCCCCC  CCCCCCCC       CCCC CC           ', // 17
-    '               UCCCCCCCCCCCCCCCCC       CCCCCCCC          ', // 18
-    '               UCCCCCCCCCCCCCCCCC       CCCCCCCCC         ', // 19
-    '                UCCCCCCCCCCCCCCCCC       CCCCCCCCCCC      ', // 20
-    '               UCCCCCCCCCCCCCCCCCC       CCCCCCCCCCC      ', // 21
-    '                CCCCCCCCCCCCCCCCCCCC     CCCCCCCCCCC      ', // 22
-    '                CCCCCCCCCCCCCCCCCCCCCCC  CCCCCCCCCC CC    ', // 23
-    '                 CCCCCCCCCCCCCCCCCCCCCC  CCCCCCCCC  CCCC  ', // 24
-    '                CCCCCCCCCCCCCCCCCCCCCCC  CCCCCCC    CC C  ', // 25
-    '               C  CCCCCCCCCCCCCCCCCCCCCC CCCCCC           ', // 26
-    '               CC CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC         ', // 27
-    '                  CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC        ', // 28
-    '                  UUUUUUCCCCCCCCCCCCCCCCCCCCCCCUCCC       ', // 29
-    '                 UUUUUUUUUUUUUUUUCCC   CCCCCCCCUUCC       ', // 30
-    '                 UUUUUUUUUUUUUUUUUU    CCCCCCCCU          ', // 31
-    '                 UUUUUUUUUUUUUUUUUU       CCCUUU          ', // 32
-    '                UUUUUUUUUUUUUUUUUUUUU     CCUUU           ', // 33
-    '                 UUUUUUUUUUUUUUUUUUUU     CCUUUU          ', // 34
-    '                UUUUUUUUUUUUUUUUUUUUU  U CUUUUUU          ', // 35
-    '                UUUUUUUUUUUUUUUUUUUUU  UUCUUUUU           ', // 36
-    '               UUUUUUUUUUUUUUUUUUUUUU  UUUUUUU            ', // 37
-    '                UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU           ', // 38
-    '               UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU            ', // 39
-    '                UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU           ', // 40
-    '                UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU            ', // 41
-    '                 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU           ', // 42
-    '                UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU            ', // 43
-    '                  UUUUUUUUUUUUUUUUUUUUUUUUUUUU            ', // 44
-    '                  UUUUUUUUUUUUUUUUUUUUUUUUUU              ', // 45
-    '                   UUUUUUUUUUUUUUUUUUUUUUUUU              ', // 46
-    '                   MMUUUUUUUUUUUUUUUUUUUUUU               ', // 47
-    '                   M MUUUUUUUUUUUUUUUUUUUUUU              ', // 48
-    '                   M MMMMMUUUUUUUUUUUU  UUUU              ', // 49
-    '                    M MMMMMUUUUUUUUUUU     UU             ', // 50
-    '                   MM MMMMMMMMUUUU         UU             ', // 51
-    '                    M MMMMMMMMMUU          UUU            ', // 52
-    '                    M MMMMMMMMMU            U             ', // 53
-    '                     M MMMMMMMMMU                         ', // 54
-    '                     M  MMMMMMMM                          ', // 55
-    '                         MMMMMMM                          ', // 56
-    '                         MMMMMMM                          ', // 57
-    '                          MMMMMM                          ', // 58
-    '                          MMMMMM      MM                  ', // 59
-    '                          MMMMMMM     MMM                 ', // 60
-    '                           MMMMMM    MMM                  ', // 61
-    '                            MMMMMMM MMMM                  ', // 62
-    '                             MMMMMMMMGGB                  ', // 63
-    '                                MMMMMMGGGHHHH             ', // 64
-    '                                    MGGUHHHNN             ', // 65
-    '                                      GSSHNNN             ', // 66
-    '                                         NNNN             ', // 67
-    '                                           NRR   PP       ', // 68
-    '                                           RRRPPPPP       ', // 69
-    '                                             RPPP         ', // 70
-    '                                                          ', // 71
-    '                                                          ', // 72
+    '  CCCCCCCCCCCCCCCCCCC       CCCCCCCCCCC    ', // 0
+    '  CCCCCCCCCCCCCCCCCCCC     CCCCCCCCCCC     ', // 1
+    '   CCCCCCCCCCCCCCCCCCCCCCC  CCCCCCCCCC CC  ', // 2
+    '   CCCCCCCCCCCCCCCCCCCCCC  CCCCCCCCC  CCCC ', // 3
+    '   CCCCCCCCCCCCCCCCCCCCCCC  CCCCCCC    CC C', // 4
+    ' C  CCCCCCCCCCCCCCCCCCCCCC CCCCCC          ', // 5
+    '  CC CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC       ', // 6
+    '    CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC       ', // 7
+    '     UUUUUUCCCCCCCCCCCCCCCCCCCCCCCUCCC     ', // 8
+    '   UUUUUUUUUUUUUUUUCCC   CCCCCCCCUUCC      ', // 9
+    '    UUUUUUUUUUUUUUUUUU    CCCCCCCCU        ', // 10
+    '   UUUUUUUUUUUUUUUUUU       CCCUUU         ', // 11
+    '   UUUUUUUUUUUUUUUUUUUUU     CCUUU         ', // 12
+    '   UUUUUUUUUUUUUUUUUUUU     CCUUUU         ', // 13
+    '   UUUUUUUUUUUUUUUUUUUUU  U CUUUUUU        ', // 14
+    '  UUUUUUUUUUUUUUUUUUUUU  UUCUUUUU          ', // 15
+    '  UUUUUUUUUUUUUUUUUUUUUU  UUUUUUU          ', // 16
+    '  UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU          ', // 17
+    '  UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU          ', // 18
+    '  UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU          ', // 19
+    '   UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU          ', // 20
+    '   UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU          ', // 21
+    '   UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU          ', // 22
+    '    UUUUUUUUUUUUUUUUUUUUUUUUUUUU           ', // 23
+    '     UUUUUUUUUUUUUUUUUUUUUUUUUU            ', // 24
+    '     UUUUUUUUUUUUUUUUUUUUUUUUU             ', // 25
+    '      MMUUUUUUUUUUUUUUUUUUUUUU             ', // 26
+    '     M MUUUUUUUUUUUUUUUUUUUUUU             ', // 27
+    '      M MMMMMUUUUUUUUUUUU  UUUU            ', // 28
+    '      M MMMMMUUUUUUUUUUU     UU            ', // 29
+    '      MM MMMMMMMMUUUU         UU           ', // 30
+    '      M MMMMMMMMMUU          UUU           ', // 31
+    '       M MMMMMMMMMU            U           ', // 32
+    '       M MMMMMMMMMU                        ', // 33
+    '        M  MMMMMMMM                        ', // 34
+    '           MMMMMMM                         ', // 35
+    '            MMMMMMM                        ', // 36
+    '            MMMMMM                         ', // 37
+    '             MMMMMM      MM                ', // 38
+    '            MMMMMMM     MMM                ', // 39
+    '              MMMMMM    MMM                ', // 40
+    '              MMMMMMM MMMM                 ', // 41
+    '                MMMMMMMM                   ', // 42
+    '                  MMMMMM                   ', // 43
+    '                       M                   ', // 44
+    '                                           ', // 45
   ],
   features: [
-    { id: 'rockies', name: 'Rocky Mountains', kind: 'range', labelAt: mp(24, 34) },
-    { id: 'coastmountains', name: 'Coast Mountains', kind: 'range', labelAt: mp(17, 24) },
-    { id: 'alaskarange', name: 'Alaska Range', kind: 'range', labelAt: mp(10, 9) },
-    { id: 'cascades', name: 'Cascade Range', kind: 'range', labelAt: mp(17, 33) },
-    { id: 'sierranevada', name: 'Sierra Nevada', kind: 'range', labelAt: mp(17, 41) },
-    { id: 'greatbasin', name: 'Great Basin', kind: 'basin', labelAt: mp(20, 40) },
-    { id: 'coloradoplateau', name: 'Colorado Plateau', kind: 'plateau', labelAt: mp(23, 42) },
-    { id: 'sonoran', name: 'Sonoran Desert', kind: 'desert', labelAt: mp(21, 48) },
-    { id: 'chihuahuan', name: 'Chihuahuan Desert', kind: 'desert', labelAt: mp(26, 51) },
-    { id: 'greatplains', name: 'Great Plains', kind: 'plain', labelAt: mp(29, 37) },
-    { id: 'canadianshield', name: 'Canadian Shield', kind: 'plateau', labelAt: mp(36, 25) },
-    { id: 'hudsonbay', name: 'Hudson Bay', kind: 'other', labelAt: mp(35, 23) },
-    { id: 'greatlakes', name: 'Great Lakes', kind: 'other', labelAt: mp(39, 35) },
-    { id: 'appalachians', name: 'Appalachian Mountains', kind: 'range', labelAt: mp(43, 40) },
-    { id: 'mississippidelta', name: 'Mississippi Delta', kind: 'delta', labelAt: mp(37, 50) },
-    { id: 'florida', name: 'Florida Peninsula', kind: 'other', labelAt: mp(43, 51) },
-    { id: 'baja', name: 'Baja California', kind: 'other', labelAt: mp(20, 51) },
-    { id: 'sierramadre', name: 'Sierra Madre Occidental', kind: 'range', labelAt: mp(25, 54) },
-    { id: 'volcanicbelt', name: 'Trans-Mexican Volcanic Belt', kind: 'range', labelAt: mp(29, 61) },
-    { id: 'yucatan', name: 'Yucatán Peninsula', kind: 'other', labelAt: mp(39, 60) },
-    { id: 'panamacanal', name: 'Panama Canal', kind: 'other', labelAt: mp(48, 69) },
-    { id: 'isthmus', name: 'Isthmus of Panama', kind: 'other', labelAt: mp(48, 70) },
-    { id: 'tundra', name: 'Arctic tundra', kind: 'other', labelAt: mp(28, 12) },
+    { id: 'rockies', name: 'Rocky Mountains', kind: 'range', labelAt: mp(10, 13) },
+    { id: 'coastmountains', name: 'Coast Mountains', kind: 'range', labelAt: mp(3, 3) },
+    { id: 'cascades', name: 'Cascade Range', kind: 'range', labelAt: mp(4, 12) },
+    { id: 'sierranevada', name: 'Sierra Nevada', kind: 'range', labelAt: mp(4, 20) },
+    { id: 'greatbasin', name: 'Great Basin', kind: 'basin', labelAt: mp(6, 19) },
+    { id: 'coloradoplateau', name: 'Colorado Plateau', kind: 'plateau', labelAt: mp(9, 21) },
+    { id: 'sonoran', name: 'Sonoran Desert', kind: 'desert', labelAt: mp(7, 27) },
+    { id: 'chihuahuan', name: 'Chihuahuan Desert', kind: 'desert', labelAt: mp(13, 30) },
+    { id: 'greatplains', name: 'Great Plains', kind: 'plain', labelAt: mp(16, 16) },
+    { id: 'canadianshield', name: 'Canadian Shield', kind: 'plateau', labelAt: mp(23, 4) },
+    { id: 'hudsonbay', name: 'Hudson Bay', kind: 'other', labelAt: mp(22, 2) },
+    { id: 'greatlakes', name: 'Great Lakes', kind: 'other', labelAt: mp(26, 14) },
+    { id: 'appalachians', name: 'Appalachian Mountains', kind: 'range', labelAt: mp(29, 19) },
+    { id: 'mississippidelta', name: 'Mississippi Delta', kind: 'delta', labelAt: mp(23, 29) },
+    { id: 'florida', name: 'Florida Peninsula', kind: 'other', labelAt: mp(30, 30) },
+    { id: 'baja', name: 'Baja California', kind: 'other', labelAt: mp(7, 30) },
+    { id: 'sierramadre', name: 'Sierra Madre Occidental', kind: 'range', labelAt: mp(11, 33) },
+    { id: 'volcanicbelt', name: 'Trans-Mexican Volcanic Belt', kind: 'range', labelAt: mp(16, 40) },
+    { id: 'yucatan', name: 'Yucatán Peninsula', kind: 'other', labelAt: mp(25, 39) },
+    { id: 'tehuantepec', name: 'Isthmus of Tehuantepec', kind: 'other', labelAt: mp(21, 42) },
   ],
   cities: [
     // capitals
-    { id: 'mexicocity', name: 'Mexico City', kind: 'capital', milepost: mp(30, 61), supplies: [], country: 'mx' },
-    { id: 'losangeles', name: 'Los Angeles', kind: 'capital', milepost: mp(19, 44), supplies: [], country: 'us' },
-    { id: 'seattle', name: 'Seattle', kind: 'capital', milepost: mp(19, 30), supplies: ['aircraft'], country: 'us' },
-    { id: 'chicago', name: 'Chicago', kind: 'capital', milepost: mp(37, 39), supplies: ['steel'], country: 'us' },
-    { id: 'montreal', name: 'Montreal', kind: 'capital', milepost: mp(45, 31), supplies: ['aircraft'], country: 'ca' },
-    { id: 'newyork', name: 'New York', kind: 'capital', milepost: mp(45, 36), supplies: [], country: 'us' },
-    { id: 'dallas', name: 'Dallas–Fort Worth', kind: 'capital', milepost: mp(32, 47), supplies: ['cattle'], country: 'us' },
-    { id: 'atlanta', name: 'Atlanta', kind: 'capital', milepost: mp(40, 45), supplies: [], country: 'us' },
+    { id: 'mexicocity', name: 'Mexico City', kind: 'capital', milepost: mp(17, 40), supplies: [], country: 'mx' },
+    { id: 'losangeles', name: 'Los Angeles', kind: 'capital', milepost: mp(5, 23), supplies: [], country: 'us' },
+    { id: 'seattle', name: 'Seattle', kind: 'capital', milepost: mp(5, 9), supplies: ['aircraft'], country: 'us' },
+    { id: 'chicago', name: 'Chicago', kind: 'capital', milepost: mp(24, 18), supplies: ['steel'], country: 'us' },
+    { id: 'montreal', name: 'Montreal', kind: 'capital', milepost: mp(32, 10), supplies: ['aircraft'], country: 'ca' },
+    { id: 'newyork', name: 'New York', kind: 'capital', milepost: mp(31, 15), supplies: [], country: 'us' },
+    { id: 'dallas', name: 'Dallas–Fort Worth', kind: 'capital', milepost: mp(19, 26), supplies: ['cattle'], country: 'us' },
+    { id: 'atlanta', name: 'Atlanta', kind: 'capital', milepost: mp(27, 24), supplies: [], country: 'us' },
     // towns
-    { id: 'vancouver', name: 'Vancouver', kind: 'town', milepost: mp(18, 27), supplies: ['lumber', 'salmon'], country: 'ca' },
-    { id: 'calgary', name: 'Calgary', kind: 'town', milepost: mp(23, 27), supplies: ['cattle'], country: 'ca' },
-    { id: 'toronto', name: 'Toronto', kind: 'town', milepost: mp(42, 34), supplies: ['automobiles'], country: 'ca' },
-    { id: 'sanfrancisco', name: 'San Francisco', kind: 'town', milepost: mp(16, 40), supplies: ['wine'], country: 'us' },
-    { id: 'denver', name: 'Denver', kind: 'town', milepost: mp(27, 39), supplies: [], country: 'us' },
-    { id: 'phoenix', name: 'Phoenix', kind: 'town', milepost: mp(22, 46), supplies: ['copper'], country: 'us' },
-    { id: 'minneapolis', name: 'Minneapolis', kind: 'town', milepost: mp(34, 34), supplies: ['soybeans'], country: 'us' },
-    { id: 'detroit', name: 'Detroit', kind: 'town', milepost: mp(40, 36), supplies: ['automobiles'], country: 'us' },
-    { id: 'washington', name: 'Washington, D.C.', kind: 'town', milepost: mp(44, 39), supplies: [], country: 'us' },
-    { id: 'houston', name: 'Houston', kind: 'town', milepost: mp(33, 50), supplies: ['oil'], country: 'us' },
-    { id: 'neworleans', name: 'New Orleans', kind: 'town', milepost: mp(37, 50), supplies: ['soybeans'], country: 'us' },
-    { id: 'miami', name: 'Miami', kind: 'town', milepost: mp(44, 53), supplies: [], country: 'us' },
-    { id: 'monterrey', name: 'Monterrey', kind: 'town', milepost: mp(29, 55), supplies: ['steel', 'automobiles'], country: 'mx' },
-    { id: 'guadalajara', name: 'Guadalajara', kind: 'town', milepost: mp(27, 60), supplies: ['tequila', 'avocados'], country: 'mx' },
-    { id: 'guatemalacity', name: 'Guatemala City', kind: 'town', milepost: mp(38, 65), supplies: ['coffee'], country: 'gt' },
-    { id: 'panamacity', name: 'Panama City', kind: 'town', milepost: mp(48, 69), supplies: [], country: 'pa' },
+    { id: 'vancouver', name: 'Vancouver', kind: 'town', milepost: mp(5, 6), supplies: ['lumber', 'salmon'], country: 'ca' },
+    { id: 'calgary', name: 'Calgary', kind: 'town', milepost: mp(10, 6), supplies: ['cattle'], country: 'ca' },
+    { id: 'toronto', name: 'Toronto', kind: 'town', milepost: mp(28, 13), supplies: ['automobiles'], country: 'ca' },
+    { id: 'sanfrancisco', name: 'San Francisco', kind: 'town', milepost: mp(2, 19), supplies: ['wine'], country: 'us' },
+    { id: 'denver', name: 'Denver', kind: 'town', milepost: mp(14, 18), supplies: [], country: 'us' },
+    { id: 'phoenix', name: 'Phoenix', kind: 'town', milepost: mp(8, 25), supplies: ['copper'], country: 'us' },
+    { id: 'minneapolis', name: 'Minneapolis', kind: 'town', milepost: mp(20, 13), supplies: ['soybeans'], country: 'us' },
+    { id: 'detroit', name: 'Detroit', kind: 'town', milepost: mp(26, 15), supplies: ['automobiles'], country: 'us' },
+    { id: 'washington', name: 'Washington, D.C.', kind: 'town', milepost: mp(31, 18), supplies: [], country: 'us' },
+    { id: 'houston', name: 'Houston', kind: 'town', milepost: mp(19, 29), supplies: ['oil'], country: 'us' },
+    { id: 'neworleans', name: 'New Orleans', kind: 'town', milepost: mp(23, 29), supplies: ['soybeans'], country: 'us' },
+    { id: 'miami', name: 'Miami', kind: 'town', milepost: mp(31, 32), supplies: [], country: 'us' },
+    { id: 'monterrey', name: 'Monterrey', kind: 'town', milepost: mp(16, 34), supplies: ['steel', 'automobiles'], country: 'mx' },
+    { id: 'guadalajara', name: 'Guadalajara', kind: 'town', milepost: mp(13, 39), supplies: ['tequila', 'avocados'], country: 'mx' },
     // villages
-    { id: 'anchorage', name: 'Anchorage', kind: 'village', milepost: mp(9, 11), supplies: ['salmon'], country: 'us' },
-    { id: 'fairbanks', name: 'Fairbanks', kind: 'village', milepost: mp(12, 9), supplies: ['gold'], country: 'us' },
-    { id: 'prudhoebay', name: 'Prudhoe Bay', kind: 'village', milepost: mp(14, 5), supplies: ['oil'], country: 'us' },
-    { id: 'dawson', name: 'Dawson City', kind: 'village', milepost: mp(14, 11), supplies: ['gold'], country: 'ca' },
-    { id: 'yellowknife', name: 'Yellowknife', kind: 'village', milepost: mp(24, 15), supplies: [], country: 'ca' },
-    { id: 'victoria', name: 'Victoria', kind: 'village', milepost: mp(16, 27), supplies: [], country: 'ca' },
-    { id: 'princerupert', name: 'Prince Rupert', kind: 'village', milepost: mp(17, 22), supplies: ['salmon'], country: 'ca' },
-    { id: 'kelowna', name: 'Kelowna', kind: 'village', milepost: mp(20, 27), supplies: ['apples', 'wine'], country: 'ca' },
-    { id: 'fortmcmurray', name: 'Fort McMurray', kind: 'village', milepost: mp(25, 22), supplies: ['oil'], country: 'ca' },
-    { id: 'saskatoon', name: 'Saskatoon', kind: 'village', milepost: mp(26, 27), supplies: ['potash'], country: 'ca' },
-    { id: 'regina', name: 'Regina', kind: 'village', milepost: mp(28, 28), supplies: ['wheat', 'potash'], country: 'ca' },
-    { id: 'winnipeg', name: 'Winnipeg', kind: 'village', milepost: mp(31, 29), supplies: ['wheat'], country: 'ca' },
-    { id: 'thompson', name: 'Thompson', kind: 'village', milepost: mp(31, 23), supplies: ['nickel'], country: 'ca' },
-    { id: 'churchill', name: 'Churchill', kind: 'village', milepost: mp(33, 20), supplies: ['wheat'], country: 'ca' },
-    { id: 'sudbury', name: 'Sudbury', kind: 'village', milepost: mp(40, 31), supplies: ['nickel'], country: 'ca' },
-    { id: 'quebeccity', name: 'Quebec City', kind: 'village', milepost: mp(46, 28), supplies: ['maple'], country: 'ca' },
-    { id: 'septiles', name: 'Sept-Îles', kind: 'village', milepost: mp(47, 25), supplies: ['iron'], country: 'ca' },
-    { id: 'halifax', name: 'Halifax', kind: 'village', milepost: mp(50, 30), supplies: ['lobster', 'apples'], country: 'ca' },
-    { id: 'cornerbrook', name: 'Corner Brook', kind: 'village', milepost: mp(52, 24), supplies: ['lumber'], country: 'ca' },
-    { id: 'stjohns', name: 'St. John’s', kind: 'village', milepost: mp(55, 24), supplies: [], country: 'ca' },
-    { id: 'portlandor', name: 'Portland', kind: 'village', milepost: mp(17, 32), supplies: ['lumber'], country: 'us' },
-    { id: 'fresno', name: 'Fresno', kind: 'village', milepost: mp(17, 42), supplies: ['oranges'], country: 'us' },
-    { id: 'saltlakecity', name: 'Salt Lake City', kind: 'village', milepost: mp(22, 39), supplies: ['copper'], country: 'us' },
-    { id: 'elko', name: 'Elko', kind: 'village', milepost: mp(20, 38), supplies: ['gold'], country: 'us' },
-    { id: 'gillette', name: 'Gillette', kind: 'village', milepost: mp(26, 35), supplies: ['coal'], country: 'us' },
-    { id: 'duluth', name: 'Duluth', kind: 'village', milepost: mp(34, 32), supplies: ['iron'], country: 'us' },
-    { id: 'desmoines', name: 'Des Moines', kind: 'village', milepost: mp(34, 38), supplies: ['corn', 'soybeans'], country: 'us' },
-    { id: 'omaha', name: 'Omaha', kind: 'village', milepost: mp(32, 38), supplies: ['corn', 'cattle'], country: 'us' },
-    { id: 'wichita', name: 'Wichita', kind: 'village', milepost: mp(32, 42), supplies: ['wheat', 'aircraft'], country: 'us' },
-    { id: 'lubbock', name: 'Lubbock', kind: 'village', milepost: mp(29, 46), supplies: ['cotton'], country: 'us' },
-    { id: 'memphis', name: 'Memphis', kind: 'village', milepost: mp(37, 44), supplies: ['cotton'], country: 'us' },
-    { id: 'pittsburgh', name: 'Pittsburgh', kind: 'village', milepost: mp(42, 37), supplies: ['steel', 'coal'], country: 'us' },
-    { id: 'charleston', name: 'Charleston (West Virginia)', kind: 'village', milepost: mp(42, 40), supplies: ['coal'], country: 'us' },
-    { id: 'portlandme', name: 'Portland (Maine)', kind: 'village', milepost: mp(47, 34), supplies: ['lobster'], country: 'us' },
-    { id: 'orlando', name: 'Orlando', kind: 'village', milepost: mp(44, 50), supplies: ['oranges'], country: 'us' },
-    { id: 'hermosillo', name: 'Hermosillo', kind: 'village', milepost: mp(22, 51), supplies: ['copper'], country: 'mx' },
-    { id: 'chihuahua', name: 'Chihuahua', kind: 'village', milepost: mp(25, 51), supplies: ['cattle'], country: 'mx' },
-    { id: 'lapaz', name: 'La Paz', kind: 'village', milepost: mp(21, 55), supplies: [], country: 'mx' },
-    { id: 'mazatlan', name: 'Mazatlán', kind: 'village', milepost: mp(25, 57), supplies: ['corn'], country: 'mx' },
-    { id: 'zacatecas', name: 'Zacatecas', kind: 'village', milepost: mp(28, 58), supplies: ['silver'], country: 'mx' },
-    { id: 'veracruz', name: 'Veracruz', kind: 'village', milepost: mp(33, 62), supplies: ['oranges'], country: 'mx' },
-    { id: 'ciudaddelcarmen', name: 'Ciudad del Carmen', kind: 'village', milepost: mp(37, 62), supplies: ['oil'], country: 'mx' },
-    { id: 'merida', name: 'Mérida', kind: 'village', milepost: mp(38, 59), supplies: [], country: 'mx' },
-    { id: 'tapachula', name: 'Tapachula', kind: 'village', milepost: mp(37, 64), supplies: ['coffee'], country: 'mx' },
-    { id: 'belizecity', name: 'Belize City', kind: 'village', milepost: mp(39, 63), supplies: ['bananas'], country: 'bz' },
-    { id: 'sanpedrosula', name: 'San Pedro Sula', kind: 'village', milepost: mp(41, 64), supplies: ['bananas'], country: 'hn' },
-    { id: 'managua', name: 'Managua', kind: 'village', milepost: mp(42, 67), supplies: ['coffee'], country: 'ni' },
-    { id: 'sanjose', name: 'San José', kind: 'village', milepost: mp(44, 69), supplies: ['coffee', 'bananas'], country: 'cr' },
+    { id: 'victoria', name: 'Victoria', kind: 'village', milepost: mp(3, 6), supplies: [], country: 'ca' },
+    { id: 'princerupert', name: 'Prince Rupert', kind: 'village', milepost: mp(3, 1), supplies: ['salmon'], country: 'ca' },
+    { id: 'kelowna', name: 'Kelowna', kind: 'village', milepost: mp(7, 6), supplies: ['apples', 'wine'], country: 'ca' },
+    { id: 'fortmcmurray', name: 'Fort McMurray', kind: 'village', milepost: mp(11, 1), supplies: ['oil'], country: 'ca' },
+    { id: 'saskatoon', name: 'Saskatoon', kind: 'village', milepost: mp(13, 6), supplies: ['potash'], country: 'ca' },
+    { id: 'regina', name: 'Regina', kind: 'village', milepost: mp(14, 7), supplies: ['wheat', 'potash'], country: 'ca' },
+    { id: 'winnipeg', name: 'Winnipeg', kind: 'village', milepost: mp(18, 8), supplies: ['wheat'], country: 'ca' },
+    { id: 'thompson', name: 'Thompson', kind: 'village', milepost: mp(18, 2), supplies: ['nickel'], country: 'ca' },
+    { id: 'sudbury', name: 'Sudbury', kind: 'village', milepost: mp(27, 10), supplies: ['nickel'], country: 'ca' },
+    { id: 'quebeccity', name: 'Quebec City', kind: 'village', milepost: mp(32, 7), supplies: ['maple'], country: 'ca' },
+    { id: 'septiles', name: 'Sept-Îles', kind: 'village', milepost: mp(34, 4), supplies: ['iron'], country: 'ca' },
+    { id: 'halifax', name: 'Halifax', kind: 'village', milepost: mp(36, 9), supplies: ['lobster', 'apples'], country: 'ca' },
+    { id: 'cornerbrook', name: 'Corner Brook', kind: 'village', milepost: mp(38, 3), supplies: ['lumber'], country: 'ca' },
+    { id: 'stjohns', name: 'St. John’s', kind: 'village', milepost: mp(41, 3), supplies: [], country: 'ca' },
+    { id: 'portlandor', name: 'Portland', kind: 'village', milepost: mp(3, 11), supplies: ['lumber'], country: 'us' },
+    { id: 'fresno', name: 'Fresno', kind: 'village', milepost: mp(3, 21), supplies: ['oranges'], country: 'us' },
+    { id: 'saltlakecity', name: 'Salt Lake City', kind: 'village', milepost: mp(9, 18), supplies: ['copper'], country: 'us' },
+    { id: 'elko', name: 'Elko', kind: 'village', milepost: mp(6, 17), supplies: ['gold'], country: 'us' },
+    { id: 'gillette', name: 'Gillette', kind: 'village', milepost: mp(13, 14), supplies: ['coal'], country: 'us' },
+    { id: 'duluth', name: 'Duluth', kind: 'village', milepost: mp(20, 11), supplies: ['iron'], country: 'us' },
+    { id: 'desmoines', name: 'Des Moines', kind: 'village', milepost: mp(20, 17), supplies: ['corn', 'soybeans'], country: 'us' },
+    { id: 'omaha', name: 'Omaha', kind: 'village', milepost: mp(18, 17), supplies: ['corn', 'cattle'], country: 'us' },
+    { id: 'wichita', name: 'Wichita', kind: 'village', milepost: mp(18, 21), supplies: ['wheat', 'aircraft'], country: 'us' },
+    { id: 'lubbock', name: 'Lubbock', kind: 'village', milepost: mp(15, 25), supplies: ['cotton'], country: 'us' },
+    { id: 'memphis', name: 'Memphis', kind: 'village', milepost: mp(23, 23), supplies: ['cotton'], country: 'us' },
+    { id: 'pittsburgh', name: 'Pittsburgh', kind: 'village', milepost: mp(29, 16), supplies: ['steel', 'coal'], country: 'us' },
+    { id: 'charleston', name: 'Charleston (West Virginia)', kind: 'village', milepost: mp(28, 19), supplies: ['coal'], country: 'us' },
+    { id: 'portlandme', name: 'Portland (Maine)', kind: 'village', milepost: mp(33, 13), supplies: ['lobster'], country: 'us' },
+    { id: 'orlando', name: 'Orlando', kind: 'village', milepost: mp(30, 29), supplies: ['oranges'], country: 'us' },
+    { id: 'hermosillo', name: 'Hermosillo', kind: 'village', milepost: mp(9, 30), supplies: ['copper', 'gold'], country: 'mx' },
+    { id: 'chihuahua', name: 'Chihuahua', kind: 'village', milepost: mp(12, 30), supplies: ['cattle'], country: 'mx' },
+    { id: 'lapaz', name: 'La Paz', kind: 'village', milepost: mp(8, 34), supplies: [], country: 'mx' },
+    { id: 'mazatlan', name: 'Mazatlán', kind: 'village', milepost: mp(12, 36), supplies: ['corn'], country: 'mx' },
+    { id: 'zacatecas', name: 'Zacatecas', kind: 'village', milepost: mp(14, 37), supplies: ['silver'], country: 'mx' },
+    { id: 'veracruz', name: 'Veracruz', kind: 'village', milepost: mp(19, 41), supplies: ['oranges', 'coffee'], country: 'mx' },
+    { id: 'ciudaddelcarmen', name: 'Ciudad del Carmen', kind: 'village', milepost: mp(23, 41), supplies: ['oil'], country: 'mx' },
+    { id: 'merida', name: 'Mérida', kind: 'village', milepost: mp(25, 38), supplies: [], country: 'mx' },
+    { id: 'tapachula', name: 'Tapachula', kind: 'village', milepost: mp(23, 44), supplies: ['coffee', 'bananas'], country: 'mx' },
   ],
   water: [
     {
@@ -371,17 +269,17 @@ export const northAmericaMap: MapDef = {
       name: 'Mississippi',
       kind: 'river',
       edges: [
-        [mp(32, 32), mp(33, 32)], [mp(33, 32), mp(32, 33)], [mp(33, 32), mp(33, 33)], [mp(34, 32), mp(33, 33)],
-        [mp(33, 33), mp(34, 33)], [mp(33, 33), mp(34, 34)], [mp(33, 34), mp(34, 34)], [mp(34, 34), mp(33, 35)],
-        [mp(34, 34), mp(34, 35)], [mp(35, 34), mp(34, 35)], [mp(34, 35), mp(35, 35)], [mp(35, 35), mp(35, 36)],
-        [mp(35, 36), mp(36, 36)], [mp(36, 36), mp(35, 37)], [mp(35, 37), mp(36, 37)], [mp(35, 37), mp(36, 38)],
-        [mp(35, 38), mp(36, 38)], [mp(36, 38), mp(35, 39)], [mp(35, 39), mp(36, 39)], [mp(35, 39), mp(36, 40)],
-        [mp(35, 40), mp(36, 40)], [mp(36, 40), mp(35, 41)], [mp(36, 40), mp(36, 41)], [mp(35, 41), mp(36, 41)],
-        [mp(36, 41), mp(36, 42)], [mp(36, 42), mp(37, 42)], [mp(37, 42), mp(36, 43)], [mp(37, 42), mp(37, 43)],
-        [mp(36, 43), mp(37, 43)], [mp(36, 43), mp(37, 44)], [mp(36, 44), mp(37, 44)], [mp(37, 44), mp(36, 45)],
-        [mp(36, 45), mp(37, 45)], [mp(36, 45), mp(37, 46)], [mp(36, 46), mp(37, 46)], [mp(36, 46), mp(36, 47)],
-        [mp(35, 47), mp(36, 47)], [mp(36, 47), mp(36, 48)], [mp(36, 48), mp(37, 48)], [mp(36, 48), mp(36, 49)],
-        [mp(35, 49), mp(36, 49)], [mp(36, 49), mp(36, 50)], [mp(36, 49), mp(37, 50)], [mp(37, 49), mp(37, 50)],
+        [mp(18, 11), mp(19, 11)], [mp(19, 11), mp(19, 12)], [mp(19, 11), mp(20, 12)], [mp(20, 11), mp(20, 12)],
+        [mp(20, 12), mp(21, 12)], [mp(20, 12), mp(20, 13)], [mp(19, 13), mp(20, 13)], [mp(20, 13), mp(20, 14)],
+        [mp(20, 13), mp(21, 14)], [mp(21, 13), mp(21, 14)], [mp(21, 14), mp(22, 14)], [mp(22, 14), mp(21, 15)],
+        [mp(21, 15), mp(22, 15)], [mp(22, 15), mp(22, 16)], [mp(22, 16), mp(23, 16)], [mp(22, 16), mp(22, 17)],
+        [mp(21, 17), mp(22, 17)], [mp(22, 17), mp(22, 18)], [mp(22, 18), mp(23, 18)], [mp(22, 18), mp(22, 19)],
+        [mp(21, 19), mp(22, 19)], [mp(22, 19), mp(22, 20)], [mp(22, 19), mp(23, 20)], [mp(22, 20), mp(23, 20)],
+        [mp(23, 20), mp(22, 21)], [mp(22, 21), mp(23, 21)], [mp(23, 21), mp(23, 22)], [mp(23, 21), mp(24, 22)],
+        [mp(23, 22), mp(24, 22)], [mp(23, 22), mp(23, 23)], [mp(22, 23), mp(23, 23)], [mp(23, 23), mp(23, 24)],
+        [mp(23, 24), mp(24, 24)], [mp(23, 24), mp(23, 25)], [mp(22, 25), mp(23, 25)], [mp(22, 25), mp(23, 26)],
+        [mp(22, 26), mp(23, 26)], [mp(23, 26), mp(22, 27)], [mp(22, 27), mp(23, 27)], [mp(22, 27), mp(23, 28)],
+        [mp(22, 28), mp(23, 28)], [mp(23, 28), mp(22, 29)], [mp(23, 28), mp(23, 29)], [mp(24, 28), mp(23, 29)],
       ],
     },
     {
@@ -389,16 +287,16 @@ export const northAmericaMap: MapDef = {
       name: 'Missouri',
       kind: 'river',
       edges: [
-        [mp(26, 30), mp(26, 31)], [mp(27, 30), mp(26, 31)], [mp(27, 30), mp(27, 31)], [mp(28, 30), mp(27, 31)],
-        [mp(23, 31), mp(24, 32)], [mp(24, 31), mp(24, 32)], [mp(24, 31), mp(25, 32)], [mp(25, 31), mp(26, 31)],
-        [mp(25, 31), mp(25, 32)], [mp(25, 31), mp(26, 32)], [mp(27, 31), mp(28, 31)], [mp(28, 31), mp(28, 32)],
-        [mp(28, 31), mp(29, 32)], [mp(29, 31), mp(29, 32)], [mp(23, 32), mp(24, 32)], [mp(29, 32), mp(30, 32)],
-        [mp(30, 32), mp(29, 33)], [mp(29, 33), mp(30, 33)], [mp(29, 33), mp(30, 34)], [mp(29, 34), mp(30, 34)],
-        [mp(30, 34), mp(29, 35)], [mp(29, 35), mp(30, 35)], [mp(30, 35), mp(30, 36)], [mp(30, 36), mp(31, 36)],
-        [mp(31, 36), mp(30, 37)], [mp(31, 36), mp(31, 37)], [mp(32, 36), mp(31, 37)], [mp(31, 37), mp(32, 37)],
-        [mp(32, 37), mp(32, 38)], [mp(32, 38), mp(33, 38)], [mp(33, 38), mp(32, 39)], [mp(32, 39), mp(33, 39)],
-        [mp(33, 39), mp(33, 40)], [mp(33, 40), mp(34, 40)], [mp(34, 40), mp(33, 41)], [mp(34, 40), mp(34, 41)],
-        [mp(35, 40), mp(34, 41)], [mp(35, 40), mp(35, 41)], [mp(36, 40), mp(35, 41)], [mp(36, 40), mp(36, 41)],
+        [mp(12, 9), mp(13, 10)], [mp(13, 9), mp(13, 10)], [mp(13, 9), mp(14, 10)], [mp(14, 9), mp(14, 10)],
+        [mp(10, 10), mp(10, 11)], [mp(11, 10), mp(10, 11)], [mp(11, 10), mp(11, 11)], [mp(12, 10), mp(13, 10)],
+        [mp(12, 10), mp(11, 11)], [mp(12, 10), mp(12, 11)], [mp(14, 10), mp(15, 10)], [mp(15, 10), mp(14, 11)],
+        [mp(15, 10), mp(15, 11)], [mp(16, 10), mp(15, 11)], [mp(9, 11), mp(10, 11)], [mp(15, 11), mp(16, 11)],
+        [mp(16, 11), mp(16, 12)], [mp(16, 12), mp(17, 12)], [mp(16, 12), mp(16, 13)], [mp(15, 13), mp(16, 13)],
+        [mp(16, 13), mp(16, 14)], [mp(16, 14), mp(17, 14)], [mp(17, 14), mp(16, 15)], [mp(16, 15), mp(17, 15)],
+        [mp(17, 15), mp(17, 16)], [mp(17, 15), mp(18, 16)], [mp(18, 15), mp(18, 16)], [mp(18, 16), mp(19, 16)],
+        [mp(19, 16), mp(18, 17)], [mp(18, 17), mp(19, 17)], [mp(19, 17), mp(19, 18)], [mp(19, 18), mp(20, 18)],
+        [mp(20, 18), mp(19, 19)], [mp(19, 19), mp(20, 19)], [mp(20, 19), mp(20, 20)], [mp(20, 19), mp(21, 20)],
+        [mp(21, 19), mp(21, 20)], [mp(21, 19), mp(22, 20)], [mp(22, 19), mp(22, 20)], [mp(22, 19), mp(23, 20)],
       ],
     },
     {
@@ -406,11 +304,11 @@ export const northAmericaMap: MapDef = {
       name: 'Ohio',
       kind: 'river',
       edges: [
-        [mp(42, 38), mp(43, 38)], [mp(42, 38), mp(42, 39)], [mp(39, 39), mp(40, 40)], [mp(40, 39), mp(40, 40)],
-        [mp(41, 39), mp(42, 39)], [mp(41, 39), mp(42, 40)], [mp(39, 40), mp(40, 40)], [mp(39, 40), mp(39, 41)],
-        [mp(40, 40), mp(41, 40)], [mp(41, 40), mp(42, 40)], [mp(41, 40), mp(40, 41)], [mp(41, 40), mp(41, 41)],
-        [mp(37, 41), mp(38, 42)], [mp(38, 41), mp(39, 41)], [mp(38, 41), mp(38, 42)], [mp(38, 41), mp(39, 42)],
-        [mp(37, 42), mp(38, 42)],
+        [mp(28, 17), mp(29, 17)], [mp(28, 17), mp(29, 18)], [mp(26, 18), mp(26, 19)], [mp(27, 18), mp(26, 19)],
+        [mp(28, 18), mp(29, 18)], [mp(28, 18), mp(28, 19)], [mp(25, 19), mp(26, 19)], [mp(25, 19), mp(26, 20)],
+        [mp(26, 19), mp(27, 19)], [mp(27, 19), mp(28, 19)], [mp(27, 19), mp(27, 20)], [mp(27, 19), mp(28, 20)],
+        [mp(24, 20), mp(24, 21)], [mp(25, 20), mp(26, 20)], [mp(25, 20), mp(24, 21)], [mp(25, 20), mp(25, 21)],
+        [mp(23, 21), mp(24, 21)],
       ],
     },
     {
@@ -418,9 +316,9 @@ export const northAmericaMap: MapDef = {
       name: 'Red River of the North',
       kind: 'river',
       edges: [
-        [mp(32, 28), mp(31, 29)], [mp(31, 29), mp(32, 29)], [mp(31, 29), mp(32, 30)], [mp(31, 30), mp(32, 30)],
-        [mp(32, 30), mp(31, 31)], [mp(31, 31), mp(32, 31)], [mp(31, 31), mp(32, 32)], [mp(31, 32), mp(32, 32)],
-        [mp(32, 32), mp(31, 33)],
+        [mp(18, 7), mp(18, 8)], [mp(18, 8), mp(19, 8)], [mp(18, 8), mp(18, 9)], [mp(17, 9), mp(18, 9)],
+        [mp(18, 9), mp(18, 10)], [mp(18, 10), mp(19, 10)], [mp(18, 10), mp(18, 11)], [mp(17, 11), mp(18, 11)],
+        [mp(18, 11), mp(18, 12)],
       ],
     },
     {
@@ -428,8 +326,8 @@ export const northAmericaMap: MapDef = {
       name: 'St. Lawrence',
       kind: 'river',
       edges: [
-        [mp(46, 27), mp(47, 28)], [mp(46, 28), mp(47, 28)], [mp(46, 28), mp(46, 29)], [mp(45, 29), mp(46, 29)],
-        [mp(45, 29), mp(46, 30)], [mp(44, 32), mp(45, 32)], [mp(44, 32), mp(44, 33)], [mp(43, 33), mp(44, 33)],
+        [mp(33, 6), mp(33, 7)], [mp(32, 7), mp(33, 7)], [mp(32, 7), mp(33, 8)], [mp(32, 8), mp(33, 8)],
+        [mp(32, 8), mp(32, 9)], [mp(30, 11), mp(31, 11)], [mp(30, 11), mp(31, 12)], [mp(30, 12), mp(31, 12)],
       ],
     },
     {
@@ -437,12 +335,12 @@ export const northAmericaMap: MapDef = {
       name: 'Columbia',
       kind: 'river',
       edges: [
-        [mp(20, 25), mp(21, 26)], [mp(21, 25), mp(21, 26)], [mp(20, 26), mp(21, 26)], [mp(21, 26), mp(22, 26)],
-        [mp(21, 26), mp(20, 27)], [mp(22, 26), mp(21, 27)], [mp(20, 27), mp(21, 27)], [mp(20, 27), mp(21, 28)],
-        [mp(21, 27), mp(22, 27)], [mp(21, 27), mp(22, 28)], [mp(20, 28), mp(21, 28)], [mp(21, 28), mp(20, 29)],
-        [mp(20, 29), mp(21, 29)], [mp(20, 29), mp(20, 30)], [mp(20, 29), mp(21, 30)], [mp(17, 31), mp(17, 32)],
-        [mp(18, 31), mp(19, 32)], [mp(19, 31), mp(19, 32)], [mp(17, 32), mp(18, 32)], [mp(18, 32), mp(19, 32)],
-        [mp(18, 32), mp(17, 33)], [mp(18, 32), mp(18, 33)],
+        [mp(7, 4), mp(7, 5)], [mp(8, 4), mp(7, 5)], [mp(6, 5), mp(7, 5)], [mp(7, 5), mp(8, 5)],
+        [mp(7, 5), mp(7, 6)], [mp(8, 5), mp(8, 6)], [mp(7, 6), mp(8, 6)], [mp(7, 6), mp(7, 7)],
+        [mp(8, 6), mp(9, 6)], [mp(8, 6), mp(8, 7)], [mp(6, 7), mp(7, 7)], [mp(7, 7), mp(7, 8)],
+        [mp(7, 8), mp(8, 8)], [mp(7, 8), mp(6, 9)], [mp(7, 8), mp(7, 9)], [mp(4, 10), mp(3, 11)],
+        [mp(5, 10), mp(5, 11)], [mp(6, 10), mp(5, 11)], [mp(3, 11), mp(4, 11)], [mp(4, 11), mp(5, 11)],
+        [mp(4, 11), mp(4, 12)], [mp(4, 11), mp(5, 12)],
       ],
     },
     {
@@ -450,13 +348,13 @@ export const northAmericaMap: MapDef = {
       name: 'Colorado',
       kind: 'river',
       edges: [
-        [mp(25, 39), mp(26, 40)], [mp(26, 39), mp(26, 40)], [mp(24, 40), mp(24, 41)], [mp(25, 40), mp(26, 40)],
-        [mp(25, 40), mp(24, 41)], [mp(25, 40), mp(25, 41)], [mp(22, 41), mp(23, 42)], [mp(23, 41), mp(24, 41)],
-        [mp(23, 41), mp(23, 42)], [mp(23, 41), mp(24, 42)], [mp(20, 42), mp(20, 43)], [mp(21, 42), mp(20, 43)],
-        [mp(22, 42), mp(23, 42)], [mp(22, 42), mp(22, 43)], [mp(19, 43), mp(20, 43)], [mp(20, 43), mp(21, 43)],
-        [mp(20, 43), mp(20, 44)], [mp(21, 43), mp(22, 43)], [mp(21, 43), mp(21, 44)], [mp(21, 43), mp(22, 44)],
-        [mp(20, 44), mp(21, 44)], [mp(20, 44), mp(20, 45)], [mp(19, 45), mp(20, 45)], [mp(20, 45), mp(20, 46)],
-        [mp(20, 46), mp(21, 46)], [mp(20, 46), mp(20, 47)], [mp(19, 47), mp(20, 47)],
+        [mp(12, 18), mp(12, 19)], [mp(13, 18), mp(12, 19)], [mp(10, 19), mp(11, 20)], [mp(11, 19), mp(12, 19)],
+        [mp(11, 19), mp(11, 20)], [mp(11, 19), mp(12, 20)], [mp(9, 20), mp(9, 21)], [mp(10, 20), mp(11, 20)],
+        [mp(10, 20), mp(9, 21)], [mp(10, 20), mp(10, 21)], [mp(6, 21), mp(7, 22)], [mp(7, 21), mp(7, 22)],
+        [mp(8, 21), mp(9, 21)], [mp(8, 21), mp(9, 22)], [mp(6, 22), mp(7, 22)], [mp(7, 22), mp(8, 22)],
+        [mp(7, 22), mp(6, 23)], [mp(8, 22), mp(9, 22)], [mp(8, 22), mp(7, 23)], [mp(8, 22), mp(8, 23)],
+        [mp(6, 23), mp(7, 23)], [mp(6, 23), mp(7, 24)], [mp(6, 24), mp(7, 24)], [mp(7, 24), mp(6, 25)],
+        [mp(6, 25), mp(7, 25)], [mp(6, 25), mp(7, 26)], [mp(6, 26), mp(7, 26)],
       ],
     },
     {
@@ -464,43 +362,16 @@ export const northAmericaMap: MapDef = {
       name: 'Rio Grande / Río Bravo',
       kind: 'river',
       edges: [
-        [mp(25, 41), mp(26, 42)], [mp(26, 41), mp(26, 42)], [mp(26, 42), mp(27, 42)], [mp(26, 42), mp(26, 43)],
-        [mp(25, 43), mp(26, 43)], [mp(25, 43), mp(26, 44)], [mp(25, 44), mp(26, 44)], [mp(26, 44), mp(25, 45)],
-        [mp(25, 45), mp(26, 45)], [mp(25, 45), mp(26, 46)], [mp(25, 46), mp(26, 46)], [mp(25, 46), mp(25, 47)],
-        [mp(24, 47), mp(25, 47)], [mp(25, 47), mp(25, 48)], [mp(25, 48), mp(26, 48)], [mp(26, 48), mp(25, 49)],
-        [mp(25, 49), mp(26, 49)], [mp(26, 49), mp(26, 50)], [mp(26, 50), mp(27, 50)], [mp(27, 50), mp(26, 51)],
-        [mp(27, 50), mp(27, 51)], [mp(28, 50), mp(27, 51)], [mp(28, 50), mp(28, 51)], [mp(29, 50), mp(28, 51)],
-        [mp(29, 50), mp(29, 51)], [mp(30, 50), mp(29, 51)], [mp(27, 51), mp(28, 51)], [mp(29, 51), mp(30, 51)],
-        [mp(29, 51), mp(30, 52)], [mp(30, 51), mp(30, 52)], [mp(30, 52), mp(31, 52)], [mp(31, 52), mp(30, 53)],
-        [mp(30, 53), mp(31, 53)], [mp(30, 53), mp(31, 54)], [mp(31, 53), mp(31, 54)], [mp(31, 54), mp(32, 54)],
-        [mp(32, 54), mp(31, 55)],
-      ],
-    },
-    {
-      id: 'mackenzie',
-      name: 'Mackenzie',
-      kind: 'river',
-      edges: [
-        [mp(18, 8), mp(19, 8)], [mp(19, 8), mp(18, 9)], [mp(18, 9), mp(19, 9)], [mp(19, 9), mp(19, 10)],
-        [mp(19, 10), mp(20, 10)], [mp(20, 10), mp(19, 11)], [mp(19, 11), mp(20, 11)], [mp(19, 11), mp(20, 12)],
-        [mp(19, 12), mp(20, 12)], [mp(20, 12), mp(19, 13)], [mp(19, 13), mp(20, 13)], [mp(20, 13), mp(20, 14)],
-        [mp(20, 14), mp(21, 14)], [mp(21, 14), mp(20, 15)], [mp(20, 15), mp(21, 15)], [mp(21, 15), mp(21, 16)],
-        [mp(21, 16), mp(22, 16)], [mp(22, 16), mp(21, 17)], [mp(22, 16), mp(22, 17)],
-      ],
-    },
-    {
-      id: 'yukon',
-      name: 'Yukon',
-      kind: 'river',
-      edges: [
-        [mp(6, 6), mp(5, 7)], [mp(8, 6), mp(8, 7)], [mp(9, 6), mp(8, 7)], [mp(9, 6), mp(9, 7)],
-        [mp(10, 6), mp(9, 7)], [mp(5, 7), mp(6, 7)], [mp(6, 7), mp(6, 8)], [mp(6, 7), mp(7, 8)],
-        [mp(7, 7), mp(8, 7)], [mp(7, 7), mp(7, 8)], [mp(7, 7), mp(8, 8)], [mp(9, 7), mp(10, 7)],
-        [mp(10, 7), mp(10, 8)], [mp(10, 7), mp(11, 8)], [mp(11, 7), mp(11, 8)], [mp(11, 7), mp(12, 8)],
-        [mp(12, 7), mp(12, 8)], [mp(12, 7), mp(13, 8)], [mp(13, 7), mp(13, 8)], [mp(13, 8), mp(14, 8)],
-        [mp(14, 8), mp(13, 9)], [mp(13, 9), mp(14, 9)], [mp(14, 9), mp(14, 10)], [mp(14, 10), mp(15, 10)],
-        [mp(15, 10), mp(14, 11)], [mp(14, 11), mp(15, 11)], [mp(15, 11), mp(15, 12)], [mp(15, 12), mp(16, 12)],
-        [mp(15, 12), mp(15, 13)], [mp(14, 13), mp(15, 13)], [mp(15, 13), mp(15, 14)], [mp(15, 14), mp(16, 14)],
+        [mp(12, 20), mp(12, 21)], [mp(13, 20), mp(12, 21)], [mp(12, 21), mp(13, 21)], [mp(12, 21), mp(13, 22)],
+        [mp(12, 22), mp(13, 22)], [mp(12, 22), mp(12, 23)], [mp(11, 23), mp(12, 23)], [mp(12, 23), mp(12, 24)],
+        [mp(12, 24), mp(13, 24)], [mp(12, 24), mp(12, 25)], [mp(11, 25), mp(12, 25)], [mp(11, 25), mp(12, 26)],
+        [mp(11, 26), mp(12, 26)], [mp(12, 26), mp(11, 27)], [mp(11, 27), mp(12, 27)], [mp(12, 27), mp(12, 28)],
+        [mp(12, 28), mp(13, 28)], [mp(13, 28), mp(12, 29)], [mp(12, 29), mp(13, 29)], [mp(13, 29), mp(13, 30)],
+        [mp(13, 29), mp(14, 30)], [mp(14, 29), mp(14, 30)], [mp(14, 29), mp(15, 30)], [mp(15, 29), mp(15, 30)],
+        [mp(15, 29), mp(16, 30)], [mp(16, 29), mp(16, 30)], [mp(14, 30), mp(15, 30)], [mp(16, 30), mp(17, 30)],
+        [mp(16, 30), mp(16, 31)], [mp(17, 30), mp(16, 31)], [mp(16, 31), mp(17, 31)], [mp(17, 31), mp(17, 32)],
+        [mp(17, 32), mp(18, 32)], [mp(17, 32), mp(17, 33)], [mp(18, 32), mp(17, 33)], [mp(17, 33), mp(18, 33)],
+        [mp(18, 33), mp(18, 34)],
       ],
     },
     {
@@ -508,8 +379,8 @@ export const northAmericaMap: MapDef = {
       name: 'Lake Erie',
       kind: 'lake',
       edges: [
-        [mp(41, 35), mp(42, 36)], [mp(42, 35), mp(42, 36)], [mp(42, 35), mp(43, 36)], [mp(40, 36), mp(40, 37)],
-        [mp(41, 36), mp(42, 36)], [mp(41, 36), mp(40, 37)], [mp(41, 36), mp(41, 37)],
+        [mp(28, 14), mp(28, 15)], [mp(29, 14), mp(28, 15)], [mp(29, 14), mp(29, 15)], [mp(26, 15), mp(27, 16)],
+        [mp(27, 15), mp(28, 15)], [mp(27, 15), mp(27, 16)], [mp(27, 15), mp(28, 16)],
       ],
     },
     {
@@ -517,8 +388,8 @@ export const northAmericaMap: MapDef = {
       name: 'Lake Ontario',
       kind: 'lake',
       edges: [
-        [mp(43, 33), mp(44, 34)], [mp(42, 34), mp(42, 35)], [mp(43, 34), mp(44, 34)], [mp(43, 34), mp(42, 35)],
-        [mp(43, 34), mp(43, 35)],
+        [mp(30, 12), mp(30, 13)], [mp(28, 13), mp(29, 14)], [mp(29, 13), mp(30, 13)], [mp(29, 13), mp(29, 14)],
+        [mp(29, 13), mp(30, 14)],
       ],
     },
     {
@@ -526,8 +397,8 @@ export const northAmericaMap: MapDef = {
       name: 'Lake Winnipeg',
       kind: 'lake',
       edges: [
-        [mp(30, 25), mp(31, 25)], [mp(30, 25), mp(31, 26)], [mp(30, 26), mp(31, 26)], [mp(31, 26), mp(30, 27)],
-        [mp(30, 27), mp(31, 27)], [mp(31, 27), mp(31, 28)], [mp(31, 28), mp(32, 28)],
+        [mp(17, 4), mp(18, 4)], [mp(17, 4), mp(17, 5)], [mp(16, 5), mp(17, 5)], [mp(17, 5), mp(17, 6)],
+        [mp(17, 6), mp(18, 6)], [mp(18, 6), mp(17, 7)], [mp(17, 7), mp(18, 7)],
       ],
     },
     {
@@ -535,25 +406,16 @@ export const northAmericaMap: MapDef = {
       name: 'Great Salt Lake',
       kind: 'lake',
       edges: [
-        [mp(22, 37), mp(22, 38)], [mp(22, 38), mp(23, 38)],
-      ],
-    },
-    {
-      id: 'nicaragua',
-      name: 'Lake Nicaragua',
-      kind: 'lake',
-      edges: [
-        [mp(42, 67), mp(43, 67)], [mp(42, 67), mp(43, 68)],
+        [mp(9, 16), mp(8, 17)], [mp(8, 17), mp(9, 17)],
       ],
     },
   ],
   ferries: [
-    { id: 'tsawwassen', name: 'Strait of Georgia Ferry (Tsawwassen–Swartz Bay)', ends: [mp(18, 27), mp(16, 27)], cost: 6 },
-    { id: 'insidepassage', name: 'Inside Passage Ferry (Port Hardy–Prince Rupert)', ends: [mp(15, 26), mp(17, 22)], cost: 12 },
-    { id: 'alaskamarine', name: 'Alaska Marine Highway (Prince Rupert–Haines)', ends: [mp(17, 22), mp(15, 16)], cost: 12 },
-    { id: 'cabotstrait', name: 'Cabot Strait Ferry (North Sydney–Port aux Basques)', ends: [mp(50, 29), mp(52, 25)], cost: 8 },
-    { id: 'gulfofmaine', name: 'Gulf of Maine Ferry (Bar Harbor–Yarmouth)', ends: [mp(47, 31), mp(49, 30)], cost: 8 },
-    { id: 'bajasur', name: 'Sea of Cortez Ferry (La Paz–Mazatlán)', ends: [mp(21, 55), mp(25, 57)], cost: 10 },
-    { id: 'topolobampo', name: 'Sea of Cortez Ferry (La Paz–Topolobampo)', ends: [mp(21, 55), mp(23, 54)], cost: 8 },
+    { id: 'tsawwassen', name: 'Strait of Georgia Ferry (Tsawwassen–Swartz Bay)', ends: [mp(5, 6), mp(3, 6)], cost: 6 },
+    { id: 'insidepassage', name: 'Inside Passage Ferry (Port Hardy–Prince Rupert)', ends: [mp(1, 5), mp(3, 1)], cost: 12 },
+    { id: 'cabotstrait', name: 'Cabot Strait Ferry (North Sydney–Port aux Basques)', ends: [mp(37, 8), mp(39, 4)], cost: 8 },
+    { id: 'gulfofmaine', name: 'Gulf of Maine Ferry (Bar Harbor–Yarmouth)', ends: [mp(34, 10), mp(35, 9)], cost: 8 },
+    { id: 'bajasur', name: 'Sea of Cortez Ferry (La Paz–Mazatlán)', ends: [mp(8, 34), mp(12, 36)], cost: 10 },
+    { id: 'topolobampo', name: 'Sea of Cortez Ferry (La Paz–Topolobampo)', ends: [mp(8, 34), mp(9, 33)], cost: 8 },
   ],
 };

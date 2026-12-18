@@ -10,7 +10,7 @@ import type { MapDef } from '../../../engine/types.ts';
 import type { Cell } from '../../gen/lattice.ts';
 import { generateContracts } from '../../gen/contracts.ts';
 import { buildNorthAmerica, preview } from './build.ts';
-import { COLS, COUNTRIES, REGIONS, ROWS } from './design.ts';
+import { COLS, COUNTRIES, MAP_VERSION, REGIONS, ROWS } from './design.ts';
 import { goods } from '../goods.ts';
 
 interface NodeFs { writeFileSync(path: URL, data: string): void }
@@ -56,6 +56,8 @@ const mp = ([c, r]: Cell): number => r * COLS + c;
   L.push('export const northAmericaMap: MapDef = {');
   L.push(`  id: 'north-america',`);
   L.push(`  name: 'North America',`);
+  L.push(`  // Board version: bump MAP_VERSION in gen/design.ts when mileposts move (old saves and links are then refused).`);
+  L.push(`  version: ${MAP_VERSION},`);
   L.push(`  cols: ${COLS},`);
   L.push(`  rows: ${ROWS},`);
   L.push(`  // ' ' sea, '.' plain, 'h' hills, 'P' peaks, 'j' jungle (city mileposts are overridden by \`cities\`)`);

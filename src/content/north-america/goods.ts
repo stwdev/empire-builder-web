@@ -16,7 +16,7 @@ export const goods: GoodDef[] = [
   { id: 'apples', name: 'Apples', icon: '🍎', supply: 4 },
   { id: 'avocados', name: 'Avocados', icon: '🥑', supply: 3 },
   { id: 'coffee', name: 'Coffee', icon: '☕', supply: 4 },
-  { id: 'bananas', name: 'Bananas', icon: '🍌', supply: 4 },
+  { id: 'bananas', name: 'Bananas', icon: '🍌', supply: 3 },
   { id: 'maple', name: 'Maple Syrup', icon: '🍁', supply: 3 },
   { id: 'wine', name: 'Wine', icon: '🍷', supply: 4 },
   { id: 'tequila', name: 'Tequila', icon: '🥃', supply: 3 },
