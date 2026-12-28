@@ -12,7 +12,7 @@ export const europeMap: MapDef = {
   id: 'europe',
   name: 'Europe',
   // Board version: bump MAP_VERSION in gen/design.ts when mileposts move (old saves and links are then refused).
-  version: 2,
+  version: 3,
   cols: 47,
   rows: 46,
   // ' ' sea, '.' plain, 'h' hills, 'P' peaks, 'j' jungle (city mileposts are overridden by `cities`)
@@ -51,16 +51,16 @@ export const europeMap: MapDef = {
     '  ..hhh   ....h..hhh.... hhh.....hhh....       ', // 31
     '   .hPPPPhhhh.....hPhhhh   hh...........       ', // 32
     '  ...hhhhhhPPhh ..h   hh.  hhh...hh...h        ', // 33
-    '  ......hhhhPhP       .hhh   hhhh.hhhhh.       ', // 34
-    '  ......hh..hhh     h ..PP   hPP..PP.....      ', // 35
-    '  .hhh...h...           hhh.   hh.hhhh....     ', // 36
-    ' ........h..       ..   .hh.   hh........      ', // 37
-    ' ..........         ..    hh.. .hhPh  .        ', // 38
-    ' .hhhhh....        .h     hh   .hP             ', // 39
-    ' ...hhhh.hh         .       h   .hh.           ', // 40
-    '   .hhPhhh                 h    .hh.           ', // 41
-    '    hhhPh               ..P      .h            ', // 42
-    '                       .hhP      ..            ', // 43
+    '  ......hhhhPhP       .hhh   hhhh.hhhhh.     ..', // 34
+    '  ......hh..hhh     h ..PP   hPP..PP.....  hhhh', // 35
+    '  .hhh...h...           hhh.   hh.hhhh.....hh..', // 36
+    ' ........h..       ..   .hh.   hh........hhhh..', // 37
+    ' ..........         ..    hh.. .hhPh  ..hhhhhhh', // 38
+    ' .hhhhh....        .h     hh   .hP    .hhhhhhhh', // 39
+    ' ...hhhh.hh         .       h   .hh.   .hhhhhhh', // 40
+    '   .hhPhhh                 h    .hh.  .....hhhh', // 41
+    '    hhhPh               ..P      .h     ..hhhhh', // 42
+    '                       .hhP      ..    ..hh  . ', // 43
     '                          h                    ', // 44
     '                                               ', // 45
   ],
@@ -100,16 +100,16 @@ export const europeMap: MapDef = {
     '  IIIII   WWWWWWWWAAAAAA KKKKKKKKKKKKKKK       ', // 31
     '   IIIIIIIWWWWWWWWWAAAAA   KKKKKKKKKKKKK       ', // 32
     '  IIIIIIIIIIWWW WWW   AAA  KKKKKKKKKKKK        ', // 33
-    '  IIIIIIIIIIIIW       AAAA   KKKKKKKKKKK       ', // 34
-    '  IIIIIIIIIIIII     W AAAA   KKKKKKKKKKKK      ', // 35
-    '  IIIIIIIIIII           AAAA   KKKKKKKKKKK     ', // 36
-    ' IIIIIIIIIII       AA   AAAA   KKKKKKKKKK      ', // 37
-    ' IIIIIIIIII         AA    AAAA KKKKK  K        ', // 38
-    ' IIIIIIIIII        AA     AA   KKK             ', // 39
-    ' IIIIIIIIII         A       A   KKKK           ', // 40
-    '   IIIIIII                 A    KKKK           ', // 41
-    '    IIIII               AAA      KK            ', // 42
-    '                       AAAA      KK            ', // 43
+    '  IIIIIIIIIIIIW       AAAA   KKKKKKKKKKK     KK', // 34
+    '  IIIIIIIIIIIII     W AAAA   KKKKKKKKKKKK  KKKK', // 35
+    '  IIIIIIIIIII           AAAA   KKKKKKKKKKKKKKKK', // 36
+    ' IIIIIIIIIII       AA   AAAA   KKKKKKKKKKKKKKKK', // 37
+    ' IIIIIIIIII         AA    AAAA KKKKK  KKKKKKKKK', // 38
+    ' IIIIIIIIII        AA     AA   KKK    KKKKKKKKK', // 39
+    ' IIIIIIIIII         A       A   KKKK   KKKKKKKK', // 40
+    '   IIIIIII                 A    KKKK  KKKKKKKKK', // 41
+    '    IIIII               AAA      KK     KKKKKKK', // 42
+    '                       AAAA      KK    KKKK  K ', // 43
     '                          A                    ', // 44
     '                                               ', // 45
   ],
@@ -200,16 +200,16 @@ export const europeMap: MapDef = {
     '  eeeee   ffffffffiiiiii ggBBBSSSRRRRRRR       ', // 31
     '   eeeeeeefffffffffiiiii   gBBBSSSRRRRYY       ', // 32
     '  pppeeeeeeefff fff   iii  gBBBSSSYYYYY        ', // 33
-    '  pppeeeeeeeeef       iiii   BBMKSSYYYYY       ', // 34
-    '  ppeeeeeeeeeee     f iiii   gMKKSYYYYTTT      ', // 35
-    '  ppeeeeeeeee           iiii   ANNNYYYTTTT     ', // 36
-    ' ppeeeeeeeee       ii   iiii   ANNGGGGTTT      ', // 37
-    ' pppeeeeeee         ii    iiii AAGGG  T        ', // 38
-    ' ppeeeeeeee        ii     ii   AGG             ', // 39
-    ' ppeeeeeeee         i       i   GGGG           ', // 40
-    '   eeeeeee                 i    GGGG           ', // 41
-    '    eeeee               iii      GG            ', // 42
-    '                       iiii      GG            ', // 43
+    '  pppeeeeeeeeef       iiii   BBMKSSYYYYY     TT', // 34
+    '  ppeeeeeeeeeee     f iiii   gMKKSYYYYTTT  TTTT', // 35
+    '  ppeeeeeeeee           iiii   ANNNYYYTTTTTTTTT', // 36
+    ' ppeeeeeeeee       ii   iiii   ANNGGGGTTTTTTTTT', // 37
+    ' pppeeeeeee         ii    iiii AAGGG  TTTTTTTTT', // 38
+    ' ppeeeeeeee        ii     ii   AGG    TTTTTTTTT', // 39
+    ' ppeeeeeeee         i       i   GGGG   TTTTTTTT', // 40
+    '   eeeeeee                 i    GGGG  TTTTTTTTT', // 41
+    '    eeeee               iii      GG     TTTTTTT', // 42
+    '                       iiii      GG    TTTT  T ', // 43
     '                          i                    ', // 44
     '                                               ', // 45
   ],
@@ -235,6 +235,7 @@ export const europeMap: MapDef = {
     { id: 'highlands', name: 'Scottish Highlands', kind: 'range', labelAt: mp(11, 10) },
     { id: 'peloponnese', name: 'Peloponnese', kind: 'other', labelAt: mp(34, 43) },
     { id: 'bosporus', name: 'Bosporus', kind: 'other', labelAt: mp(41, 36) },
+    { id: 'anatolia', name: 'Anatolia', kind: 'plateau', labelAt: mp(44, 38) },
   ],
   cities: [
     // capitals

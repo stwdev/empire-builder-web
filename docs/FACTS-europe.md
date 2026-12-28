@@ -14,18 +14,19 @@ Sections A and B at the end are a complete machine extract of the atlas: every `
 row, then every sentence containing a digit or a ranking word. The extract was produced
 by walking `atlas` after the final edit.
 
-## Board crop (map version 2, December 2026)
+## Board crop (map versions 2 and 3, December 2026)
 
 The board was cropped for play: the top edge now runs at about 64°N (just north of Trondheim and
-Sundsvall), the east edge a little east of Moscow (about 40°E there), and Anatolia beyond the
-Bosporus and the Sea of Marmara is left out. The review sections below describe the uncropped
+Sundsvall) and the east edge a little east of Moscow (about 40°E there). Version 2 also drew
+Anatolia as open water; version 3 restores it as land with its relief (Pontic and Taurus
+Mountains, Anatolian Plateau) but without cities, and restores the `feature:anatolia` entry
+with its version 1 text. The review sections below describe the uncropped
 atlas; sections A and B were edited to match the current atlas (bullets of removed entries
 deleted, new sentences added).
 
 **Removed with their places** (entries, and every claim in them, are gone): cities Tromsø,
-Kiruna, Oulu, Murmansk and Arkhangelsk; features Kola Peninsula and Anatolia; the Saltfjellet
-and Riksgränsen passes, the Khibiny, Pontic and Taurus Mountains, the Anatolian Plateau and the
-Caucasus foothills (terrain only). Rows below that mention them (`feature:kola` borehole,
+Kiruna, Oulu, Murmansk and Arkhangelsk; feature Kola Peninsula; the Saltfjellet and Riksgränsen
+passes, the Khibiny and the Caucasus foothills (terrain only). Rows below that mention them (`feature:kola` borehole,
 `city:oulu` mill, Kiruna in `country:se`) are kept as history only.
 
 **New or rewritten text** (checked by web search, December 2026, unless marked (K)):
@@ -38,7 +39,7 @@ Caucasus foothills (terrain only). Rows below that mention them (`feature:kola` 
 | `good:cod` (subtitle "The Norwegian coast") | Lofoten spawning "north of this board"; klippfisk/bacalhau shipped from Ålesund | (K) Lofoten lies at about 68°N; Ålesund as above |
 | `good:ironore` (subtitle "Ukraine and Sweden") | Sweden's mines at Kiruna and Malmberget lie in Lapland, north of this board | (K) LKAB's two iron-ore mines in Norrbotten |
 | `water:volga` | only a short stretch of its upper course appears; it runs off the east edge | board geometry |
-| `country:tr` | this board shows only its European part and Istanbul; Anatolia is left off | board geometry |
+| `country:tr` | on this board Anatolia is drawn as land at the south-east edge, without cities | board geometry (version 3) |
 
 **Goods:** cod is now supplied by Ålesund (new village; Tromsø and Murmansk removed); iron ore
 by Kryvyi Rih only (Kiruna removed); pulp by Sundsvall only (Oulu removed); timber by
@@ -205,10 +206,9 @@ No entries were removed.
   has mileposts. Lolland is dropped from Zealand, and Funen is joined to the mainland
   group.
 - **Not drawn:** micro-states, Malta, Cyprus, Crete, the Balearics, Iceland, the Faroes
-  and North Africa. Anatolia is not drawn (board crop, below); south of the Black Sea the
-  board shows open water apart from Istanbul's Asian districts.
+  and North Africa. Anatolia is drawn as land without cities (board crop, below).
 - **Volga:** only a short stretch of the upper Volga, north of Moscow, is inside the frame.
-- **Board edges (version 2):** the top edge runs at about 64°N and the east edge a little
+- **Board edges (versions 2 and 3):** the top edge runs at about 64°N and the east edge a little
   east of Moscow; land runs off both edges.
 
 ## A. Every numeric stat (atlas `stats`)

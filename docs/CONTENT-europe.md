@@ -41,13 +41,15 @@ moved more than 1.6 units only produces a note. Currently that is just Messina
 The board runs from Cape St Vincent to a little east of Moscow, and from Trondheim
 (about 64°N) to Sicily, the Peloponnese and Istanbul.
 
-- **Lattice:** 47 columns × 46 rows (board version 2), odd rows offset half a step
-  right. There are 1203 land mileposts (920 plain, 248 hills, 35 peaks).
+- **Lattice:** 47 columns × 46 rows (board version 3), odd rows offset half a step
+  right. There are 1266 land mileposts (940 plain, 291 hills, 35 peaks).
 
-**Board crop (map version 2).** The original board (version 1: 50 × 58, 1563 land
-mileposts) ran from the North Cape to Anatolia. Its far north, the Volga east of
-Moscow and Anatolia were long empty stretches ending in one small town, so the board
-was cropped:
+**Board crop (map versions 2 and 3).** The original board (version 1: 50 × 58, 1563 land
+mileposts) ran from the North Cape to Anatolia. Its far north and the Volga east of
+Moscow were long empty stretches ending in one small town, so the board was cropped
+(version 2). Version 2 also drew Anatolia as open water, which joined the Black Sea to
+the Aegean far beyond the real straits; version 3 puts Anatolia back as land without
+cities:
 - **North:** the top edge runs at about 64.1°N at Trondheim's longitude (the conic's
   parallels curve, so it is about 63.3°N at 40°E). Land runs off the top edge (no false
   Arctic coast). Lapland, the Lofoten coast, the northern Gulf of Bothnia, the Kola
@@ -56,20 +58,21 @@ was cropped:
 - **East:** the east edge runs about two mileposts east of Moscow's 7-milepost cluster
   (about 40°E at Moscow's latitude; Kerch and the Sea of Azov sit on the edge). The
   Volga is drawn only from Tver to beyond Yaroslavl, running off the edge.
-- **South-east:** Anatolia (Asian Türkiye) is left out; the outline follows the
-  European shore of the Bosporus and the Sea of Marmara, and south of the Black Sea the
-  board shows open water, as North America's does beyond Mexico. Istanbul's cluster
-  still straddles the Bosporus (its east milepost is on the Asian shore); Türkiye keeps
-  East Thrace. The Pontic and Taurus Mountains, the Anatolian Plateau, the Caucasus
-  foothills and the Khibiny are gone with them.
+- **South-east:** Anatolia (Asian Türkiye) is drawn as land, with the Pontic and
+  Taurus Mountains and the Anatolian Plateau as hills, but it has no cities: it is
+  Türkiye's territory at the edge of the board, and the Black Sea meets the Aegean only
+  through the Bosporus, the Sea of Marmara and the Dardanelles. Istanbul's cluster
+  straddles the Bosporus (its east mileposts are on the Asian shore). The Caucasus
+  foothills (east of the frame) and the Khibiny are gone.
 - **Same lattice:** `CROP` (12 rows, an even number, and no columns on the left) keeps
   every milepost exactly where an old one was, and `gen/build.ts` samples its noise in
   the old coordinates, so coastline, terrain and city positions inside the frame are
-  unchanged apart from Anatolia. Istanbul's centre moved one step west onto the European
-  shore, because its old centre milepost was on the Asian bank.
+  unchanged. The one exception is Istanbul: its centre is one step west of version 1,
+  on the European shore (its placement point is set a little west of Sirkeci, at
+  28.88°E, because the nearest milepost to the real centre is on the Asian bank).
 - **New supplier:** Ålesund (village, cod) replaces Tromsø and Murmansk as the cod port.
-- **Saves:** `MAP_VERSION = 2` is written into `map.ts` as `version`; older Europe saves
-  and links are refused with the "older version of the map" message (see the Board
+- **Saves:** `MAP_VERSION = 3` is written into `map.ts` as `version`; older Europe saves
+  and links (versions 1 and 2) are refused with the "older version of the map" message (see the Board
   versions paragraph in `docs/ARCHITECTURE.md`).
 - **Projection:** a mild equidistant conic, with cone constant n = 0.6, standard
   parallel 50°N and central meridian 15°E. One lattice unit is 80 km.
@@ -88,7 +91,7 @@ was cropped:
   - The Calabrian toe is thin.
   - The Istanbul capital cluster reclaims three sea mileposts on the Bosporus/Marmara
     shore (`fill: true`) so its 7-milepost cluster fits.
-  - Anatolia is not drawn (see the board crop above).
+  - Anatolia is drawn as land without cities (see the board crop above).
 - **Not drawn:** micro-states (Andorra, Monaco, Liechtenstein, San Marino, Vatican,
   Malta), Iceland, the Faroes, Cyprus, Crete, the Balearics, North Africa and the
   Caucasus beyond its northern foothills. Andorra, San Marino and Vatican City are mentioned in atlas text only.
@@ -310,6 +313,10 @@ After the crop (board version 2), `node scripts/sim.ts 10 4 300 1 europe` (4 AI)
 and 38–58 before the crop), 13.0 deliveries and 0.4 discards per player (2.7 before),
 no player with a 15-turn delivery drought (3 of 40 before), 18.1 ms/turn (21.6 before).
 
+With Anatolia back as land (board version 3), the same run: 10/10 finished, 0 illegal
+actions, 0 stall turns, 42.0 rounds on average (35–48), 13.9 deliveries and 0.3 discards
+per player, 1 of 40 players with a 15-turn delivery drought, 20.4 ms/turn.
+
 ## Map preview
 
 Generated by `node src/content/europe/gen/generate.ts --preview`. The terrain grid
@@ -351,16 +358,16 @@ to see the country and region grids as well.
  ~ ~ . . h h h ~ ~ ~ . . . . h . . h v h . . . . ~ h h h . . . v . h h h . T . v ~ ~ ~ ~ ~ ~ ~
 ~ ~ ~ . h P P P P v h h h . . . . . h P h h h h ~ ~ ~ h h . . . . . . . . . . . ~ ~ ~ ~ ~ ~ ~
  ~ ~ . . . h h h h h h P P h h ~ v . h ~ ~ ~ v h . ~ ~ h h v . . . h h . . . h ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ v . . . . . h h h h P h P ~ ~ ~ ~ ~ ~ ~ F h h h ~ ~ ~ h h h h . h v h h h . ~ ~ ~ ~ ~ ~ ~
- ~ ~ . . . . . . h h . . h T h ~ ~ ~ ~ ~ v ~ . F P P ~ ~ ~ h P P . . P P . . . . . ~ ~ ~ ~ ~ ~
-~ ~ . h h h . @ . h . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ T h h . ~ ~ ~ h h v h h h h . . @ . ~ ~ ~ ~ ~
- ~ . . . . . . . . h . . ~ ~ ~ ~ ~ ~ ~ . F ~ ~ ~ . h h . ~ ~ ~ h h . v . . . . . . ~ ~ ~ ~ ~ ~
-~ T . . . . . . . . v ~ ~ ~ ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ h h v . ~ . h h P h ~ ~ . ~ ~ ~ ~ ~ ~ ~ ~
- ~ . h h h h h . . . . ~ ~ ~ ~ ~ ~ ~ ~ . h ~ ~ ~ ~ ~ h h ~ ~ ~ . h P ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ . . . v h h h . h h ~ ~ ~ ~ ~ ~ ~ ~ ~ v ~ ~ ~ ~ ~ ~ ~ h ~ ~ ~ F h h . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ . h h P h h h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ F ~ ~ ~ ~ . h h T ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-~ ~ ~ ~ h h h P h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . F P ~ ~ ~ ~ ~ ~ . h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . h v P ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+~ ~ v . . . . . h h h h P h P ~ ~ ~ ~ ~ ~ ~ F h h h ~ ~ ~ h h h h . h v h h h . ~ ~ ~ ~ ~ . .
+ ~ ~ . . . . . . h h . . h T h ~ ~ ~ ~ ~ v ~ . F P P ~ ~ ~ h P P . . P P . . . . . ~ ~ h h h h
+~ ~ . h h h . @ . h . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ T h h . ~ ~ ~ h h v h h h h . . @ . . h h . .
+ ~ . . . . . . . . h . . ~ ~ ~ ~ ~ ~ ~ . F ~ ~ ~ . h h . ~ ~ ~ h h . v . . . . . . h h h h . .
+~ T . . . . . . . . v ~ ~ ~ ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ h h v . ~ . h h P h ~ ~ . . h h h h h h h
+ ~ . h h h h h . . . . ~ ~ ~ ~ ~ ~ ~ ~ . h ~ ~ ~ ~ ~ h h ~ ~ ~ . h P ~ ~ ~ ~ . h h h h h h h h
+~ . . . v h h h . h h ~ ~ ~ ~ ~ ~ ~ ~ ~ v ~ ~ ~ ~ ~ ~ ~ h ~ ~ ~ F h h . ~ ~ ~ . h h h h h h h
+ ~ ~ ~ . h h P h h h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ F ~ ~ ~ ~ . h h T ~ ~ . . . . . h h h h
+~ ~ ~ ~ h h h P h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . F P ~ ~ ~ ~ ~ ~ . h ~ ~ ~ ~ ~ . . h h h h h
+ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . h v P ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ . . h h ~ ~ . ~
 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ h ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 ```

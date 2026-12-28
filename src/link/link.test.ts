@@ -202,22 +202,22 @@ describe('play by link: codec', () => {
     await rejectCode(openPayload(await tamper(text, (w) => { w.mv = 'x'; })), 'damaged');
   });
 
-  for (const [id, name] of [['south-america', 'South America'], ['europe', 'Europe']] as const) {
-    it(`refuses ${name} links from before the board was cropped (version 2)`, async () => {
+  for (const [id, name, mv] of [['south-america', 'South America', 2], ['europe', 'Europe', 3]] as const) {
+    it(`refuses ${name} links from an older board (current version ${mv})`, async () => {
       const c = getContent(id)!;
-      assert.equal(c.map.version, 2);
+      assert.equal(c.map.version, mv);
       const setup = setupFor(c, ['human', 'ai'], 7);
       const g = botGame(c, setup, 6);
       const text = await encodePayload(await makePayload(setup, g.actions, g.state, [0]));
       const wire = JSON.parse(await inflateText(text)) as Record<string, unknown>;
-      assert.equal(wire.mv, 2);
+      assert.equal(wire.mv, mv);
       const opened = await openPayload(text);
       assert.equal(await stateHash(opened.state), await stateHash(g.state));
       const e = await rejectCode(openPayload(await tamper(text, (w) => { delete w.mv; })), 'oldmap');
       assert.match(e.message, new RegExp(`older version of the ${name} map and can’t be continued`));
       assert.equal(e.gameId, setup.gameId);
-      await rejectCode(openPayload(await tamper(text, (w) => { w.mv = 1; })), 'oldmap');
-      await rejectCode(openPayload(await tamper(text, (w) => { w.mv = 3; })), 'newer');
+      for (let old = 1; old < mv; old++) await rejectCode(openPayload(await tamper(text, (w) => { w.mv = old; })), 'oldmap');
+      await rejectCode(openPayload(await tamper(text, (w) => { w.mv = mv + 1; })), 'newer');
     });
   }
 

@@ -318,11 +318,11 @@ const COUNTRY_ROWS: Row[] = [
     'A country spanning two continents: East Thrace in Europe and the large peninsula of Anatolia in Asia.',
     [
       'Only a small part of its territory, around Edirne and western Istanbul, lies in Europe.',
-      'This board shows only its European part and Istanbul; Anatolia, its Asian part, is left off.',
+      'On this board Anatolia, its Asian part, is drawn as land at the south-east edge, without cities.',
       'The Bosporus and the Dardanelles connect the Black Sea with the Mediterranean.',
       'In 2022 the United Nations began using the name Türkiye at the country’s request.',
     ],
-    [pop('about 85 million', '2023')], ['feature:bosporus', 'city:istanbul']],
+    [pop('about 85 million', '2023')], ['feature:anatolia', 'feature:bosporus', 'city:istanbul']],
   ['ua', 'Capital: Kyiv · Official language: Ukrainian',
     'The largest country entirely within Europe, with vast plains of fertile black soil.',
     [
@@ -826,6 +826,9 @@ const FEATURE_ROWS: Row[] = [
   ['bosporus', 'Strait · Türkiye',
     'The Bosporus is the narrow strait that joins the Black Sea with the Sea of Marmara.',
     ['It divides Istanbul between Europe and Asia.', 'Three bridges and two tunnels cross it.', 'Passage of ships is governed by the Montreux Convention of 1936.']],
+  ['anatolia', 'Peninsula · Türkiye',
+    'Anatolia, or Asia Minor, is the Asian part of Türkiye.',
+    ['Ankara, Türkiye’s capital, lies on its central plateau.', 'On this board it is drawn as land at the edge of the map, without cities.', 'The North Anatolian Fault along its northern side causes strong earthquakes.']],
 ];
 
 // ------------------------------------------------------------------ events
