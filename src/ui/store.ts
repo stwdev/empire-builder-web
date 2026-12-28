@@ -8,7 +8,7 @@ import type { Action, ActionResult, GameContent, GameState } from '../engine/typ
 import type { LinkInfo } from '../link/session.ts';
 import { holdsBaton } from '../link/session.ts';
 import { aiTiming, saveGame, stepMsFor } from '../storage/index.ts';
-import { runAiTurn } from './ai-bridge.ts';
+import { planLocally, runAiTurn } from './ai-bridge.ts';
 import { toast } from './components/toasts.ts';
 import { contractById, money } from './engine-helpers.ts';
 import type { TrainAnim } from './map/draw.ts';
@@ -230,12 +230,20 @@ export class GameStore {
       console.error('AI failed', err);
       toast('AI error — ending its turn', 'error');
     }
-    for (const a of actions) {
+    let replanned = false;
+    for (let i = 0; i < actions.length; i++) {
+      const a = actions[i];
       if (!stillMine()) break;
       const res = step(a);
       if (!res.ok) {
         console.warn('AI action rejected', a, res.error);
-        break;
+        // The worker planned against something other than this game (e.g. a newer app version it was
+        // loaded from). Plan the rest of the turn here, once, rather than passing.
+        if (replanned) break;
+        replanned = true;
+        actions = planLocally(this.content, this.state, player);
+        i = -1;
+        continue;
       }
       if (a.type === 'endTurn') break;
       const t = timing();

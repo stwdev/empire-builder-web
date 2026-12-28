@@ -3,9 +3,12 @@
  * in a module Web Worker (dist/ai/worker.js, built from src/ai/worker.ts).
  *
  * Protocol: post { id, contentId, state, player }; receive { id, actions } or
- * { id, error }. If the worker is missing, crashes or times out, the fallback
- * is a plain endTurn so the game never stalls.
+ * { id, error }. If the worker is missing, crashes, errors or times out, the
+ * turn is planned on the main thread instead (planLocally): the planner takes
+ * well under a second even on a slow phone without a JIT, so the AI never
+ * silently passes. Only if that throws too does the AI just end its turn.
  */
+import { chooseTurn } from '../ai/bot.ts';
 import type { Action, GameContent, GameState } from '../engine/types.ts';
 
 interface Reply {
@@ -54,9 +57,18 @@ function getWorker(): Worker | null {
   return worker;
 }
 
-const fallback = (player: number): Action[] => [{ type: 'endTurn', player }];
+/** Plan the turn on the main thread, with the same code (and map) as the page itself. */
+export function planLocally(content: GameContent, state: GameState, player: number): Action[] {
+  try {
+    return chooseTurn(content, state, player);
+  } catch (err) {
+    console.error('[ai] local planner failed', err);
+    return [{ type: 'endTurn', player }];
+  }
+}
 
 export function runAiTurn(content: GameContent, state: GameState, player: number): Promise<Action[]> {
+  const fallback = (_player: number): Action[] => planLocally(content, state, player);
   const w = getWorker();
   if (!w) return Promise.resolve(fallback(player));
   const id = nextId++;

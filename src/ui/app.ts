@@ -20,9 +20,20 @@ import { rulesScreen } from './screens/rules.ts';
 import { settingsScreen } from './screens/settings.ts';
 import { getLastWinCash, getSettings, updateSettings } from './settings.ts';
 
-export function startApp(root: HTMLElement): void {
+/** sessionStorage key: the game to reopen after the app reloads itself for an update. */
+const RESUME_KEY = 'chalkline:resume';
+
+export interface AppHandle {
+  /** Call just before reloading the page: the open game (if any) reopens after the reload. */
+  rememberOpenGame(): void;
+}
+
+export function startApp(root: HTMLElement): AppHandle {
   let cleanup: () => void = () => undefined;
+  /** Save id of the game on screen, or null on any other screen. */
+  let openId: string | null = null;
   const show = (fn: (root: HTMLElement, nav: Nav) => () => void) => {
+    openId = null;
     cleanup();
     root.replaceChildren();
     window.scrollTo(0, 0);
@@ -169,6 +180,7 @@ export function startApp(root: HTMLElement): void {
             return;
           }
           show((r, n) => gameScreen(r, n, content, id, rec.state, rec.link ?? null));
+          openId = id;
         },
         () => toast('Could not open the save', 'error'),
       );
@@ -210,6 +222,7 @@ export function startApp(root: HTMLElement): void {
         : null;
       void saveGame(id, state, undefined, link ?? undefined).catch(() => toast('Could not save the new game', 'error'));
       show((r, n) => gameScreen(r, n, content, id, state, link));
+      openId = id;
     },
   };
 
@@ -218,6 +231,24 @@ export function startApp(root: HTMLElement): void {
     if (p != null) nav.openLink(p);
   });
   const initial = takeLinkFromLocation();
+  let resume: string | null = null;
+  try {
+    resume = sessionStorage.getItem(RESUME_KEY);
+    sessionStorage.removeItem(RESUME_KEY);
+  } catch {
+    /* storage blocked: start at Home */
+  }
   if (initial != null) nav.openLink(initial);
+  else if (resume) nav.openGame(resume);
   else nav.home();
+
+  return {
+    rememberOpenGame() {
+      try {
+        if (openId) sessionStorage.setItem(RESUME_KEY, openId);
+      } catch {
+        /* ignore */
+      }
+    },
+  };
 }
